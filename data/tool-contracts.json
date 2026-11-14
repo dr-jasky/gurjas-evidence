@@ -14,7 +14,7 @@
       "url": "/tools/phd-timeline-planner/",
       "status": "production",
       "methodVersion": "1.0",
-      "reviewed": "2026-07-20",
+      "reviewed": "2026-11-14",
       "purpose": "Turn a registration date and pace choice into a printable milestone sequence.",
       "processing": "local-browser",
       "outboundRequests": [],
@@ -46,7 +46,7 @@
       "url": "/tools/sem-sample-size-calculator/",
       "status": "production",
       "methodVersion": "1.1",
-      "reviewed": "2026-07-20",
+      "reviewed": "2026-11-14",
       "purpose": "Compare three disclosed SEM sample-planning approximations.",
       "processing": "local-browser",
       "outboundRequests": [],
@@ -82,7 +82,7 @@
       "url": "/tools/reliability-validity-kit/",
       "status": "production",
       "methodVersion": "1.1",
-      "reviewed": "2026-07-20",
+      "reviewed": "2026-11-14",
       "purpose": "Calculate composite reliability, average variance extracted and Cronbach's alpha with explicit data checks.",
       "processing": "local-browser",
       "outboundRequests": [],
@@ -119,7 +119,7 @@
       "url": "/tools/predatory-journal-checker/",
       "status": "production",
       "methodVersion": "2.0",
-      "reviewed": "2026-07-20",
+      "reviewed": "2026-11-14",
       "purpose": "Assemble source-labelled journal identity, registration, indexing-snapshot and clone-alert evidence.",
       "processing": "direct-third-party-requests plus dated local snapshots",
       "outboundRequests": [
@@ -198,7 +198,7 @@
       "url": "/tools/journal-finder/",
       "status": "beta",
       "methodVersion": "0.3-beta",
-      "reviewed": "2026-07-20",
+      "reviewed": "2026-11-14",
       "purpose": "Find journal-type, ISSN-bearing OpenAlex sources connected to matching literature.",
       "processing": "direct-third-party-requests",
       "outboundRequests": [
@@ -248,7 +248,7 @@
       "url": "/tools/apc-checker/",
       "status": "production",
       "methodVersion": "1.1",
-      "reviewed": "2026-07-20",
+      "reviewed": "2026-11-14",
       "purpose": "Report article-processing-charge and open-access fields recorded in OpenAlex.",
       "processing": "direct-third-party-requests",
       "outboundRequests": [
@@ -291,7 +291,7 @@
       "url": "/tools/reference-integrity-checker/",
       "status": "production",
       "methodVersion": "1.0",
-      "reviewed": "2026-07-20",
+      "reviewed": "2026-11-14",
       "purpose": "Check each pasted reference's DOI against the Crossref registry and surface recorded post-publication updates.",
       "processing": "direct-third-party-requests",
       "outboundRequests": [
@@ -338,7 +338,7 @@
       "url": "/tools/apc-invoice-triage/",
       "status": "production",
       "methodVersion": "1.0",
-      "reviewed": "2026-07-20",
+      "reviewed": "2026-11-14",
       "purpose": "Turn questionnaire answers about a received APC invoice into a discrepancy register of documented fraud patterns and factual comparisons.",
       "processing": "local-browser, with one optional direct-third-party request",
       "outboundRequests": [
@@ -376,7 +376,7 @@
       "url": "/tools/naac-readiness-scorecard/",
       "status": "production",
       "methodVersion": "1.1",
-      "reviewed": "2026-07-20",
+      "reviewed": "2026-11-14",
       "purpose": "Inventory present, partial and missing institutional records across the legacy RAF seven-criteria structure.",
       "processing": "local-browser",
       "outboundRequests": [],
@@ -410,7 +410,7 @@
       "url": "/tools/research-readiness-triage/",
       "status": "production",
       "methodVersion": "1.1",
-      "reviewed": "2026-07-20",
+      "reviewed": "2026-11-14",
       "purpose": "Turn eight self-reported evidence-control states into a gap register and next-control plan.",
       "processing": "local-browser",
       "outboundRequests": [],
@@ -453,18 +453,18 @@
       "url": "/tools/grant-deadline-tracker/",
       "status": "living-resource",
       "methodVersion": "2026-10 snapshot",
-      "reviewed": "2026-10-15",
+      "reviewed": "2026-11-14",
       "purpose": "Provide selected Indian research funding scheme references with official links and clearly separated verified past deadlines from unverified current availability.",
       "processing": "static-page",
       "outboundRequests": [],
       "sources": [
         {
-          "name": "ICSSR–NSTC 2026 joint call (deadline 3 Aug)",
+          "name": "ICSSR\u2013NSTC 2026 joint call (deadline 3 Aug)",
           "url": "https://icssr.org/announcements/icssr-nstc-taiwan-joint-call-research-proposals-2026",
           "access": "official primary call"
         },
         {
-          "name": "ICSSR Major/Minor 2026–27 (extended to 18 Sep)",
+          "name": "ICSSR Major/Minor 2026\u201327 (extended to 18 Sep)",
           "url": "https://icssr.org/index.php/announcements/extension-last-date-submission-major-and-minor-research-project-proposals",
           "access": "official deadline extension"
         },
@@ -493,7 +493,7 @@
         "portal-only amendments",
         "scheme completeness"
       ],
-      "limitations": "This is a dated reference register, not an automated grant availability service. Specific ICSSR–NSTC and Major/Minor submission deadlines were checked against official notices on 15 October 2026; other schemes require current portal verification.",
+      "limitations": "This is a dated reference register, not an automated grant availability service. Specific ICSSR\u2013NSTC and Major/Minor submission deadlines were checked against official notices on 15 October 2026; other schemes require current portal verification.",
       "decisionBoundary": "No current grant availability, admission, application eligibility or funding award is implied by being listed.",
       "userDataStorage": "No application or personal data is collected. Following an official link leaves gurjas.org."
     }
