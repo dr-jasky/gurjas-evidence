@@ -73,7 +73,8 @@
     <div class="card" style="gap:1rem">
       <h3 style="margin:0">Step 1 · Live database check</h3>
       <div style="display:flex;gap:.8rem;flex-wrap:wrap">
-        <input id="jn" type="text" placeholder="Journal name or ISSN (e.g. 0264-2751)" style="flex:1;min-width:240px;padding:.7rem;border:1px solid var(--line);border-radius:4px;font-size:1rem">
+        <label for="jn" class="sr-only">Journal name or ISSN</label>
+        <input id="jn" type="text" placeholder="Journal name or ISSN (e.g. 0264-2751)" aria-label="Journal name or ISSN" style="flex:1;min-width:240px;padding:.7rem;border:1px solid var(--line);border-radius:4px;font-size:1rem">
         <button id="go" class="btn btn-solid" style="border:none;cursor:pointer">Search</button>
       </div>
       <p class="form-note" style="margin:0">When you press <strong>Search</strong>, the journal name or ISSN is sent from your browser to OpenAlex, Crossref and DOAJ; local reference files are also checked. Gurjas does not receive the query. Your Step 2 answers remain in your browser.</p>
@@ -118,7 +119,7 @@
         <p id="vtext" style="margin:.4rem 0 0"></p>
         <p id="vconf" style="margin:.4rem 0 0;font-size:.88rem;color:var(--muted)"></p>
       </div>
-      <p style="margin-top:1rem"><button id="share" class="btn btn-ghost" style="cursor:pointer">Copy shareable link</button> <span id="shared" style="font-size:.85rem;color:var(--gold-d)"></span></p>
+      <p style="margin-top:1rem"><button id="share" class="btn btn-ghost" style="cursor:pointer">Copy shareable link</button> <button id="print-dossier" class="btn btn-ghost" style="cursor:pointer;margin-left:.5rem" onclick="window.print()">Print dossier</button> <span id="shared" style="font-size:.85rem;color:var(--gold-d)"></span></p>
       <p class="note">This tool reports source-labelled evidence and your own checklist responses; it maintains no blacklist and renders no judgement on any named journal. Unsure about a specific journal for a specific manuscript? <a href="../../contact/">Journal strategy is part of what we do</a>.</p>
     </div>
 

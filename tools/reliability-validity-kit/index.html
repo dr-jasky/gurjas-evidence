@@ -73,7 +73,8 @@
     <div class="card" style="gap:1rem">
       <h3 style="margin:0">1 · Composite Reliability &amp; AVE from loadings</h3>
       <p style="margin:0;font-size:.92rem;color:var(--muted)">Paste positive, standardised factor loadings for one construct, one per line (e.g. 0.78). Reverse-code or align indicators before calculating; this simple form does not estimate a measurement model.</p>
-      <textarea id="loads" rows="6" placeholder="0.81&#10;0.77&#10;0.69&#10;0.84" style="width:100%;padding:.7rem;border:1px solid var(--line);border-radius:4px;font-size:1rem;font-family:inherit"></textarea>
+      <label for="loads" class="sr-only">Standardised factor loadings</label>
+      <textarea id="loads" rows="6" placeholder="0.81&#10;0.77&#10;0.69&#10;0.84" aria-label="Standardised factor loadings" style="width:100%;padding:.7rem;border:1px solid var(--line);border-radius:4px;font-size:1rem;font-family:inherit"></textarea>
       <button id="crbtn" class="btn btn-solid" style="border:none;cursor:pointer;align-self:start">Compute CR &amp; AVE</button>
       <div id="crout" hidden data-tool-result>
         <div class="grid g3">
@@ -88,7 +89,8 @@
     <div class="card" style="gap:1rem;margin-top:2rem">
       <h3 style="margin:0">2 · Cronbach's alpha from raw data</h3>
       <p style="margin:0;font-size:.92rem;color:var(--muted)">Paste raw responses: one respondent per line, items separated by commas, tabs or spaces (same item count per line).</p>
-      <textarea id="raw" rows="6" placeholder="4,5,3,4&#10;3,4,4,5&#10;5,5,4,4" style="width:100%;padding:.7rem;border:1px solid var(--line);border-radius:4px;font-size:1rem;font-family:inherit"></textarea>
+      <label for="raw" class="sr-only">Raw item responses</label>
+      <textarea id="raw" rows="6" placeholder="4,5,3,4&#10;3,4,4,5&#10;5,5,4,4" aria-label="Raw item responses" style="width:100%;padding:.7rem;border:1px solid var(--line);border-radius:4px;font-size:1rem;font-family:inherit"></textarea>
       <button id="albtn" class="btn btn-solid" style="border:none;cursor:pointer;align-self:start">Compute alpha</button>
       <div id="alout" hidden data-tool-result>
         <div class="grid g3">

@@ -154,6 +154,15 @@ def render_front_door(contract: dict, proof: dict) -> str:
         for pillar in library["activePillars"]
     )
     cards = render_tool_cards(contract)
+    title_lead = hero.get("titleLead")
+    title_accent = hero.get("titleAccent")
+    if title_lead and title_accent:
+        h1_markup = f'{html.escape(title_lead)} <em>{html.escape(title_accent)}</em>'
+    elif "title" in hero and ". " in hero["title"]:
+        parts = hero["title"].split(". ", 1)
+        h1_markup = f'{html.escape(parts[0])}. <em>{html.escape(parts[1])}</em>'
+    else:
+        h1_markup = html.escape(hero.get("title", ""))
 
     return (
         '<section class="product-front-door" aria-labelledby="product-front-door-title" data-product-front-door>'
@@ -162,7 +171,7 @@ def render_front_door(contract: dict, proof: dict) -> str:
         '<div>'
         f'<p class="product-front-door__eyebrow">{html.escape(hero["eyebrow"])}</p>'
         f'{render_motion(proof)}'
-        '<h1 id="product-front-door-title">Every research task. <em>One verified toolkit.</em></h1>'
+        f'<h1 id="product-front-door-title">{h1_markup}</h1>'
         f'<p class="product-front-door__summary">{html.escape(hero["summary"])}</p>'
         '</div>'
         '<form class="product-front-door__search" role="search" action="tools/" method="get" data-product-search>'

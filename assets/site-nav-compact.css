@@ -5,6 +5,14 @@
   gap: 10px;
 }
 
+.site-nav ul {
+  gap: clamp(10px, 1.4vw, 1.8rem);
+}
+
+.site-nav > ul > li > a {
+  white-space: nowrap;
+}
+
 .nav-guide--compact {
   flex: 0 0 38px;
   width: 38px;
