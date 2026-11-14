@@ -68,7 +68,8 @@
         {"label": "Research and reviewing record", "path": "../../people/#jaskirat-singh"},
         {"label": "Published research", "path": "../../publications/"},
         {"label": "Ethics and governance", "path": "../../governance/"},
-        {"label": "Journal-verification resources", "path": "../../insights/how-to-identify-a-predatory-journal/"}
+        {"label": "Journal-verification resources", "path": "../../insights/how-to-identify-a-predatory-journal/"},
+        {"label": "Institutional Integrity Clinic", "path": "../institutional-research-integrity-clinic/"}
       ],
       "faq": [
         {"q": "Is this a misconduct investigation?", "a": "No. It is a governance and control review. Suspected misconduct requiring legal, disciplinary or forensic handling should be referred to appropriately authorised specialists."},

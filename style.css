@@ -343,7 +343,12 @@ details.faq p{font-family:var(--serif);font-size:.98rem;line-height:1.75;color:v
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 
-@media print{.site-head,.site-foot,.cta-row,.nav-btn{display:none}body{background:#fff}}
+@media print{
+  .site-head,.site-foot,.cta-row,.nav-btn,.skip,canvas.evidence-field,button,.btn,[data-site-guide]{display:none!important}
+  body{background:#fff!important;color:#000!important}
+  .card{border:1px solid #ccc!important;box-shadow:none!important;background:#fff!important}
+  .wrap{max-width:none!important;width:100%!important;padding:0!important}
+}
 
 /* ═══ Inner pages: fixed evidence-field behind, cream ↔ navy-tint section rhythm ═══ */
 body:not(.home) main{position:relative;z-index:1}
