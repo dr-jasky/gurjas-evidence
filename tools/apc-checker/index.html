@@ -73,7 +73,8 @@
     <div class="card" style="gap:1rem">
       <h3 style="margin:0">Check a journal's fee status</h3>
       <div style="display:flex;gap:.8rem;flex-wrap:wrap">
-        <input id="jn" type="text" placeholder="Journal name or ISSN (e.g. 2041-1723)" style="flex:1;min-width:240px;padding:.7rem;border:1px solid var(--line);border-radius:4px;font-size:1rem">
+        <label for="jn" class="sr-only">Journal name or ISSN</label>
+        <input id="jn" type="text" placeholder="Journal name or ISSN (e.g. 2041-1723)" aria-label="Journal name or ISSN" style="flex:1;min-width:240px;padding:.7rem;border:1px solid var(--line);border-radius:4px;font-size:1rem">
         <button id="go" class="btn btn-solid" style="border:none;cursor:pointer">Check</button>
       </div>
       <p class="form-note" style="margin:0">When you press <strong>Check</strong>, the journal name or ISSN is sent from your browser to OpenAlex. Gurjas does not receive or store the query.</p>

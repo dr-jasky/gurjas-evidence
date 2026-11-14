@@ -76,7 +76,8 @@
         <h3 style="margin:.3rem 0 .4rem">Compare against a recorded APC</h3>
         <p style="margin:0 0 .6rem;color:var(--muted);font-size:.9rem">If you enter the journal name or ISSN and press the button, its name or ISSN is sent from your browser directly to OpenAlex to look up a recorded fee. This step is optional and separate from building the register below.</p>
         <div style="display:flex;gap:.7rem;flex-wrap:wrap">
-          <input id="journalName" type="text" placeholder="Journal name or ISSN" style="flex:1;min-width:220px;padding:.65rem;border:1px solid var(--line);border-radius:4px;font-size:.95rem">
+          <label for="journalName" class="sr-only">Journal name or ISSN</label>
+          <input id="journalName" type="text" placeholder="Journal name or ISSN" aria-label="Journal name or ISSN" style="flex:1;min-width:220px;padding:.65rem;border:1px solid var(--line);border-radius:4px;font-size:.95rem">
           <button id="lookupApc" type="button" class="btn btn-ghost" style="cursor:pointer">Look up recorded APC</button>
         </div>
         <p id="apcLookupStatus" role="status" aria-live="polite" style="margin:.5rem 0 0;font-size:.87rem;color:var(--muted)"></p>
