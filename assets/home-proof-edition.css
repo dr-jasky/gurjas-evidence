@@ -194,3 +194,19 @@
   .gh-feature.gh-navy :is(.intro h1,.intro h1 em,.folio h2,.folio p,.row,.task,.label,.lede,.cta,.secondary,.gh-quick summary){color:#111!important}
   .gh-feature .folio,.gh-feature .cta{background:#fff!important}
 }
+
+/* The Proof Ledger is a signature artwork in the navy band, not another dark card. */
+@media screen and (forced-colors:none){
+  .gh-feature .folio{
+    background-color:transparent;border:0;border-top:1px solid #65758a;
+    padding-inline:0;
+  }
+  .gh-feature .trail{padding-bottom:0!important}
+  .gh-feature .trail-tabs button[aria-selected="true"]{background:transparent}
+  .gh-feature .trail h3{font-size:var(--proof-card-title);font-weight:520;line-height:1.2}
+}
+@media screen and (max-width:660px){
+  .gh-feature .wrap{width:calc(100% - 2 * var(--proof-gutter))}
+  .gh-feature .folio{padding-top:1rem}
+  .gh-feature .spec-intro h2{font-size:clamp(1.85rem,7.5vw,2.4rem)}
+}

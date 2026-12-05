@@ -3431,3 +3431,100 @@ body:is(.ds-pilot, .ds-editorial) {
   body > .site-head .site-nav > ul > li > a{font-size:.8125rem}
   body > .site-head .site-nav > ul > li > a.nav-cta{margin:0;padding-inline:0;border:0;border-bottom:1px solid #53647a}
 }
+
+/* Proof component contract: paper cards, rules inside dark bands, one type scale. */
+:root{
+  --proof-paper:#fff;
+  --proof-tint:#f6f5f1;
+  --proof-card-rule:#d9dce1;
+  --proof-card-radius:6px;
+  --proof-card-inset:clamp(1rem,1rem + .65vw,1.5rem);
+  --proof-card-title:clamp(1.2rem,1.1rem + .45vw,1.42rem);
+  --proof-card-text:1rem;
+}
+@media screen and (forced-colors:none){
+  body main :is(.services-priority,.services-clinic-note,.library-section--soft,.knowledge-section--soft,.offer-section-alt){
+    background:var(--proof-tint);
+  }
+  /* Do not override an explicitly styled tool status, error or result. */
+  body main :is(
+    .card:not(.tool-status-badge,[style*="background"]),.gj-tool-card,.form-card,.reach-card,.library-card,.library-side-panel,
+    .library-boundary,.library-worked-example,.library-direct-answer,.side-panel,.person,.offer-panel,.flow-step,.facts > div,
+    .gj-checklist-card,.tool-evidence-loop__card,.decision-tool__next-card,.experience-pattern-card,.experience-flow-card,.trail,
+    .tool-page .note:has(> h2)
+  ){
+    background:var(--proof-paper)!important;
+    border:1px solid var(--proof-card-rule)!important;
+    border-radius:var(--proof-card-radius)!important;
+    padding:var(--proof-card-inset)!important;
+    box-shadow:none!important;
+    min-width:0;
+  }
+  body main :is(.card-feature:not([style*="background"]),.form-card,.tool-input-surface:not([style*="background"]),.library-boundary,.library-direct-answer,.tool-page .note:has(> h2),.trail){
+    border-block-start-color:#a2844c!important;
+  }
+  body main :is(.card,.gj-tool-card,.library-card,.person,.flow-step,.experience-pattern-card):is(:hover,:focus-visible){
+    transform:none;
+  }
+  body main :is(.card,.gj-tool-card,.library-card,.person,.flow-step,.experience-pattern-card):is(:hover,:focus-visible):not([style*="background"]){
+    border-color:#a5916c!important;
+  }
+  body main :is(.card:not(.tool-status-badge,[style*="background"]),.gj-tool-card,.form-card,.reach-card,.library-card,.library-side-panel,.library-boundary,.library-worked-example,.side-panel,.person,.offer-panel,.flow-step,.gj-checklist-card,.tool-evidence-loop__card,.decision-tool__next-card,.experience-pattern-card,.experience-flow-card,.tool-page .note:has(> h2))
+  > :is(h2,h3,h4,.gj-tool-title){
+    font-family:var(--disp);
+    font-size:var(--proof-card-title);
+    line-height:1.2;
+    font-weight:520;
+    letter-spacing:-.015em;
+    text-wrap:pretty;
+  }
+  body main :is(.card:not(.tool-status-badge,[style*="background"]),.gj-tool-card,.form-card,.reach-card,.library-card,.library-side-panel,.library-boundary,.library-worked-example,.side-panel,.person,.offer-panel,.flow-step,.gj-checklist-card,.tool-evidence-loop__card,.decision-tool__next-card,.experience-pattern-card,.experience-flow-card,.tool-page .note:has(> h2))
+  > :is(p,.gj-tool-desc){
+    font-family:var(--sans);
+    font-size:var(--proof-card-text);
+    line-height:1.6;
+  }
+  body main .library-direct-answer p{
+    font-family:var(--disp);font-size:clamp(1.125rem,1rem + .55vw,1.4rem);line-height:1.45;
+  }
+  body main :is(.card,.form-card,.reach-card,.library-side-panel,.offer-panel) .btn-solid:not(:disabled){
+    background:#092443;color:#fff;border-color:#092443;box-shadow:none;
+  }
+  body main :is(.card,.form-card,.reach-card,.library-side-panel,.offer-panel) .btn-solid:not(:disabled):is(:hover,:focus-visible){
+    background:#153653;color:#fff;border-color:#153653;
+  }
+
+  /* These are notes and evidence rows in a navy section, not separate dark cards. */
+  body main :is(.library-standard,.library-entry-meta,.knowledge-hero__note,.gj-instrument-card,.gj-dossier-card,
+    .gj-register-card,.gj-pillar-card,.experience-boundary,.experience-boundary-band,.tool-evidence-loop__boundary){
+    background:transparent!important;
+    border:0!important;
+    border-block-start:1px solid #65738a!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    padding:clamp(.95rem,1.2vw,1.35rem) 0!important;
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+  }
+  body main :is(.gj-instrument-card,.gj-register-card,.gj-pillar-card)::before{display:none}
+  body main :is(.gj-dossier-card,.gj-pillar-card):hover{transform:none}
+  body main :is(.gj-instrument-card,.gj-register-card,.gj-dossier-card,.gj-pillar-card,.experience-boundary,.experience-boundary-band) > :is(h2,h3,.gj-dossier-title){
+    font-family:var(--disp);font-size:var(--proof-card-title);line-height:1.2;font-weight:520;
+  }
+  body main :is(.priority-offer-card,.offer-outcome,.experience-milestone){
+    min-height:0;
+  }
+  body main .priority-offer-card h3{font-size:var(--proof-card-title);font-weight:520}
+  body main .priority-offer-card p{font-family:var(--sans);font-size:var(--proof-card-text)}
+}
+@media screen and (max-width:767px){
+  :root{--proof-card-inset:1.125rem}
+  body:not(.home,.tool-page) main :is(.section-h,.library-section-head){margin-bottom:1.5rem}
+  body:not(.home,.tool-page) main :is(.services-priority,.services-clinic-note,.library-section,.knowledge-section,.offer-section,.experience-section){
+    padding-block:clamp(2.25rem,8vw,3.25rem);
+  }
+  body main :is(.gj-dossiers-grid,.gj-pillars-grid,.library-grid,.contact-grid,.offer-card-grid){gap:1rem}
+  body.tool-page main section :is(input:not([type=checkbox],[type=radio],[type=hidden],[type=range],[type=submit],[type=button],[type=reset],[type=color],[type=image]),select,textarea){
+    font-size:max(16px,1rem)!important;
+  }
+}
