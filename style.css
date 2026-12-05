@@ -3622,3 +3622,21 @@ html{scroll-padding-block-start:var(--edition-mast-height)}
     mask-image:linear-gradient(90deg,transparent,#000 34%);
   }
 }
+
+/* Home narrative: orient → act → inspect optional background → start a brief. */
+@media screen {
+ .edition-home-details{background:var(--edition-paper);padding-block:var(--edition-space)}
+ .edition-details-heading h2{margin:.9rem 0 1.35rem}
+ .edition-fold > summary{
+   display:flex;align-items:center;justify-content:space-between;gap:1rem;
+   width:min(100% - 2 * clamp(20px,5vw,72px),1104px);
+   margin-inline:auto;min-height:56px;padding:.75rem 0;list-style:none;
+   cursor:pointer;border-block-start:1px solid var(--edition-rule);
+   color:var(--edition-ink);font-family:var(--disp);font-size:clamp(1.1rem,1.8vw,1.42rem);font-weight:520;
+ }
+ .edition-fold:last-of-type:not([open])>summary{border-block-end:1px solid var(--edition-rule)}
+ .edition-fold > summary::-webkit-details-marker{display:none}
+ .edition-fold > summary::after{content:"+";color:#735528;font:600 1.2rem/1 var(--sans)}
+ .edition-fold[open] > summary::after{content:"−"}
+ .edition-fold > summary:hover span{text-decoration:underline;text-underline-offset:.16em}
+}

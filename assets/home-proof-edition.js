@@ -21,3 +21,29 @@ for(const root of document.querySelectorAll('[data-trail]')){
  select(0);
  root.classList.add('enhanced');
 }
+
+/* Native disclosures keep optional Home detail out of the main reading path.
+   Reveal legacy fragment destinations before moving the viewport. */
+if(document.body.classList.contains('gh-proof-home')){
+ const targetFor=hash=>{
+  try{return document.getElementById(decodeURIComponent(hash.slice(1)));}
+  catch{return null;}
+ };
+ const reveal=target=>{
+  let changed=false;
+  for(let p=target?.parentElement;p;p=p.parentElement){
+   if(p.matches('details.edition-fold')&&!p.open){p.open=true;changed=true;}
+  }
+  return changed;
+ };
+ const followHash=()=>{
+  const t=targetFor(location.hash);
+  if(reveal(t))requestAnimationFrame(()=>t.scrollIntoView({block:'start'}));
+ };
+ document.addEventListener('click',event=>{
+  const link=event.target.closest?.('a[href^="#"]');
+  if(link)reveal(targetFor(link.getAttribute('href')));
+ });
+ addEventListener('hashchange',followHash);
+ followHash();
+}
