@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Non-essential analytics load only after explicit consent through script.js. -->
+<title>PRISMA 2020 Flow Diagram &amp; Screening Conservation Builder | Gurjas</title>
+<meta name="description" content="Check PRISMA 2020 screening counts, record full-text exclusions and export a printable SVG flow diagram and methods statement. Runs in your browser.">
+<link rel="canonical" href="https://gurjas.org/tools/prisma-flow-builder/">
+<meta name="author" content="Gurjas Evidence and Policy Analytics">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#041226">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gurjas Evidence and Policy Analytics">
+<meta property="og:title" content="PRISMA 2020 Screening &amp; Attrition Flow Builder | Gurjas">
+<meta property="og:description" content="Check PRISMA 2020 screening counts, record full-text exclusions and export a printable SVG flow diagram and methods statement. Runs in your browser.">
+<meta property="og:url" content="https://gurjas.org/tools/prisma-flow-builder/">
+<meta property="og:image" content="https://gurjas.org/assets/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PRISMA 2020 Screening &amp; Attrition Flow Builder | Gurjas">
+<meta name="twitter:description" content="Check PRISMA 2020 screening counts, record full-text exclusions and export a printable SVG flow diagram and methods statement. Runs in your browser.">
+<meta name="twitter:image" content="https://gurjas.org/assets/og-preview.png">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap" media="print" onload="this.media=&#39;all&#39;">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap"></noscript>
+<link rel="preload" as="style" href="../../style.css?v=30">
+<link rel="stylesheet" href="../../style.css?v=30">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gurjas.org/#org","name":"Gurjas Evidence and Policy Analytics","alternateName":"Gurjas","url":"https://gurjas.org/","logo":{"@type":"ImageObject","url":"https://gurjas.org/assets/gurjas-logo.png"},"email":"support@gurjas.org","foundingDate":"2026-06-29","founder":{"@type":"Person","name":"Gurpreet Kaur"},"address":{"@type":"PostalAddress","addressLocality":"Patiala","addressRegion":"Punjab","addressCountry":"IN"},"identifier":{"@type":"PropertyValue","propertyID":"Udyam Registration Number","value":"UDYAM-PB-17-0132009"},"description":"An independent, women-led research and policy analytics practice providing evidence synthesis, impact evaluation, policy analysis and institutional advisory.","knowsAbout":["PRISMA 2020","Systematic reviews","Evidence synthesis","Screening flow","Attrition audit"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gurjas.org/"},{"@type":"ListItem","position":2,"name":"Research Tools","item":"https://gurjas.org/tools/"},{"@type":"ListItem","position":3,"name":"PRISMA 2020 Screening & Attrition Flow Builder","item":"https://gurjas.org/tools/prisma-flow-builder/"}]},{"@type":"SoftwareApplication","name":"PRISMA 2020 Screening & Attrition Flow Builder","url":"https://gurjas.org/tools/prisma-flow-builder/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","softwareVersion":"1.0","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@id":"https://gurjas.org/#org"},"description":"Browser-local PRISMA 2020 flow-diagram generator and screening arithmetic conservation auditor checking identified, screened, sought, assessed, full-text exclusion and included counts."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What conservation equations must a valid PRISMA 2020 flow diagram satisfy?","acceptedAnswer":{"@type":"Answer","text":"Each stage must balance arithmetically: records screened should equal total identified records minus duplicates and automated or pre-screen removals; reports sought for retrieval should equal records screened minus title-and-abstract exclusions; reports assessed for eligibility should equal reports sought minus reports not retrieved; and reports of included studies should equal reports assessed minus total full-text exclusions by reason."}},{"@type":"Question","name":"Why can studies included in review differ from reports of included studies?","acceptedAnswer":{"@type":"Answer","text":"PRISMA 2020 (Page et al., 2021) distinguishes reports (individual papers, trial protocols or conference records) from underlying studies. One longitudinal trial or multi-arm evaluation can yield two or more included papers, making the count of included studies smaller than or equal to the count of included reports."}},{"@type":"Question","name":"Why must full-text exclusions list specific reasons with counts summing cleanly?","acceptedAnswer":{"@type":"Answer","text":"PRISMA 2020 Item 16a requires documenting explicit reasons for excluding reports during full-text eligibility assessment. Reporting an exact count per exclusion reason ensures peer reviewers can verify that assessed reports minus summed exclusions match the included report corpus."}},{"@type":"Question","name":"Does generating a balanced PRISMA diagram validate search quality or risk of bias?","acceptedAnswer":{"@type":"Answer","text":"No. Arithmetic balance confirms internal count consistency only. It does not audit search-string sensitivity, database coverage, screening agreement (kappa) or primary-study risk of bias, all of which require separate protocol documentation."}}]}</script>
+</head>
+<body class="tool-page">
+<canvas class="evidence-field" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../../" aria-label="Gurjas Evidence and Policy Analytics — home">
+      <img src="../../assets/gurjas-mark.png" alt="" width="44" height="44">
+      <span class="brand-t">Gurjas<em>Evidence &amp; Policy Analytics</em></span>
+    </a>
+    <button class="nav-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="site-nav" aria-label="Primary">
+      <ul><li><a href="../../about/">About</a></li><li><a href="../../services/">Services</a></li><li><a href="../../tools/" aria-current="page">Tools</a></li><li><a href="../../knowledge/">Library</a></li><li><a href="../../insights/">Insights</a></li><li><a href="../../contact/" class="nav-cta">Contact</a></li></ul>
+      <div class="nav-trust">
+        <span class="nav-trust-h">Verified externally</span>
+        <a href="https://orcid.org/0000-0003-0337-7885" rel="noopener">ORCID ↗</a>
+        <a href="https://scholar.google.com/citations?user=d8Kd4ywAAAAJ" rel="noopener">Google Scholar ↗</a>
+        <a href="https://researchid.co/jasky786" rel="noopener">ResearchID ↗</a>
+        <a href="https://www.webofscience.com/wos/author/record/IQW-3142-2023" rel="noopener">Web of Science ↗</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Free Evidence Synthesis Tool · Browser-Local</span>
+    <h1>PRISMA 2020 screening &amp; attrition flow builder</h1>
+    <p class="lede">Verify all four PRISMA 2020 arithmetic-conservation equations, track named full-text exclusion reasons, render a crisp printable SVG flow diagram and export an APA 7 methods summary locally in your browser.</p>
+  </div>
+</div>
+
+<section aria-labelledby="prisma-title">
+  <div class="wrap" style="max-width:1040px">
+    <h2 id="prisma-title" class="sr-only">PRISMA 2020 flow builder workspace</h2>
+    <aside class="note" style="margin:0 0 2rem;padding:1.4rem 1.6rem;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold)">
+      <h2 style="margin:0 0 .8rem">What this tool can—and cannot—tell you</h2>
+      <p><strong>It audits PRISMA 2020 screening count conservation and renders a publication-ready SVG diagram.</strong> Enter counts directly from your reference manager or review log to catch addition errors before submission, or click <em>Auto-balance downstream counts</em> to compute stage totals forward.</p>
+      <p style="margin:.7rem 0 0"><strong>Boundary:</strong> Arithmetic conservation check on entered counts—it does not verify database search syntax, deduplication accuracy, dual-reviewer inter-rater reliability or primary-study risk of bias.</p>
+    </aside>
+
+    <div class="card tool-input-surface" style="gap:1.25rem">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:.85rem">
+        <div>
+          <h3 style="margin:0">Review screening counts &amp; exclusions</h3>
+          <p style="margin:.35rem 0 0;font-size:.92rem;color:var(--muted)">Aligned to Page et al. (2021) PRISMA 2020 phase stages. Test a balanced flow or a deliberate mismatch to inspect conservation flags.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:.5rem">
+          <button type="button" id="preset-balanced" class="btn btn-ghost" style="min-height:38px;padding:.42rem .85rem;font-size:.7rem">Sample: balanced flow</button>
+          <button type="button" id="preset-mismatch" class="btn btn-ghost" style="min-height:38px;padding:.42rem .85rem;font-size:.7rem">Sample: count mismatch</button>
+          <button type="button" id="preset-clear" class="btn btn-ghost" style="min-height:38px;padding:.42rem .85rem;font-size:.7rem">Clear to zeroes</button>
+        </div>
+      </div>
+
+      <label for="review-title">Review label for SVG header &amp; audit export (optional)
+        <input id="review-title" type="text" value="Systematic evidence screening log (PRISMA 2020)" maxlength="140">
+      </label>
+
+      <fieldset style="border:1px solid var(--line);border-radius:var(--radius-sm);padding:1rem 1.1rem;margin:0;background:var(--paper)">
+        <legend style="font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);padding:0 .4rem">Phase 1 · Identification</legend>
+        <div class="grid g3" style="gap:.9rem">
+          <label for="id-db">Records from databases
+            <input id="id-db" type="number" min="0" step="1" value="1420">
+          </label>
+          <label for="id-reg">Records from registers
+            <input id="id-reg" type="number" min="0" step="1" value="85">
+          </label>
+          <label for="id-other">Other sources (citations, grey lit)
+            <input id="id-other" type="number" min="0" step="1" value="45">
+          </label>
+          <label for="rem-dup">Duplicates removed
+            <input id="rem-dup" type="number" min="0" step="1" value="310">
+          </label>
+          <label for="rem-other">Automated / other pre-screen removals
+            <input id="rem-other" type="number" min="0" step="1" value="60">
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset style="border:1px solid var(--line);border-radius:var(--radius-sm);padding:1rem 1.1rem;margin:0;background:var(--paper)">
+        <legend style="font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);padding:0 .4rem">Phase 2 · Screening &amp; Retrieval</legend>
+        <div class="grid g2" style="gap:.9rem">
+          <label for="screened">Records screened
+            <input id="screened" type="number" min="0" step="1" value="1180">
+          </label>
+          <label for="excl-ta">Excluded at title / abstract
+            <input id="excl-ta" type="number" min="0" step="1" value="1096">
+          </label>
+          <label for="sought">Reports sought for retrieval
+            <input id="sought" type="number" min="0" step="1" value="84">
+          </label>
+          <label for="not-ret">Reports not retrieved
+            <input id="not-ret" type="number" min="0" step="1" value="6">
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset style="border:1px solid var(--line);border-radius:var(--radius-sm);padding:1rem 1.1rem;margin:0;background:var(--paper)">
+        <legend style="font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);padding:0 .4rem">Phase 3 · Eligibility &amp; Inclusion</legend>
+        <div class="grid g3" style="gap:.9rem;margin-bottom:1rem">
+          <label for="assessed">Reports assessed for eligibility
+            <input id="assessed" type="number" min="0" step="1" value="78">
+          </label>
+          <label for="inc-reports">Reports of included studies
+            <input id="inc-reports" type="number" min="0" step="1" value="44">
+          </label>
+          <label for="inc-studies">Studies included in review (&le; reports)
+            <input id="inc-studies" type="number" min="0" step="1" value="38">
+          </label>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.65rem;margin-bottom:.65rem">
+          <strong style="font-size:.9rem;color:var(--navy)">Full-text exclusions by reason (total: <span id="ft-total">34</span>)</strong>
+          <button type="button" id="add-reason" class="btn btn-ghost" style="min-height:36px;padding:.35rem .8rem;font-size:.7rem">+ Add exclusion reason</button>
+        </div>
+        <div class="tool-matrix-scroll">
+          <table class="tool-matrix" aria-label="Full-text exclusion reasons and counts">
+            <thead>
+              <tr>
+                <th scope="col">Exclusion reason</th>
+                <th scope="col">Reports excluded</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="reasons-body"></tbody>
+          </table>
+        </div>
+      </fieldset>
+
+      <p id="input-error" class="note" role="alert" hidden style="margin:0;border-left-color:#9b1c1c;background:#fff5f5;color:#7f1d1d"></p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:.75rem;align-items:center">
+        <button id="calc" type="button" class="btn btn-solid">Audit conservation &amp; build PRISMA diagram</button>
+        <button id="auto-sync" type="button" class="btn btn-ghost">Auto-balance downstream counts</button>
+        <span id="live-status" aria-live="polite" style="font-size:.86rem;color:var(--muted)"></span>
+      </div>
+    </div>
+
+    <div id="out" class="tool-result" data-tool-result>
+      <div id="status-banner" class="card" style="padding:1.1rem 1.4rem;border-top-width:3px">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem">
+          <div>
+            <span style="display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase">PRISMA 2020 arithmetic conservation</span>
+            <strong id="status-headline" style="font-family:var(--disp);font-size:1.35rem">—</strong>
+          </div>
+          <span id="status-chip" class="tool-badge">—</span>
+        </div>
+        <p id="status-detail" style="margin:.4rem 0 0;font-size:.94rem;line-height:1.55"></p>
+      </div>
+
+      <div class="grid g3" style="margin-top:1.35rem;gap:1rem">
+        <div class="stat"><b id="kpi-id">—</b><span>Total records identified (<span id="kpi-rem">0 pre-screen removals</span>)</span></div>
+        <div class="stat"><b id="kpi-scr">—</b><span>Records screened (<span id="kpi-scr-yield">—</span>)</span></div>
+        <div class="stat"><b id="kpi-inc">—</b><span>Included studies / reports (<span id="kpi-inc-yield">—</span>)</span></div>
+      </div>
+
+      <h3 style="margin:2.2rem 0 .65rem">Stage-by-stage conservation audit</h3>
+      <div class="table-scroll" role="region" aria-label="PRISMA stage-by-stage audit" tabindex="0" style="border-top:3px solid var(--navy)">
+        <table aria-label="PRISMA 2020 stage arithmetic conservation checks">
+          <thead>
+            <tr>
+              <th scope="col">Conservation rule</th>
+              <th scope="col">Expected</th>
+              <th scope="col">Entered</th>
+              <th scope="col">Discrepancy</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody id="audit-body"></tbody>
+        </table>
+      </div>
+
+      <h3 id="prisma-svg-title" style="margin:2.2rem 0 .65rem">PRISMA 2020 flow diagram (SVG)</h3>
+      <div class="card" style="padding:1.25rem;overflow-x:auto">
+        <svg id="prisma-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 710" role="img" aria-labelledby="prisma-svg-title" style="width:100%;max-width:820px;height:auto;display:block;margin:0 auto;font-family:'Archivo',sans-serif"></svg>
+      </div>
+
+      <h3 style="margin:2.2rem 0 .8rem">APA-style PRISMA screening summary</h3>
+      <div class="card">
+        <p id="para" style="margin:0;font-family:var(--serif);font-size:1.02rem;line-height:1.8;color:var(--ink)"></p>
+      </div>
+
+      <div class="tool-actions">
+        <button id="copy" type="button" class="btn btn-solid">Copy APA PRISMA summary</button>
+        <button id="dl-svg" type="button" class="btn btn-ghost">Download SVG diagram</button>
+        <button id="export-audit" type="button" class="btn btn-ghost">Export audit record (.md + .json)</button>
+        <button id="print-dossier" type="button" class="btn btn-ghost" onclick="window.print()">Print dossier</button>
+      </div>
+      <p id="copy-status" class="tool-copy-status" aria-live="polite"></p>
+
+      <h3 style="margin:2rem 0 .65rem">References (APA 7)</h3>
+      <ul id="refs" style="list-style:none;padding:0;margin:0;font-size:.92rem;line-height:1.85;color:var(--muted)">
+        <li>Haddaway, N. R., Page, M. J., Pritchard, C. C., &amp; McGuinness, L. A. (2022). PRISMA2020: An R package and Shiny app for producing PRISMA 2020-compliant flow diagrams, with interactivity for optimised digital transparency and Open Synthesis. <em>Campbell Systematic Reviews, 18</em>(2), e1230.</li>
+        <li>Page, M. J., McKenzie, J. E., Bossuyt, P. M., Boutron, I., Hoffmann, T. C., Mulrow, C. D., Shamseer, L., Tetzlaff, J. M., Akl, E. A., Brennan, S. E., Chou, R., Glanville, J., Grimshaw, J. M., Hróbjartsson, A., Lalu, M. M., Li, T., Loder, E. W., Mayo-Wilson, E., McDonald, S., &hellip; Moher, D. (2021). The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. <em>BMJ, 372</em>, n71.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band-cream" aria-labelledby="guide-title">
+  <div class="wrap" style="max-width:1000px">
+    <div class="section-h">
+      <span class="eyebrow">PRISMA 2020 Guidance &amp; FAQ</span>
+      <h2 id="guide-title">Why count conservation catches review errors early</h2>
+      <p class="lede">Peer reviewers and editors routinely check whether numbers in a PRISMA flow diagram reconcile across screening phases before assessing the synthesis itself.</p>
+    </div>
+
+    <div class="prose">
+      <h3>Four conservation identities checked automatically</h3>
+      <p><strong>1. Identification to screening:</strong> Total identified records (databases + registers + other sources) minus duplicates and pre-screen removals must equal records screened.</p>
+      <p><strong>2. Title/abstract screening to retrieval:</strong> Records screened minus title/abstract exclusions must equal reports sought for retrieval.</p>
+      <p><strong>3. Retrieval to eligibility:</strong> Reports sought minus reports not retrieved must equal reports assessed for eligibility.</p>
+      <p><strong>4. Eligibility to included studies:</strong> Reports assessed minus summed full-text exclusion reasons must equal reports of included studies, with studies included in the review &le; reports of included studies.</p>
+    </div>
+
+    <div style="margin-top:2rem">
+      <details class="faq">
+        <summary>What conservation equations must a valid PRISMA 2020 flow diagram satisfy?</summary>
+        <p>Each stage must balance arithmetically: records screened should equal total identified records minus duplicates and automated or pre-screen removals; reports sought for retrieval should equal records screened minus title-and-abstract exclusions; reports assessed for eligibility should equal reports sought minus reports not retrieved; and reports of included studies should equal reports assessed minus total full-text exclusions by reason.</p>
+      </details>
+      <details class="faq">
+        <summary>Why can studies included in review differ from reports of included studies?</summary>
+        <p>PRISMA 2020 (Page et al., 2021) distinguishes reports (individual papers, trial protocols or conference records) from underlying studies. One longitudinal trial or multi-arm evaluation can yield two or more included papers, making the count of included studies smaller than or equal to the count of included reports.</p>
+      </details>
+      <details class="faq">
+        <summary>Why must full-text exclusions list specific reasons with counts summing cleanly?</summary>
+        <p>PRISMA 2020 Item 16a requires documenting explicit reasons for excluding reports during full-text eligibility assessment. Reporting an exact count per exclusion reason ensures peer reviewers can verify that assessed reports minus summed exclusions match the included report corpus.</p>
+      </details>
+      <details class="faq">
+        <summary>Does generating a balanced PRISMA diagram validate search quality or risk of bias?</summary>
+        <p>No. Arithmetic balance confirms internal count consistency only. It does not audit search-string sensitivity, database coverage, screening agreement (kappa) or primary-study risk of bias, all of which require separate protocol documentation.</p>
+      </details>
+    </div>
+
+    <div class="card card-feature" style="margin-top:2.4rem">
+      <h3 style="margin:0">Conducting a systematic review, scoping review or meta-analysis?</h3>
+      <p style="margin:0">Use our <a href="../effect-size-converter/">Effect Size &amp; Metric Converter</a> alongside your PRISMA log, or inspect Gurjas’s <a href="../../services/research-methods/">Research Methods &amp; Synthesis Support</a> for search strategy audit and reproducibility packages.</p>
+      <div class="cta-row" style="margin-top:1rem">
+        <a class="btn btn-solid" href="../../services/research-methods/">See research methods support →</a>
+        <a class="btn btn-ghost" href="../../contact/?service=research-methods">Request an evidence-synthesis review</a>
+      </div>
+    </div>
+
+    <p class="note" style="margin-top:1.75rem"><strong>Method version 1.0 · reviewed 29 November 2026.</strong> Counts and diagrams are generated locally in your browser without server transmission. Arithmetic conservation validates entered figures only and does not audit literature-search completeness or primary-study quality.</p>
+  </div>
+</section>
+
+<script src="../../assets/tool-export.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var SVG_NS = "http://www.w3.org/2000/svg";
+
+  var reasons = [
+    { reason: "Wrong study design", count: 14 },
+    { reason: "Wrong population or setting", count: 9 },
+    { reason: "Insufficient outcome metrics", count: 7 },
+    { reason: "Duplicate dataset / secondary cut", count: 4 }
+  ];
+
+  var fields = {
+    title: document.getElementById("review-title"),
+    db: document.getElementById("id-db"),
+    reg: document.getElementById("id-reg"),
+    other: document.getElementById("id-other"),
+    dup: document.getElementById("rem-dup"),
+    remOther: document.getElementById("rem-other"),
+    screened: document.getElementById("screened"),
+    exclTa: document.getElementById("excl-ta"),
+    sought: document.getElementById("sought"),
+    notRet: document.getElementById("not-ret"),
+    assessed: document.getElementById("assessed"),
+    incReports: document.getElementById("inc-reports"),
+    incStudies: document.getElementById("inc-studies")
+  };
+
+  var errEl = document.getElementById("input-error");
+  var liveEl = document.getElementById("live-status");
+  var latestSummary = "";
+  var latestState = null;
+
+  var REFERENCES = [
+    "Haddaway, N. R., Page, M. J., Pritchard, C. C., & McGuinness, L. A. (2022). PRISMA2020: An R package and Shiny app for producing PRISMA 2020-compliant flow diagrams. Campbell Systematic Reviews, 18(2), e1230.",
+    "Page, M. J., McKenzie, J. E., Bossuyt, P. M., Boutron, I., Hoffmann, T. C., Mulrow, C. D., ... Moher, D. (2021). The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. BMJ, 372, n71."
+  ];
+
+  function rebuildReasonsTable() {
+    var tbody = document.getElementById("reasons-body");
+    tbody.textContent = "";
+    reasons.forEach(function (item, idx) {
+      var tr = document.createElement("tr");
+
+      var tdName = document.createElement("td");
+      var inpName = document.createElement("input");
+      inpName.type = "text";
+      inpName.value = item.reason;
+      inpName.maxLength = 80;
+      inpName.setAttribute("aria-label", "Exclusion reason " + (idx + 1));
+      inpName.addEventListener("input", function () {
+        reasons[idx].reason = inpName.value;
+        evaluate();
+      });
+      tdName.appendChild(inpName);
+      tr.appendChild(tdName);
+
+      var tdCnt = document.createElement("td");
+      var inpCnt = document.createElement("input");
+      inpCnt.type = "number";
+      inpCnt.min = "0";
+      inpCnt.step = "1";
+      inpCnt.value = String(item.count);
+      inpCnt.setAttribute("aria-label", "Count excluded for reason " + (idx + 1));
+      inpCnt.addEventListener("input", function () {
+        var v = parseInt(inpCnt.value, 10);
+        reasons[idx].count = Number.isFinite(v) && v >= 0 ? v : 0;
+        evaluate();
+      });
+      tdCnt.appendChild(inpCnt);
+      tr.appendChild(tdCnt);
+
+      var tdAct = document.createElement("td");
+      var remBtn = document.createElement("button");
+      remBtn.type = "button";
+      remBtn.className = "btn btn-ghost";
+      remBtn.textContent = "Remove";
+      remBtn.disabled = reasons.length <= 1;
+      remBtn.style.minHeight = "38px";
+      remBtn.style.padding = ".35rem .75rem";
+      remBtn.style.fontSize = ".72rem";
+      remBtn.addEventListener("click", function () {
+        if (reasons.length <= 1) return;
+        reasons.splice(idx, 1);
+        rebuildReasonsTable();
+        evaluate();
+      });
+      tdAct.appendChild(remBtn);
+      tr.appendChild(tdAct);
+
+      tbody.appendChild(tr);
+    });
+  }
+
+  function svgEl(tag, attrs, text) {
+    var el = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) { el.setAttribute(k, String(attrs[k])); });
+    }
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  function renderSvg(d) {
+    var svg = document.getElementById("prisma-svg");
+    svg.textContent = "";
+
+    var defs = svgEl("defs");
+    var marker = svgEl("marker", { id: "prisma-arrow", viewBox: "0 0 10 10", refX: "8", refY: "5", markerWidth: "6", markerHeight: "6", orient: "auto-start-reverse" });
+    marker.appendChild(svgEl("path", { d: "M 0 1 L 10 5 L 0 9 z", fill: "#06264e" }));
+    defs.appendChild(marker);
+    svg.appendChild(defs);
+
+    svg.appendChild(svgEl("rect", { x: "0", y: "0", width: "820", height: "710", fill: "#fbfaf7", stroke: "#d9d2c2", "stroke-width": "1.5" }));
+
+    // Title Banner
+    svg.appendChild(svgEl("rect", { x: "0", y: "0", width: "820", height: "46", fill: "#041226" }));
+    svg.appendChild(svgEl("text", { x: "20", y: "28", fill: "#ffffff", "font-size": "13.5", "font-weight": "700" }, (d.title || "PRISMA 2020 Flow Diagram").slice(0, 78)));
+    svg.appendChild(svgEl("text", { x: "800", y: "28", "text-anchor": "end", fill: "#d9b968", "font-size": "11", "font-family": "monospace" }, d.allBalanced ? "BALANCED" : "CHECK COUNTS"));
+
+    // Phase Sidebars
+    var phases = [
+      { y: 64, h: 152, label: "IDENTIFICATION", bg: "#06264e" },
+      { y: 232, h: 356, label: "SCREENING", bg: "#0d3566" },
+      { y: 604, h: 86, label: "INCLUDED", bg: "#86651f" }
+    ];
+    phases.forEach(function (ph) {
+      svg.appendChild(svgEl("rect", { x: "16", y: ph.y, width: "34", height: ph.h, rx: "4", fill: ph.bg }));
+      var tx = 38;
+      var ty = ph.y + ph.h / 2;
+      svg.appendChild(svgEl("text", { x: tx, y: ty, fill: "#ffffff", "font-size": "10.5", "font-weight": "700", "letter-spacing": "1.6", "text-anchor": "middle", transform: "rotate(-90 " + tx + " " + ty + ")" }, ph.label));
+    });
+
+    function box(x, y, w, h, heading, lines, opts) {
+      opts = opts || {};
+      svg.appendChild(svgEl("rect", {
+        x: x, y: y, width: w, height: h, rx: "5",
+        fill: opts.fill || "#ffffff",
+        stroke: opts.stroke || "#06264e",
+        "stroke-width": opts.strokeWidth || "1.5"
+      }));
+      svg.appendChild(svgEl("rect", { x: x, y: y, width: w, height: "5", rx: "2", fill: opts.accent || "#b08a35" }));
+      svg.appendChild(svgEl("text", { x: x + 12, y: y + 23, fill: "#041226", "font-size": "12", "font-weight": "700" }, heading));
+      lines.forEach(function (ln, idx) {
+        svg.appendChild(svgEl("text", { x: x + 12, y: y + 43 + idx * 17, fill: "#2b3545", "font-size": "11.5" }, ln));
+      });
+    }
+
+    function arrow(x1, y1, x2, y2) {
+      svg.appendChild(svgEl("line", { x1: x1, y1: y1, x2: x2, y2: y2, stroke: "#06264e", "stroke-width": "1.6", "marker-end": "url(#prisma-arrow)" }));
+    }
+
+    // Row 1: Identification
+    box(70, 64, 340, 152, "Records identified across sources", [
+      "Databases: n = " + d.db.toLocaleString("en-US"),
+      "Registers: n = " + d.reg.toLocaleString("en-US"),
+      "Other sources: n = " + d.other.toLocaleString("en-US"),
+      "Total identified: N = " + d.identified.toLocaleString("en-US")
+    ]);
+
+    box(460, 64, 336, 152, "Records removed before screening", [
+      "Duplicate records removed: n = " + d.dup.toLocaleString("en-US"),
+      "Automated / other removals: n = " + d.remOther.toLocaleString("en-US"),
+      "Total removed: n = " + d.removed.toLocaleString("en-US")
+    ], { fill: "#f4f0e6", accent: "#06264e" });
+    arrow(410, 140, 458, 140);
+
+    // Row 2: Screened -> Excluded TA
+    arrow(240, 216, 240, 234);
+    box(70, 236, 340, 86, "Records screened", [
+      "Title & abstract screened: n = " + d.screened.toLocaleString("en-US"),
+      d.c1 ? "Matches identified − removed" : "Mismatch vs expected " + d.expScreened.toLocaleString("en-US")
+    ], { stroke: d.c1 ? "#06264e" : "#9b1c1c" });
+
+    box(460, 236, 336, 86, "Records excluded (title / abstract)", [
+      "Excluded before retrieval: n = " + d.exclTa.toLocaleString("en-US")
+    ], { fill: "#f4f0e6", accent: "#06264e" });
+    arrow(410, 279, 458, 279);
+
+    // Row 3: Sought -> Not retrieved
+    arrow(240, 322, 240, 346);
+    box(70, 348, 340, 82, "Reports sought for retrieval", [
+      "Full-text retrieval attempted: n = " + d.sought.toLocaleString("en-US"),
+      d.c2 ? "Matches screened − excluded" : "Mismatch vs expected " + d.expSought.toLocaleString("en-US")
+    ], { stroke: d.c2 ? "#06264e" : "#9b1c1c" });
+
+    box(460, 348, 336, 82, "Reports not retrieved", [
+      "Unable to retrieve full text: n = " + d.notRet.toLocaleString("en-US")
+    ], { fill: "#f4f0e6", accent: "#06264e" });
+    arrow(410, 389, 458, 389);
+
+    // Row 4: Assessed -> Full-text exclusion reasons
+    arrow(240, 430, 240, 456);
+    box(70, 458, 340, 130, "Reports assessed for eligibility", [
+      "Full-text assessment: n = " + d.assessed.toLocaleString("en-US"),
+      d.c3 ? "Matches sought − not retrieved" : "Mismatch vs expected " + d.expAssessed.toLocaleString("en-US"),
+      "Total full-text exclusions: n = " + d.ftExclTotal.toLocaleString("en-US")
+    ], { stroke: d.c3 ? "#06264e" : "#9b1c1c" });
+
+    var reasonLines = ["Total full-text exclusions: n = " + d.ftExclTotal.toLocaleString("en-US")];
+    var shownReasons = reasons.slice(0, 5);
+    shownReasons.forEach(function (r) {
+      reasonLines.push("• " + (r.reason.trim() || "Unspecified reason").slice(0, 34) + " (n = " + r.count + ")");
+    });
+    if (reasons.length > 5) {
+      reasonLines.push("• + " + (reasons.length - 5) + " more reason(s) in register");
+    }
+    box(460, 458, 336, 130, "Reports excluded with reasons", reasonLines, { fill: "#f4f0e6", accent: "#06264e" });
+    arrow(410, 520, 458, 520);
+
+    // Row 5: Included
+    arrow(240, 588, 240, 602);
+    box(70, 604, 726, 86, "Included corpus", [
+      "Studies included in review: n = " + d.incStudies.toLocaleString("en-US"),
+      "Reports of included studies: n = " + d.incReports.toLocaleString("en-US") + (d.c4 ? " (matches assessed − exclusions)" : " (mismatch vs expected " + d.expIncReports.toLocaleString("en-US") + ")")
+    ], { fill: "#f4edd9", accent: "#86651f", stroke: d.c4 && d.c5 ? "#06264e" : "#9b1c1c", strokeWidth: "2" });
+  }
+
+  function readInputs() {
+    function num(el) { return parseInt(el.value, 10); }
+    var vals = {
+      title: fields.title.value.trim(),
+      db: num(fields.db),
+      reg: num(fields.reg),
+      other: num(fields.other),
+      dup: num(fields.dup),
+      remOther: num(fields.remOther),
+      screened: num(fields.screened),
+      exclTa: num(fields.exclTa),
+      sought: num(fields.sought),
+      notRet: num(fields.notRet),
+      assessed: num(fields.assessed),
+      incReports: num(fields.incReports),
+      incStudies: num(fields.incStudies)
+    };
+    var keys = ["db", "reg", "other", "dup", "remOther", "screened", "exclTa", "sought", "notRet", "assessed", "incReports", "incStudies"];
+    var bad = keys.filter(function (k) { return !Number.isFinite(vals[k]) || vals[k] < 0; });
+    return { vals: vals, bad: bad };
+  }
+
+  function evaluate() {
+    var parsed = readInputs();
+    if (parsed.bad.length) {
+      errEl.textContent = "All record/report counts must be whole numbers >= 0.";
+      errEl.hidden = false;
+      liveEl.textContent = "Check negative or blank count fields.";
+      return;
+    }
+    errEl.hidden = true;
+
+    var d = parsed.vals;
+    var ftExclTotal = reasons.reduce(function (a, b) { return a + b.count; }, 0);
+    document.getElementById("ft-total").textContent = String(ftExclTotal);
+
+    var identified = d.db + d.reg + d.other;
+    var removed = d.dup + d.remOther;
+    var expScreened = identified - removed;
+    var expSought = d.screened - d.exclTa;
+    var expAssessed = d.sought - d.notRet;
+    var expIncReports = d.assessed - ftExclTotal;
+
+    var c1 = d.screened === expScreened;
+    var c2 = d.sought === expSought;
+    var c3 = d.assessed === expAssessed;
+    var c4 = d.incReports === expIncReports;
+    var c5 = d.incStudies <= d.incReports;
+    var allBalanced = c1 && c2 && c3 && c4 && c5;
+
+    var auditRows = [
+      ["1 · Screened = Identified − Pre-screen removals", expScreened, d.screened, d.screened - expScreened, c1],
+      ["2 · Sought = Screened − Excluded (Title/Abstract)", expSought, d.sought, d.sought - expSought, c2],
+      ["3 · Assessed = Sought − Not retrieved", expAssessed, d.assessed, d.assessed - expAssessed, c3],
+      ["4 · Included reports = Assessed − Full-text exclusions", expIncReports, d.incReports, d.incReports - expIncReports, c4],
+      ["5 · Included studies <= Included reports", "<= " + d.incReports, d.incStudies, d.incStudies > d.incReports ? "+" + (d.incStudies - d.incReports) : "0", c5]
+    ];
+
+    var failCount = [c1, c2, c3, c4, c5].filter(function (x) { return !x; }).length;
+    var banner = document.getElementById("status-banner");
+    var chip = document.getElementById("status-chip");
+    var headline = document.getElementById("status-headline");
+    var detail = document.getElementById("status-detail");
+
+    if (allBalanced) {
+      banner.style.borderTopColor = "#14532d";
+      banner.style.background = "#f1f8f4";
+      chip.className = "tool-badge tool-badge--pass";
+      chip.textContent = "BALANCED";
+      headline.style.color = "#14532d";
+      headline.textContent = "All PRISMA 2020 conservation equations reconcile";
+      detail.textContent = "All stages conserve counts cleanly from " + identified.toLocaleString("en-US") + " identified records down to " + d.incReports.toLocaleString("en-US") + " included reports (" + d.incStudies.toLocaleString("en-US") + " studies).";
+    } else {
+      banner.style.borderTopColor = "#9b1c1c";
+      banner.style.background = "#fff5f5";
+      chip.className = "tool-badge tool-badge--flag";
+      chip.textContent = "MISMATCH";
+      headline.style.color = "#7f1d1d";
+      headline.textContent = "Count discrepancy flagged in " + failCount + " check(s)";
+      detail.textContent = "Inspect the conservation table below to reconcile mismatched rows or click Auto-balance downstream counts.";
+    }
+
+    document.getElementById("kpi-id").textContent = identified.toLocaleString("en-US");
+    document.getElementById("kpi-rem").textContent = removed.toLocaleString("en-US") + " pre-screen removals";
+    document.getElementById("kpi-scr").textContent = d.screened.toLocaleString("en-US");
+    document.getElementById("kpi-scr-yield").textContent = d.screened > 0 ? ((d.sought / d.screened) * 100).toFixed(1) + "% sought retrieval" : "0% screened";
+    document.getElementById("kpi-inc").textContent = d.incStudies.toLocaleString("en-US") + " / " + d.incReports.toLocaleString("en-US");
+    document.getElementById("kpi-inc-yield").textContent = d.assessed > 0 ? ((d.incReports / d.assessed) * 100).toFixed(1) + "% of full text" : "0% assessed";
+
+    var tbody = document.getElementById("audit-body");
+    tbody.textContent = "";
+    auditRows.forEach(function (r) {
+      var tr = document.createElement("tr");
+      var cells = [
+        r[0],
+        typeof r[1] === "number" ? r[1].toLocaleString("en-US") : r[1],
+        typeof r[2] === "number" ? r[2].toLocaleString("en-US") : r[2],
+        typeof r[3] === "number" ? (r[3] > 0 ? "+" + r[3] : String(r[3])) : r[3],
+        r[4] ? "Balanced" : "Discrepancy"
+      ];
+      cells.forEach(function (txt, idx) {
+        var el = idx === 0 ? document.createElement("th") : document.createElement("td");
+        if (idx === 0) {
+          el.scope = "row";
+          el.style.textAlign = "left";
+        }
+        el.textContent = txt;
+        if (idx >= 3 && !r[4]) {
+          el.style.color = "#7f1d1d";
+          el.style.fontWeight = "700";
+          el.style.background = "#fff5f5";
+        }
+        tr.appendChild(el);
+      });
+      tbody.appendChild(tr);
+    });
+
+    var diagramData = Object.assign({}, d, {
+      identified: identified,
+      removed: removed,
+      ftExclTotal: ftExclTotal,
+      expScreened: expScreened,
+      expSought: expSought,
+      expAssessed: expAssessed,
+      expIncReports: expIncReports,
+      c1: c1,
+      c2: c2,
+      c3: c3,
+      c4: c4,
+      c5: c5,
+      allBalanced: allBalanced
+    });
+    renderSvg(diagramData);
+
+    var reasonStr = reasons.map(function (r) { return (r.reason.trim() || "unspecified") + " (n = " + r.count + ")"; }).join("; ");
+    var paraText = "Following PRISMA 2020 guidelines (Page et al., 2021), database, register, and ancillary searches identified " + identified.toLocaleString("en-US") + " records (databases: n = " + d.db.toLocaleString("en-US") + "; registers: n = " + d.reg.toLocaleString("en-US") + "; other sources: n = " + d.other.toLocaleString("en-US") + "). After removing " + d.dup.toLocaleString("en-US") + " duplicate records and " + d.remOther.toLocaleString("en-US") + " automated or pre-screening exclusions, " + d.screened.toLocaleString("en-US") + " records underwent title and abstract screening. Of these, " + d.exclTa.toLocaleString("en-US") + " were excluded, leaving " + d.sought.toLocaleString("en-US") + " reports sought for retrieval (" + d.notRet.toLocaleString("en-US") + " unretrieved) and " + d.assessed.toLocaleString("en-US") + " reports assessed in full text. Across full-text eligibility screening, " + ftExclTotal.toLocaleString("en-US") + " reports were excluded (" + reasonStr + "), yielding " + d.incReports.toLocaleString("en-US") + " reports representing " + d.incStudies.toLocaleString("en-US") + " unique included studies.";
+    document.getElementById("para").textContent = paraText;
+
+    latestSummary = paraText + "\n\nConservation Status: " + (allBalanced ? "Balanced (all 5 checks pass)" : failCount + " discrepancy check(s) flagged") + "\n\nReferences\n" + REFERENCES.join("\n") + "\n\nGenerated locally with the Gurjas PRISMA 2020 Flow Builder (method v1.0), https://gurjas.org/tools/prisma-flow-builder/";
+    latestState = {
+      inputs: Object.assign({}, d, { fullTextExclusionReasons: reasons }),
+      results: {
+        totalIdentified: identified,
+        totalPreScreenRemoved: removed,
+        totalFullTextExcluded: ftExclTotal,
+        conservationBalanced: allBalanced,
+        discrepancyCount: failCount,
+        apaSummary: paraText
+      }
+    };
+    liveEl.textContent = allBalanced ? "All PRISMA counts balanced." : failCount + " conservation mismatch(es) flagged.";
+  }
+
+  Object.keys(fields).forEach(function (k) {
+    fields[k].addEventListener("input", evaluate);
+    fields[k].addEventListener("change", evaluate);
+  });
+
+  document.getElementById("add-reason").addEventListener("click", function () {
+    if (reasons.length >= 15) return;
+    reasons.push({ reason: "Additional exclusion reason", count: 0 });
+    rebuildReasonsTable();
+    evaluate();
+  });
+
+  document.getElementById("auto-sync").addEventListener("click", function () {
+    var parsed = readInputs();
+    if (parsed.bad.length) return;
+    var d = parsed.vals;
+    var ft = reasons.reduce(function (a, b) { return a + b.count; }, 0);
+    var screened = Math.max(0, d.db + d.reg + d.other - d.dup - d.remOther);
+    var sought = Math.max(0, screened - d.exclTa);
+    var assessed = Math.max(0, sought - d.notRet);
+    var incRep = Math.max(0, assessed - ft);
+    fields.screened.value = String(screened);
+    fields.sought.value = String(sought);
+    fields.assessed.value = String(assessed);
+    fields.incReports.value = String(incRep);
+    if (d.incStudies > incRep) fields.incStudies.value = String(incRep);
+    evaluate();
+    document.getElementById("copy-status").textContent = "Downstream counts recalculated forward from upstream stages.";
+  });
+
+  document.getElementById("calc").addEventListener("click", function () {
+    evaluate();
+    if (errEl.hidden) document.getElementById("out").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  function loadPreset(cfg) {
+    fields.db.value = cfg.db;
+    fields.reg.value = cfg.reg;
+    fields.other.value = cfg.other;
+    fields.dup.value = cfg.dup;
+    fields.remOther.value = cfg.remOther;
+    fields.screened.value = cfg.screened;
+    fields.exclTa.value = cfg.exclTa;
+    fields.sought.value = cfg.sought;
+    fields.notRet.value = cfg.notRet;
+    fields.assessed.value = cfg.assessed;
+    fields.incReports.value = cfg.incReports;
+    fields.incStudies.value = cfg.incStudies;
+    reasons = cfg.reasons.map(function (r) { return { reason: r.reason, count: r.count }; });
+    rebuildReasonsTable();
+    evaluate();
+  }
+
+  document.getElementById("preset-balanced").addEventListener("click", function () {
+    loadPreset({
+      db: 1420, reg: 85, other: 45, dup: 310, remOther: 60,
+      screened: 1180, exclTa: 1096, sought: 84, notRet: 6, assessed: 78,
+      incReports: 44, incStudies: 38,
+      reasons: [
+        { reason: "Wrong study design", count: 14 },
+        { reason: "Wrong population or setting", count: 9 },
+        { reason: "Insufficient outcome metrics", count: 7 },
+        { reason: "Duplicate dataset / secondary cut", count: 4 }
+      ]
+    });
+  });
+
+  document.getElementById("preset-mismatch").addEventListener("click", function () {
+    loadPreset({
+      db: 1420, reg: 85, other: 45, dup: 310, remOther: 60,
+      screened: 1192, exclTa: 1096, sought: 84, notRet: 6, assessed: 78,
+      incReports: 48, incStudies: 38,
+      reasons: [
+        { reason: "Wrong study design", count: 14 },
+        { reason: "Wrong population or setting", count: 9 },
+        { reason: "Insufficient outcome metrics", count: 7 },
+        { reason: "Duplicate dataset / secondary cut", count: 4 }
+      ]
+    });
+  });
+
+  document.getElementById("preset-clear").addEventListener("click", function () {
+    loadPreset({
+      db: 0, reg: 0, other: 0, dup: 0, remOther: 0,
+      screened: 0, exclTa: 0, sought: 0, notRet: 0, assessed: 0,
+      incReports: 0, incStudies: 0,
+      reasons: [{ reason: "Wrong study design", count: 0 }]
+    });
+  });
+
+  function setStatus(msg) {
+    document.getElementById("copy-status").textContent = msg;
+  }
+
+  document.getElementById("copy").addEventListener("click", function () {
+    if (!latestSummary) return;
+    if (!navigator.clipboard) {
+      setStatus("Clipboard API unavailable here; use Export audit record or Print dossier.");
+      return;
+    }
+    navigator.clipboard.writeText(latestSummary).then(function () {
+      setStatus("APA PRISMA 2020 summary copied.");
+    }, function () {
+      setStatus("Clipboard blocked by browser; use Export audit record or Download SVG.");
+    });
+  });
+
+  document.getElementById("dl-svg").addEventListener("click", function () {
+    var svg = document.getElementById("prisma-svg");
+    var xml = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(svg);
+    var blob = new Blob([xml], { type: "image/svg+xml;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "prisma-2020-flow-diagram.svg";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    setStatus("Downloaded prisma-2020-flow-diagram.svg.");
+  });
+
+  document.getElementById("export-audit").addEventListener("click", function () {
+    if (!latestState) return;
+    if (!window.GurjasExport) {
+      setStatus("Audit export module unavailable; use Copy or Download SVG.");
+      return;
+    }
+    window.GurjasExport.download({
+      toolId: "prisma-flow-builder",
+      toolName: "PRISMA 2020 Screening & Attrition Flow Builder",
+      methodVersion: "1.0",
+      inputs: latestState.inputs,
+      results: latestState.results,
+      limitations: [
+        "Audits arithmetic flow conservation across entered PRISMA 2020 counts only.",
+        "Does not verify literature search completeness, screening agreement (kappa) or study risk of bias."
+      ],
+      decisionBoundary: "Screening count conservation and SVG flow diagram helper; not an audit of search validity or primary evidence quality."
+    }).then(function () {
+      setStatus("Audit record downloaded (.md and .json).");
+    }, function () {
+      setStatus("Download blocked in this browser.");
+    });
+  });
+
+  rebuildReasonsTable();
+  evaluate();
+})();
+</script>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img src="../../assets/gurjas-mark.png" alt="" width="34" height="34" loading="lazy">
+      <p><strong>Gurjas Evidence and Policy Analytics</strong><br>Evidence-led decisions for institutions, policy and impact.</p>
+      <p class="foot-meta">Registered Micro Enterprise · UDYAM-PB-17-0132009<br>Patiala, Punjab, India · Serving India, Canada &amp; global clients (remote)</p>
+      <p class="foot-meta"><a href="tel:+919877295825" style="color:inherit">+91 98772 95825</a> · <a href="https://wa.me/919877295825" rel="noopener" style="color:inherit">WhatsApp</a> · <a href="mailto:support@gurjas.org" style="color:inherit">support@gurjas.org</a></p>
+    </div>
+    <nav aria-label="Footer — practice"><h2 class="foot-h">Practice</h2><ul>
+      <li><a href="../../about/">About</a></li><li><a href="../../services/">Services</a></li>
+      <li><a href="../../methods/">Methodology</a></li><li><a href="../../research/">Research</a></li>
+      <li><a href="../../publications/">Publications</a></li><li><a href="../../tools/">Research Tools</a></li></ul></nav>
+    <nav aria-label="Footer — organisation"><h2 class="foot-h">Organisation</h2><ul>
+      <li><a href="../../people/">People</a></li>
+      <li><a href="../../resources/">Resource Centre</a></li><li><a href="../../contact/">Contact</a></li></ul></nav>
+    <nav aria-label="Footer — governance"><h2 class="foot-h">Governance</h2><ul>
+      <li><a href="../../governance/">Ethics &amp; Governance</a></li>
+      <li><a href="../../ethics-charter/">Ethics Charter</a></li>
+      <li><a href="../../faq/">FAQ</a></li>
+      <li><a href="../../privacy/">Privacy Policy</a></li><li><a href="../../terms/">Terms of Use</a></li></ul></nav>
+  </div>
+  <div class="wrap foot-base">
+    <p>© <span id="yr">2026</span> Gurjas Evidence and Policy Analytics. All rights reserved. Original content, research and tools; text and code may not be copied or reproduced without permission.</p>
+    <p>Our claims are built to be checked. Citations, review record and metrics link to independent third-party sources — <a href="https://orcid.org/0000-0003-0337-7885" rel="noopener">ORCID</a>, <a href="https://scholar.google.com/citations?user=d8Kd4ywAAAAJ" rel="noopener">Google Scholar</a>, <a href="https://researchid.co/jasky786" rel="noopener">ResearchID</a> and <a href="https://www.webofscience.com/wos/author/record/IQW-3142-2023" rel="noopener">Web of Science</a> — that only the named author can hold.</p>
+  </div>
+</footer>
+<script src="../../script.js?v=11" defer></script>
+</body>
+</html>

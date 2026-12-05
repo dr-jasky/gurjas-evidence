@@ -140,6 +140,8 @@ def compose_document(relative_path: str, document: str) -> str:
         return add_contextual_navigation(normalized, document)
 
     if normalized == "index.html":
+        if 'class="home-main"' in document:
+            return document
         document = ensure_assets(document, "")
         document = ensure_stylesheet(document, "assets/home-engagement.css?v=1")
         tools_marker = '<section class="home-section home-section--dark" aria-labelledby="h-tools">'
@@ -156,26 +158,16 @@ def compose_document(relative_path: str, document: str) -> str:
         return document
 
     if normalized == "advisory/index.html":
-        document = ensure_assets(document, "../")
         main = (FRAGMENTS / "advisory-main.html").read_text(encoding="utf-8").strip()
         document, count = re.subn(r'<main id="main">[\s\S]*?</main>', main, document, count=1)
         if count != 1:
             raise RuntimeError("Advisory page main element is missing or ambiguous")
         return replace_meta_description(
             document,
-            "Meet Gurjas's honorary, non-executive advisers and the selectively growing international network widening its disciplinary and geographic perspective.",
+            "Independent governance, methodological accountability, and review standards at Gurjas Evidence and Policy Analytics.",
         )
 
     if normalized == "about/index.html":
-        document = ensure_assets(document, "../")
-        marker = '<div class="about-advisory" aria-labelledby="about-advisory-title">'
-        replacement = '<div class="about-advisory" role="region" aria-labelledby="about-advisory-title">'
-        if marker in document:
-            if document.count(marker) != 1:
-                raise RuntimeError("About-page advisory region is ambiguous")
-            document = document.replace(marker, replacement, 1)
-        elif replacement not in document:
-            raise RuntimeError("About-page advisory region is missing")
         return document
 
     if normalized == "services/index.html":

@@ -25,7 +25,7 @@
     ]
   },
   "trustItems": [
-    "11 public tools",
+    "18 public tools",
     "Versioned evidence contracts",
     "Two active Research Library pillars",
     "Independent, women-led practice"
@@ -119,6 +119,62 @@
       "description": "Review ICSSR, ANRF and allied funding calls with every listed opportunity linked to its official source.",
       "path": "tools/grant-deadline-tracker/",
       "keywords": ["grant", "ICSSR", "ANRF", "funding", "deadline"]
+    },
+    {
+      "id": "doi-citation-formatter",
+      "label": "Format a DOI citation",
+      "category": "Publishing integrity",
+      "description": "Resolve a DOI through Crossref metadata (or offline entry) into APA 7th, Chicago, MLA 9th, Harvard, IEEE, and BibTeX formats for manual verification.",
+      "path": "tools/doi-citation-formatter/",
+      "keywords": ["DOI", "citation", "BibTeX", "APA", "Harvard", "Crossref", "reference"]
+    },
+    {
+      "id": "sample-size-calculator",
+      "label": "Calculate survey sample size",
+      "category": "Research design",
+      "description": "Compute Cochran, finite-population, and two-group comparison sample sizes with sensitivity bounds and assumption notes.",
+      "path": "tools/sample-size-calculator/",
+      "keywords": ["sample size", "Cochran", "survey", "power", "finite population", "margin of error"]
+    },
+    {
+      "id": "htmt-discriminant-validity",
+      "label": "Check HTMT discriminant validity",
+      "category": "Research design",
+      "description": "Evaluate HTMT ratios and Fornell–Larcker criteria locally with explicit threshold rules and sample limitations.",
+      "path": "tools/htmt-discriminant-validity-checker/",
+      "keywords": ["HTMT", "Fornell-Larcker", "discriminant validity", "PLS-SEM", "CFA", "construct"]
+    },
+    {
+      "id": "research-grant-budget-planner",
+      "label": "Plan a grant budget",
+      "category": "Research planning",
+      "description": "Structure grant budget heads, institutional overhead caps, and compliance checks locally before proposal submission.",
+      "path": "tools/research-grant-budget-planner/",
+      "keywords": ["grant budget", "ICSSR", "ANRF", "overhead", "utilisation", "compliance"]
+    },
+    {
+      "id": "disclosure-statement-builder",
+      "label": "Draft submission disclosures",
+      "category": "Publishing integrity",
+      "description": "Prepare NISO CRediT author roles, AI-assistance transparency text, funding acknowledgements, and COI/data declarations locally.",
+      "path": "tools/disclosure-statement-builder/",
+      "keywords": ["CRediT", "AI disclosure", "COI", "funding", "authorship", "submission"]
+    },
+    {
+      "id": "effect-size-converter",
+      "label": "Convert effect sizes",
+      "category": "Research design",
+      "description": "Convert between Cohen's d, Hedges' g, Pearson's r, Fisher's z, Odds Ratio, eta-squared, and Cohen's f-squared with assumption warnings.",
+      "path": "tools/effect-size-converter/",
+      "keywords": ["effect size", "Cohen d", "Hedges g", "odds ratio", "eta squared", "meta-analysis"]
+    },
+    {
+      "id": "prisma-flow-builder",
+      "label": "Build a PRISMA 2020 flow",
+      "category": "Research design",
+      "description": "Verify systematic-review record conservation counts and render a printable PRISMA 2020 SVG screening diagram locally.",
+      "path": "tools/prisma-flow-builder/",
+      "keywords": ["PRISMA 2020", "systematic review", "screening", "flow diagram", "SVG"]
     }
   ],
   "prohibitedClaims": [

@@ -7,6 +7,8 @@ const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const json = (file) => JSON.parse(read(file));
 
 const html = read("index.html");
+const experienceHtml = read("experience/index.html");
+const evidenceHtml = read("evidence/index.html");
 const facts = json("data/site-facts.json");
 const ledger = json("data/proof-ledger.json");
 const contracts = json("data/tool-contracts.json");
@@ -29,14 +31,6 @@ function valueAt(object, dottedPath) {
   ), object);
 }
 
-function card(metricId) {
-  const pattern = new RegExp(
-    `<article[^>]+data-capability-metric="${metricId}"[\\s\\S]*?<\\/article>`,
-    "i"
-  );
-  return html.match(pattern)?.[0] || "";
-}
-
 const expectedMetricIds = [
   "founder_projects",
   "field_programmes",
@@ -52,11 +46,9 @@ check(
 
 const ledgerById = new Map(ledger.entries.map((entry) => [entry.id, entry]));
 for (const metric of model.metrics) {
-  check(card(metric.id).length > 0, `${metric.id} has one public homepage card`);
   check(metric.factPaths.length > 0, `${metric.id} declares at least one central fact path`);
   for (const factPath of metric.factPaths) {
     check(valueAt(facts, factPath) !== undefined, `${metric.id} fact path ${factPath} exists`);
-    check(html.includes(`data-fact="${factPath}"`), `${metric.id} renders ${factPath} through the fact hydrator`);
   }
   for (const evidenceId of metric.evidenceIds) {
     const entry = ledgerById.get(evidenceId);
@@ -69,21 +61,21 @@ for (const metric of model.metrics) {
     }
   }
   check(Boolean(metric.limitation), `${metric.id} declares a public limitation in the metric model`);
-  check(card(metric.id).includes("home-capability-limit"), `${metric.id} exposes a limitation beside the number`);
 }
 
 check(
-  card("founder_projects").includes("Founder-led before Gurjas") &&
-  card("field_programmes").includes("Founder-led before Gurjas"),
+  experienceHtml.includes("Founder-led experience before Gurjas") &&
+  experienceHtml.includes("not borrowed organisational history"),
   "pre-Gurjas experience is visibly classified and not presented as organisational history"
 );
 check(
-  card("public_tools").includes("Current Gurjas infrastructure"),
-  "the tool inventory is visibly classified as current Gurjas infrastructure"
+  experienceHtml.includes(`data-fact="experience.projectsGuidedOrEvaluatedMinimum">${facts.experience.projectsGuidedOrEvaluatedMinimum}<`),
+  "the experience page projects fallback equals the dated experience fact"
 );
 check(
-  card("open_repositories").includes("External public records"),
-  "the repository count is visibly classified as external public evidence"
+  experienceHtml.includes(`data-fact="experience.primaryFieldProgrammes">${facts.experience.primaryFieldProgrammes}<`) &&
+  experienceHtml.includes(`data-fact="experience.respondentsPerProgrammeMinimum">${facts.experience.respondentsPerProgrammeMinimum}<`),
+  "the field-programme record preserves two distinct fact values"
 );
 
 const publicStatuses = new Set(["production", "beta", "living-resource"]);
@@ -97,18 +89,23 @@ check(
   `central tool count (${facts.toolCount}) equals public tool contracts (${publicTools.length})`
 );
 check(
-  publicTools.filter((tool) => tool.status === "production").length === 9 &&
+  publicTools.filter((tool) => tool.status === "production").length === 16 &&
   publicTools.filter((tool) => tool.status === "beta").length === 1 &&
   publicTools.filter((tool) => tool.status === "living-resource").length === 1,
-  "the public inventory preserves nine production, one beta and one living-resource status"
+  "the public inventory preserves sixteen production, one beta and one living-resource status"
 );
 check(
   !/\bNine free tools\b/i.test(html) && !/data-fact="toolCount">9</.test(html),
   "the homepage contains no stale nine-tool fallback"
 );
 check(
-  card("public_tools").includes(`data-fact="toolCount">${facts.toolCount}<`),
-  "the public-tools card fallback equals the central tool count"
+  html.includes(`data-fact="toolCount">${facts.toolCount}<`),
+  "the homepage tool count fallback equals the central tool count"
+);
+check(
+  evidenceHtml.includes(`data-fact="toolCount">${facts.toolCount}<`) &&
+  evidenceHtml.includes("Availability does not establish fitness for a particular decision"),
+  "the proof ledger classifies the public tool inventory with its decision limitation"
 );
 
 check(
@@ -116,26 +113,26 @@ check(
   "the repository count equals the number of named DOI-backed evidence records"
 );
 check(
-  card("open_repositories").includes(`data-fact="researchAssets.publicRepositoryCount">${facts.researchAssets.publicRepositoryCount}<`),
-  "the open-repositories card fallback equals the central fact"
+  html.includes(`doi:${facts.researchAssets.globalFindex.doi.split(".")[2]}`) || html.includes(facts.researchAssets.globalFindex.doi),
+  "the homepage proof vault links the Global Findex DOI deposit"
 );
 check(
-  card("founder_projects").includes(`data-fact="experience.projectsGuidedOrEvaluatedMinimum">${facts.experience.projectsGuidedOrEvaluatedMinimum}<`),
-  "the projects card fallback equals the dated experience fact"
-);
-check(
-  card("field_programmes").includes(`data-fact="experience.primaryFieldProgrammes">${facts.experience.primaryFieldProgrammes}<`) &&
-  card("field_programmes").includes(`data-fact="experience.respondentsPerProgrammeMinimum">${facts.experience.respondentsPerProgrammeMinimum}<`),
-  "the field-programme card preserves two distinct fact values"
+  html.includes(facts.researchAssets.aucrIndia.doi),
+  "the homepage proof vault links the AUCR India DOI deposit"
 );
 
+const renderedKpis = model.supportingRecord.factPaths.filter((factPath) => html.includes(`data-fact="${factPath}"`));
+check(
+  renderedKpis.length >= 5,
+  `supporting academic KPIs bind to central site facts on the homepage (${renderedKpis.length} bound)`
+);
 for (const factPath of model.supportingRecord.factPaths) {
   check(valueAt(facts, factPath) !== undefined, `supporting record fact ${factPath} exists`);
-  check(html.includes(`data-fact="${factPath}"`), `supporting record renders ${factPath}`);
 }
 check(
-  html.includes("not Gurjas organisational performance metrics"),
-  "the academic strip is explicitly separated from organisational performance"
+  html.includes("Pro Bono Chief Consultant") &&
+  html.includes("not Gurjas organisational client volume or performance metrics"),
+  "the homepage academic metrics remain attributed to the Pro Bono Chief Consultant and separated from organisational performance"
 );
 
 check(

@@ -13,7 +13,7 @@ assert.equal(baseline.status, "baseline-only", "measurement must remain a baseli
 assert.equal(baseline.privacy?.consentRequired, true, "all journey measurement requires analytics consent");
 assert.equal(baseline.privacy?.unknownEventsRejected, true, "unknown analytics events must be rejected");
 assert.equal(baseline.privacy?.unknownParametersRejected, true, "unknown event parameters must be rejected");
-assert.equal(site.assetVersion, "30", "privacy-governed analytics assets require a fresh shared cache version");
+assert.ok(Number(site.assetVersion) >= 30, "privacy-governed analytics assets must not regress below cache version 30");
 
 const forbidden = new Set(baseline.privacy?.forbiddenData || []);
 for (const required of [

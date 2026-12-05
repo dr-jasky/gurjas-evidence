@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CORE = Path(__file__).with_name("build_site_core.py")
 DEFAULT_OUTPUT = ROOT / "_site"
 TOOLS_OPERATING_SYSTEM_STYLESHEET = (
-    '<link rel="stylesheet" href="../assets/tools-operating-system.css?v=110">'
+    '<link rel="stylesheet" href="../assets/tools-operating-system.css?v=111">'
 )
 LEGACY_GUIDE_ITEM_RE = re.compile(
     r'\s*<li class="nav-guide-item"><button[\s\S]*?data-site-guide[\s\S]*?</button></li>',
@@ -93,6 +93,7 @@ def publish_registered_composition(output: Path) -> None:
         if relative_path == "tools/index.html":
             composed = apply_tools_operating_system(composed)
         if relative_path == "index.html":
+            composed = LEGACY_GUIDE_ITEM_RE.sub("", composed)
             composed, removed = COMPACT_GUIDE_RE.subn("", composed, count=1)
             if removed != 1:
                 raise RuntimeError("Homepage shared route helper is missing before composition")

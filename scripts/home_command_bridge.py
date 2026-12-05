@@ -28,6 +28,8 @@ def ensure_stylesheet(document: str, href: str) -> str:
 def apply_home_command_bridge(document: str) -> str:
     """Remove the superseded capability bundle and load live homepage styles."""
     document = CAPABILITY_STYLESHEET_RE.sub("", document, count=1)
+    if 'class="home-main"' in document:
+        return document
     document = ensure_stylesheet(document, COMMAND_STYLESHEET)
     document = ensure_stylesheet(document, TOOL_STRUCTURE_STYLESHEET)
     return document

@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Non-essential analytics load only after explicit consent through script.js. -->
+<title>Survey Sample Size &amp; Power Explorer | Cochran, FPC &amp; DEFF | Gurjas</title>
+<meta name="description" content="Estimate survey sample size with Cochran, finite-population and design-effect adjustments. Compare attrition and precision scenarios locally.">
+<link rel="canonical" href="https://gurjas.org/tools/sample-size-calculator/">
+<meta name="author" content="Gurjas Evidence and Policy Analytics">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#041226">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gurjas Evidence and Policy Analytics">
+<meta property="og:title" content="Survey Sample Size &amp; Power Explorer | Gurjas">
+<meta property="og:description" content="Estimate survey sample size with Cochran, finite-population and design-effect adjustments. Compare attrition and precision scenarios locally.">
+<meta property="og:url" content="https://gurjas.org/tools/sample-size-calculator/">
+<meta property="og:image" content="https://gurjas.org/assets/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Survey Sample Size &amp; Power Explorer | Gurjas">
+<meta name="twitter:description" content="Estimate survey sample size with Cochran, finite-population and design-effect adjustments. Compare attrition and precision scenarios locally.">
+<meta name="twitter:image" content="https://gurjas.org/assets/og-preview.png">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap" media="print" onload="this.media=&#39;all&#39;">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap"></noscript>
+<link rel="preload" as="style" href="../../style.css?v=30">
+<link rel="stylesheet" href="../../style.css?v=30">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gurjas.org/#org","name":"Gurjas Evidence and Policy Analytics","alternateName":"Gurjas","url":"https://gurjas.org/","logo":{"@type":"ImageObject","url":"https://gurjas.org/assets/gurjas-logo.png"},"email":"support@gurjas.org","foundingDate":"2026-06-29","founder":{"@type":"Person","name":"Gurpreet Kaur"},"address":{"@type":"PostalAddress","addressLocality":"Patiala","addressRegion":"Punjab","addressCountry":"IN"},"identifier":{"@type":"PropertyValue","propertyID":"Udyam Registration Number","value":"UDYAM-PB-17-0132009"},"description":"An independent, women-led research and policy analytics practice providing evidence synthesis, impact evaluation, policy analysis and institutional advisory.","knowsAbout":["Survey sampling","Cochran formula","Finite population correction","Design effect","Research design","Sample-size planning"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gurjas.org/"},{"@type":"ListItem","position":2,"name":"Research Tools","item":"https://gurjas.org/tools/"},{"@type":"ListItem","position":3,"name":"Survey Sample Size & Power Explorer","item":"https://gurjas.org/tools/sample-size-calculator/"}]},{"@type":"SoftwareApplication","name":"Survey Sample Size & Power Explorer","url":"https://gurjas.org/tools/sample-size-calculator/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","softwareVersion":"1.0","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@id":"https://gurjas.org/#org"},"description":"A browser-local survey sample-size calculator reporting Cochran's infinite-population n0, finite-population correction, design effect (DEFF), attrition inflation, Yamane/Slovin comparison warnings and a 3x3 sensitivity grid."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When should I use Cochran's formula instead of a regression or SEM power analysis?","acceptedAnswer":{"@type":"Answer","text":"Use Cochran's formula when your primary goal is estimating a single descriptive population proportion or prevalence within a target margin of error under probability sampling. If your hypotheses test regression slopes, group differences, mediation or structural equation models, run an inferential power analysis suited to that model rather than proportion precision alone."}},{"@type":"Question","name":"Why does Yamane's formula give a different sample size from Cochran's formula?","acceptedAnswer":{"@type":"Answer","text":"Yamane's simplified expression N / (1 + N e^2) implicitly fixes the expected proportion at p = 0.50 and approximates z ≈ 2.00 (about 95% confidence). It cannot adapt when you choose 90% or 99% confidence, a non-0.50 prior proportion, a cluster design effect above 1.0, or an attrition allowance."}},{"@type":"Question","name":"When should I apply finite-population correction (FPC) and design effect (DEFF)?","acceptedAnswer":{"@type":"Answer","text":"Apply FPC when sampling without replacement from a known finite sampling frame (especially when the initial sample exceeds roughly 5% of N). Increase DEFF above 1.0 whenever respondents are selected through clustered, stratified multistage or unequal-probability designs where intracluster correlation reduces effective sample precision."}},{"@type":"Question","name":"Should non-response or attrition be applied before or after DEFF?","acceptedAnswer":{"@type":"Answer","text":"Apply DEFF first to determine the required completed effective interviews for your survey design, then divide by (1 - anticipated non-response rate) to obtain the target recruitment or contact sample needed to achieve those completed responses."}}]}</script>
+</head>
+<body class="tool-page">
+<canvas class="evidence-field" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../../" aria-label="Gurjas Evidence and Policy Analytics — home">
+      <img src="../../assets/gurjas-mark.png" alt="" width="44" height="44">
+      <span class="brand-t">Gurjas<em>Evidence &amp; Policy Analytics</em></span>
+    </a>
+    <button class="nav-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="site-nav" aria-label="Primary">
+      <ul><li><a href="../../about/">About</a></li><li><a href="../../services/">Services</a></li><li><a href="../../tools/" aria-current="page">Tools</a></li><li><a href="../../knowledge/">Library</a></li><li><a href="../../insights/">Insights</a></li><li><a href="../../contact/" class="nav-cta">Contact</a></li></ul>
+      <div class="nav-trust">
+        <span class="nav-trust-h">Verified externally</span>
+        <a href="https://orcid.org/0000-0003-0337-7885" rel="noopener">ORCID ↗</a>
+        <a href="https://scholar.google.com/citations?user=d8Kd4ywAAAAJ" rel="noopener">Google Scholar ↗</a>
+        <a href="https://researchid.co/jasky786" rel="noopener">ResearchID ↗</a>
+        <a href="https://www.webofscience.com/wos/author/record/IQW-3142-2023" rel="noopener">Web of Science ↗</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Free Research Method Tool · Browser-Local</span>
+    <h1>Survey sample size &amp; power explorer</h1>
+    <p class="lede">Calculate Cochran’s infinite-population sample size (n<sub>0</sub>), finite-population correction (FPC), design-effect (DEFF) and attrition-adjusted recruitment targets alongside a 3×3 sensitivity table and a Yamane/Slovin assumption check.</p>
+  </div>
+</div>
+
+<section aria-labelledby="calculator-title">
+  <div class="wrap" style="max-width:960px">
+    <h2 id="calculator-title" class="sr-only">Survey sample-size calculator</h2>
+    <aside class="note" style="margin:0 0 2rem;padding:1.4rem 1.6rem;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold)">
+      <h2 style="margin:0 0 .8rem">What this tool can—and cannot—tell you</h2>
+      <p><strong>It plans sample precision for a single descriptive survey proportion.</strong> It applies Cochran’s proportion formula with optional finite-population correction, cluster design-effect scaling and expected non-response inflation directly inside your browser.</p>
+      <p style="margin:.7rem 0 0"><strong>Boundary:</strong> Survey-proportion precision planning aid—not a substitute for regression, ANOVA, multilevel, experimental or structural-equation power analysis. For structural equation models, use the <a href="../sem-sample-size-calculator/">SEM Sample Size Calculator</a> or commission a dedicated model-specific power analysis.</p>
+    </aside>
+
+    <div class="card tool-input-surface" style="gap:1.15rem">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.75rem">
+        <div>
+          <h3 style="margin:0">Survey precision &amp; design parameters</h3>
+          <p style="margin:.35rem 0 0;font-size:.92rem;color:var(--muted)">Calculations update live as you change any parameter. Load a scenario below or enter your own protocol assumptions.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:.5rem">
+          <button type="button" id="preset-default" class="btn btn-ghost" style="min-height:38px;padding:.45rem .9rem;font-size:.7rem">Default (95%, ±5%)</button>
+          <button type="button" id="preset-cluster" class="btn btn-ghost" style="min-height:38px;padding:.45rem .9rem;font-size:.7rem">Finite cluster (N = 1,500)</button>
+          <button type="button" id="preset-strict" class="btn btn-ghost" style="min-height:38px;padding:.45rem .9rem;font-size:.7rem">High precision (99%, ±3%)</button>
+        </div>
+      </div>
+
+      <div class="grid g2" style="gap:1.1rem">
+        <label for="conf">Confidence level (1 − &alpha;)
+          <select id="conf">
+            <option value="0.90">90% (z = 1.6449)</option>
+            <option value="0.95" selected>95% (z = 1.9600)</option>
+            <option value="0.99">99% (z = 2.5758)</option>
+          </select>
+        </label>
+        <label for="moe">Margin of error (±e, in %, 1 to 10)
+          <input id="moe" type="number" min="1" max="10" step="0.1" value="5">
+        </label>
+        <label for="prop">Expected population proportion (p, 0.01 to 0.99)
+          <input id="prop" type="number" min="0.01" max="0.99" step="0.01" value="0.50">
+        </label>
+        <label for="pop">Population size N (blank or 0 = infinite)
+          <input id="pop" type="number" min="0" step="1" value="" placeholder="Blank or 0 = infinite (e.g. 1500)">
+        </label>
+        <label for="deff">Design effect (DEFF, &ge; 1.0)
+          <input id="deff" type="number" min="1" max="10" step="0.1" value="1.0">
+        </label>
+        <label for="attrition">Anticipated non-response / attrition (%, 0 to 50)
+          <input id="attrition" type="number" min="0" max="50" step="1" value="10">
+        </label>
+      </div>
+
+      <p id="input-error" class="note" role="alert" hidden style="margin:0;border-left-color:#9b1c1c;background:#fff5f5;color:#7f1d1d"></p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:.85rem;align-items:center">
+        <button id="calc" type="button" class="btn btn-solid">Recalculate sample plan</button>
+        <span id="live-status" aria-live="polite" style="font-size:.86rem;color:var(--muted)"></span>
+      </div>
+    </div>
+
+    <div id="out" class="tool-result" data-tool-result>
+      <div class="grid g2" style="gap:1rem">
+        <div class="stat"><b id="res-n0">—</b><span>Cochran infinite-population base n<sub>0</sub> (<span id="res-n0-exact">—</span> exact)</span></div>
+        <div class="stat"><b id="res-nfpc">—</b><span>Finite-population corrected n<sub>FPC</sub> (<span id="res-fpc-meta">No FPC applied</span>)</span></div>
+        <div class="stat"><b id="res-deff">—</b><span>Design-effect adjusted completed n (<span id="res-deff-meta">DEFF = 1.0</span>)</span></div>
+        <div class="stat" style="border-top-color:var(--navy);background:#f7f5ee"><b id="res-final">—</b><span>Target recruitment n<sub>final</sub> (<span id="res-final-meta">Includes attrition buffer</span>)</span></div>
+      </div>
+
+      <div class="card" style="margin-top:1.5rem;border-top-color:var(--gold-d)">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.75rem">
+          <h3 style="margin:0">Yamane / Slovin comparison: <span id="res-yamane" style="color:var(--gold-d)">—</span></h3>
+          <span class="tool-badge tool-badge--warn" id="yamane-tag">Restricted assumption check</span>
+        </div>
+        <p id="yamane-note" style="margin:0;line-height:1.65"></p>
+      </div>
+
+      <p id="census-warning" class="note" hidden style="margin-top:1.25rem;border-left-color:var(--gold-d);background:#fffdf6"></p>
+
+      <h3 style="margin:2.2rem 0 .65rem">3×3 Sensitivity table (Confidence × Margin of error)</h3>
+      <p style="margin:0 0 1rem;font-size:.92rem;color:var(--muted)">Each cell shows <strong>precision base (n<sub>0</sub> or n<sub>FPC</sub>)</strong> and, underneath in parentheses, the <strong>target recruitment sample (n<sub>final</sub>)</strong> at your entered proportion p, population N, DEFF and attrition rate.</p>
+      <div class="table-scroll" role="region" aria-label="Sample size sensitivity table" tabindex="0" style="border-top:3px solid var(--gold)">
+        <table aria-label="Sample size sensitivity matrix across 90%, 95%, and 99% confidence levels and 3%, 5%, and 7% margins of error">
+          <thead>
+            <tr>
+              <th scope="col">Confidence level</th>
+              <th scope="col">±3% margin of error</th>
+              <th scope="col">±5% margin of error</th>
+              <th scope="col">±7% margin of error</th>
+            </tr>
+          </thead>
+          <tbody id="sens-body"></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:2.2rem 0 .8rem">APA-style sample-size planning record</h3>
+      <div class="card">
+        <p id="para" style="margin:0;font-family:var(--serif);font-size:1.02rem;line-height:1.8;color:var(--ink)"></p>
+      </div>
+
+      <div class="tool-actions">
+        <button id="copy" type="button" class="btn btn-solid">Copy APA summary + references</button>
+        <button id="export-audit" type="button" class="btn btn-ghost">Export Dossier (.md + .json)</button>
+        <button id="dl-json" type="button" class="btn btn-ghost">Download JSON</button>
+        <button id="dl-csv" type="button" class="btn btn-ghost">Download CSV</button>
+        <button id="print-plan" type="button" class="btn btn-ghost" onclick="window.print()">Print dossier</button>
+      </div>
+      <p id="copy-status" class="tool-copy-status" aria-live="polite"></p>
+
+      <h3 style="margin:2rem 0 .65rem">References (APA 7)</h3>
+      <ul id="refs" style="list-style:none;padding:0;margin:0;font-size:.92rem;line-height:1.85;color:var(--muted)">
+        <li>Bartlett, J. E., Kotrlik, J. W., &amp; Higgins, C. C. (2001). Organizational research: Determining appropriate sample size in survey research. <em>Information Technology, Learning, and Performance Journal, 19</em>(1), 43–50.</li>
+        <li>Cochran, W. G. (1977). <em>Sampling techniques</em> (3rd ed.). John Wiley &amp; Sons.</li>
+        <li>Kish, L. (1965). <em>Survey sampling</em>. John Wiley &amp; Sons.</li>
+        <li>Yamane, T. (1967). <em>Statistics: An introductory analysis</em> (2nd ed.). Harper &amp; Row.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band-cream" aria-labelledby="guide-title">
+  <div class="wrap" style="max-width:960px">
+    <div class="section-h">
+      <span class="eyebrow">Methodological Reference &amp; FAQ</span>
+      <h2 id="guide-title">How to document and defend survey sample sizes</h2>
+      <p class="lede">Reviewers ask why a sample target was chosen, not merely what number came out of a calculator. Document every assumption explicitly before data collection starts.</p>
+    </div>
+
+    <div class="prose">
+      <h3>Formula architecture</h3>
+      <p><strong>Cochran base (infinite frame):</strong> n<sub>0</sub> = z<sup>2</sup> · p · (1 − p) / e<sup>2</sup>. Setting p = 0.50 yields the maximum binomial variance p(1 − p) = 0.25 and therefore the largest base sample for a chosen confidence level and margin of error. When prior empirical studies establish a narrower expected prevalence (for example, p = 0.20), p(1 − p) decreases and n<sub>0</sub> falls proportionally.</p>
+      <p><strong>Finite-population correction (FPC):</strong> When sampling without replacement from a finite frame of size N, the variance shrinks as the sample fraction grows: n<sub>FPC</sub> = n<sub>0</sub> / (1 + (n<sub>0</sub> − 1) / N). When N is blank or 0, an effectively infinite population is assumed and no FPC reduction is applied.</p>
+      <p><strong>Design effect and non-response:</strong> Cluster sampling, stratification weights or household clustering raise variance relative to simple random sampling; multiplying by DEFF recovers the required completed sample. Dividing by (1 − r) converts completed interviews into the initial contact or recruitment sample needed to withstand expected refusal or attrition.</p>
+    </div>
+
+    <div style="margin-top:2rem">
+      <details class="faq">
+        <summary>When should I use Cochran's formula instead of a regression or SEM power analysis?</summary>
+        <p>Use Cochran's formula when your primary goal is estimating a single descriptive population proportion or prevalence within a target margin of error under probability sampling. If your hypotheses test regression slopes, group differences, mediation or structural equation models, run an inferential power analysis suited to that model rather than proportion precision alone.</p>
+      </details>
+      <details class="faq">
+        <summary>Why does Yamane's formula give a different sample size from Cochran's formula?</summary>
+        <p>Yamane's simplified expression N / (1 + N e<sup>2</sup>) implicitly fixes the expected proportion at p = 0.50 and approximates z ≈ 2.00 (about 95% confidence). It cannot adapt when you choose 90% or 99% confidence, a non-0.50 prior proportion, a cluster design effect above 1.0, or an attrition allowance.</p>
+      </details>
+      <details class="faq">
+        <summary>When should I apply finite-population correction (FPC) and design effect (DEFF)?</summary>
+        <p>Apply FPC when sampling without replacement from a known finite sampling frame (especially when the initial sample exceeds roughly 5% of N). Increase DEFF above 1.0 whenever respondents are selected through clustered, stratified multistage or unequal-probability designs where intracluster correlation reduces effective sample precision.</p>
+      </details>
+      <details class="faq">
+        <summary>Should non-response or attrition be applied before or after DEFF?</summary>
+        <p>Apply DEFF first to determine the required completed effective interviews for your survey design, then divide by (1 − anticipated non-response rate) to obtain the target recruitment or contact sample needed to achieve those completed responses.</p>
+      </details>
+    </div>
+
+    <div class="card card-feature" style="margin-top:2.4rem">
+      <h3 style="margin:0">Planning an inferential model, household survey or institutional evaluation?</h3>
+      <p style="margin:0">Need power calculations beyond a descriptive proportion—clustered field surveys, regression models, panel attrition or <a href="../sem-sample-size-calculator/">structural equation modelling bounds</a>? Gurjas reviews survey sampling plans and impact-evaluation designs with full source documentation.</p>
+      <div class="cta-row" style="margin-top:1rem">
+        <a class="btn btn-solid" href="../../services/research-methods/">See research methods support →</a>
+        <a class="btn btn-ghost" href="../../contact/?service=research-methods">Request a sampling review</a>
+      </div>
+    </div>
+
+    <p class="note" style="margin-top:1.75rem"><strong>Method version 1.0 · reviewed 28 November 2026.</strong> All calculations run locally in your browser without sending parameters to Gurjas. This calculator estimates sample precision for a single population proportion; it does not estimate power for multiple regression, mixed models, experiments or structural equation modelling.</p>
+  </div>
+</section>
+
+<script src="../../assets/tool-export.js?v=30" defer></script>
+<script>
+(function () {
+  "use strict";
+
+  function qnorm(p) {
+    var a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
+    var b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02, 6.680131188771972e+01, -1.328068155288572e+01];
+    var c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00, -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00];
+    var d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00];
+    var pl = 0.02425;
+    var q, r;
+    if (p < pl) {
+      q = Math.sqrt(-2 * Math.log(p));
+      return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+    }
+    if (p <= 1 - pl) {
+      q = p - 0.5;
+      r = q * q;
+      return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+    }
+    q = Math.sqrt(-2 * Math.log(1 - p));
+    return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+  }
+
+  var confEl = document.getElementById("conf");
+  var moeEl = document.getElementById("moe");
+  var propEl = document.getElementById("prop");
+  var popEl = document.getElementById("pop");
+  var deffEl = document.getElementById("deff");
+  var attrEl = document.getElementById("attrition");
+  var errEl = document.getElementById("input-error");
+  var liveEl = document.getElementById("live-status");
+
+  var latestSummary = "";
+  var latestState = null;
+
+  var REFERENCES = [
+    "Bartlett, J. E., Kotrlik, J. W., & Higgins, C. C. (2001). Organizational research: Determining appropriate sample size in survey research. Information Technology, Learning, and Performance Journal, 19(1), 43–50.",
+    "Cochran, W. G. (1977). Sampling techniques (3rd ed.). John Wiley & Sons.",
+    "Kish, L. (1965). Survey sampling. John Wiley & Sons.",
+    "Yamane, T. (1967). Statistics: An introductory analysis (2nd ed.). Harper & Row."
+  ];
+
+  function computePlan(conf, moePct, p, N, deff, attrPct) {
+    var z = qnorm(1 - (1 - conf) / 2);
+    var e = moePct / 100;
+    var r = attrPct / 100;
+    var n0Raw = (z * z * p * (1 - p)) / (e * e);
+    var n0 = Math.ceil(n0Raw);
+    var fpcRaw = N && N > 0 ? n0Raw / (1 + (n0Raw - 1) / N) : n0Raw;
+    var nFpc = N && N > 0 ? Math.ceil(fpcRaw) : n0;
+    var deffRaw = fpcRaw * deff;
+    var nDeff = Math.ceil(deffRaw);
+    var finalRaw = deffRaw / (1 - r);
+    var nFinal = Math.ceil(finalRaw);
+    var yamaneRaw = N && N > 0 ? N / (1 + N * e * e) : 1 / (e * e);
+    var nYamane = Math.ceil(yamaneRaw);
+    return {
+      conf: conf,
+      confPct: Math.round(conf * 100),
+      z: z,
+      moePct: moePct,
+      e: e,
+      p: p,
+      N: N || 0,
+      deff: deff,
+      attrPct: attrPct,
+      n0Raw: n0Raw,
+      n0: n0,
+      fpcRaw: fpcRaw,
+      nFpc: nFpc,
+      nDeff: nDeff,
+      nFinal: nFinal,
+      nYamane: nYamane,
+      yamaneLimitOnly: !(N && N > 0)
+    };
+  }
+
+  function fmtInt(n) {
+    return Number(n).toLocaleString("en-US");
+  }
+
+  function render() {
+    var conf = parseFloat(confEl.value);
+    var moePct = parseFloat(moeEl.value);
+    var p = parseFloat(propEl.value);
+    var popRaw = popEl.value.trim();
+    var N = popRaw === "" ? 0 : parseFloat(popRaw);
+    var deff = parseFloat(deffEl.value);
+    var attrPct = parseFloat(attrEl.value);
+
+    var problems = [];
+    if (!Number.isFinite(moePct) || moePct < 1 || moePct > 10) problems.push("Margin of error must stay between 1% and 10%.");
+    if (!Number.isFinite(p) || p <= 0 || p >= 1) problems.push("Expected proportion p must be strictly between 0 and 1 (e.g. 0.50).");
+    if (!Number.isFinite(N) || N < 0 || (N > 0 && Math.floor(N) !== N)) problems.push("Population size N must be blank, 0, or a positive whole number.");
+    if (!Number.isFinite(deff) || deff < 1 || deff > 10) problems.push("Design effect (DEFF) must be between 1.0 and 10.0.");
+    if (!Number.isFinite(attrPct) || attrPct < 0 || attrPct > 50) problems.push("Anticipated non-response rate must be between 0% and 50%.");
+
+    if (problems.length) {
+      errEl.textContent = problems.join(" ");
+      errEl.hidden = false;
+      liveEl.textContent = "Check input range above.";
+      return;
+    }
+    errEl.hidden = true;
+
+    var res = computePlan(conf, moePct, p, N, deff, attrPct);
+
+    document.getElementById("res-n0").textContent = "n₀ = " + fmtInt(res.n0);
+    document.getElementById("res-n0-exact").textContent = res.n0Raw.toFixed(2);
+
+    if (res.N > 0) {
+      document.getElementById("res-nfpc").textContent = "n_FPC = " + fmtInt(res.nFpc);
+      document.getElementById("res-fpc-meta").textContent = "Finite N = " + fmtInt(res.N) + " (" + res.fpcRaw.toFixed(2) + " exact)";
+    } else {
+      document.getElementById("res-nfpc").textContent = fmtInt(res.n0);
+      document.getElementById("res-fpc-meta").textContent = "No FPC applied (infinite population)";
+    }
+
+    document.getElementById("res-deff").textContent = fmtInt(res.nDeff);
+    document.getElementById("res-deff-meta").textContent = "DEFF = " + res.deff.toFixed(1) + "× completed sample";
+
+    document.getElementById("res-final").textContent = fmtInt(res.nFinal);
+    document.getElementById("res-final-meta").textContent = res.attrPct > 0
+      ? "Adjusts completed n for " + res.attrPct.toFixed(0) + "% non-response"
+      : "0% non-response buffer added";
+
+    var yamaneEl = document.getElementById("res-yamane");
+    var yamaneNoteEl = document.getElementById("yamane-note");
+    if (res.N > 0) {
+      yamaneEl.textContent = "n_Yamane = " + fmtInt(res.nYamane);
+      yamaneNoteEl.textContent = "Warning: Yamane/Slovin's N / (1 + N e²) assumes simple random sampling, maximum variance p = 0.50, fixed ~95% confidence (z ≈ 2.00), DEFF = 1.0 and 0% non-response. Under your entered settings (confidence " + res.confPct + "%, p = " + res.p.toFixed(2) + ", DEFF = " + res.deff.toFixed(1) + ", attrition = " + res.attrPct.toFixed(0) + "%), Cochran + FPC gives " + fmtInt(res.nFpc) + " completed responses and " + fmtInt(res.nFinal) + " target invitations—do not replace those adjustments with Yamane.";
+    } else {
+      yamaneEl.textContent = "Asymptotic limit = " + fmtInt(res.nYamane);
+      yamaneNoteEl.textContent = "Warning: Without a finite N, Yamane's N / (1 + N e²) converges to 1 / e² (" + fmtInt(res.nYamane) + " at ±" + res.moePct.toFixed(1) + "%), because it implicitly fixes p = 0.50 and z ≈ 2.00 (~95% confidence). It ignores custom confidence levels (90% / 99%), non-0.50 proportions, cluster design effects and attrition.";
+    }
+
+    var censusWarn = document.getElementById("census-warning");
+    if (res.N > 0 && res.nFinal > res.N) {
+      censusWarn.textContent = "Census boundary note: Target recruitment (" + fmtInt(res.nFinal) + ") exceeds the finite population N (" + fmtInt(res.N) + ") because of design-effect scaling and/or attrition inflation. You cannot invite more than N unique population units without redefining clusters or relaxing the non-response assumption.";
+      censusWarn.hidden = false;
+    } else {
+      censusWarn.hidden = true;
+    }
+
+    var tbody = document.getElementById("sens-body");
+    tbody.textContent = "";
+    var confGrid = [0.90, 0.95, 0.99];
+    var moeGrid = [3, 5, 7];
+    var sensRows = [];
+    confGrid.forEach(function (cVal) {
+      var tr = document.createElement("tr");
+      var th = document.createElement("th");
+      th.scope = "row";
+      th.style.textAlign = "left";
+      var cPct = Math.round(cVal * 100);
+      var cz = qnorm(1 - (1 - cVal) / 2);
+      th.textContent = cPct + "% (z = " + cz.toFixed(4) + ")";
+      tr.appendChild(th);
+
+      var csvCells = [cPct + "%"];
+      moeGrid.forEach(function (mVal) {
+        var cellPlan = computePlan(cVal, mVal, res.p, res.N, res.deff, res.attrPct);
+        var td = document.createElement("td");
+        var isActive = Math.abs(cVal - res.conf) < 1e-6 && Math.abs(mVal - res.moePct) < 1e-6;
+        if (isActive) {
+          td.style.background = "#f4edd9";
+          td.style.fontWeight = "600";
+        }
+        var baseLine = document.createElement("strong");
+        baseLine.textContent = (res.N > 0 ? "n_FPC = " : "n₀ = ") + fmtInt(cellPlan.nFpc);
+        td.appendChild(baseLine);
+
+        var subLine = document.createElement("span");
+        subLine.style.display = "block";
+        subLine.style.fontSize = ".82rem";
+        subLine.style.color = "var(--muted)";
+        subLine.textContent = "Target n_final = " + fmtInt(cellPlan.nFinal);
+        td.appendChild(subLine);
+
+        tr.appendChild(td);
+        csvCells.push(String(cellPlan.nFpc) + " (final " + String(cellPlan.nFinal) + ")");
+      });
+
+      tbody.appendChild(tr);
+      sensRows.push(csvCells);
+    });
+
+    var frameDesc = res.N > 0
+      ? "a finite target population of N = " + fmtInt(res.N)
+      : "an unbounded (infinite) population frame";
+    var fpcClause = res.N > 0
+      ? " Applying Cochran's finite-population correction reduced the required completed simple random sample to n_FPC = " + fmtInt(res.nFpc) + "."
+      : " Because the target frame was treated as large or infinite, no finite-population correction was applied (n = " + fmtInt(res.n0) + ").";
+    var paraText = "A priori survey sample-size calculation followed Cochran (1977) for a single population proportion with " + res.confPct + "% confidence (z = " + res.z.toFixed(4) + "), a margin of error of ±" + res.moePct.toFixed(1) + "% (e = " + res.e.toFixed(3) + "), and an assumed population proportion of p = " + res.p.toFixed(2) + " across " + frameDesc + ". The infinite-population base requirement was n₀ = " + fmtInt(res.n0) + " (" + res.n0Raw.toFixed(2) + " unrounded)." + fpcClause + " Accounting for a survey design effect of DEFF = " + res.deff.toFixed(1) + " (Kish, 1965) yielded " + fmtInt(res.nDeff) + " required completed responses; inflating for an anticipated " + res.attrPct.toFixed(0) + "% non-response rate produced a final target recruitment sample of n_final = " + fmtInt(res.nFinal) + " participants. (For reference only, Yamane's restricted fixed-parameter formula yields " + fmtInt(res.nYamane) + " and was not used for design sizing because it assumes p = 0.50, z ≈ 2.00, DEFF = 1.0, and zero attrition.)";
+
+    document.getElementById("para").textContent = paraText;
+    latestSummary = paraText + "\n\nReferences\n" + REFERENCES.join("\n") + "\n\nGenerated locally with the Gurjas Survey Sample Size & Power Explorer (method v1.0), https://gurjas.org/tools/sample-size-calculator/";
+    latestState = {
+      tool: "sample-size-calculator",
+      methodVersion: "1.0",
+      generatedAt: new Date().toISOString(),
+      inputs: {
+        confidenceLevel: res.conf,
+        zCritical: Number(res.z.toFixed(6)),
+        marginOfErrorPct: res.moePct,
+        expectedProportion: res.p,
+        populationSize: res.N > 0 ? res.N : "infinite",
+        designEffect: res.deff,
+        anticipatedNonResponsePct: res.attrPct
+      },
+      outputs: {
+        cochranN0Exact: Number(res.n0Raw.toFixed(4)),
+        cochranN0: res.n0,
+        fpcExact: Number(res.fpcRaw.toFixed(4)),
+        nFpc: res.nFpc,
+        completedWithDeff: res.nDeff,
+        targetRecruitmentNFinal: res.nFinal,
+        yamaneComparison: res.nYamane
+      },
+      sensitivityMatrix: sensRows,
+      apaSummary: paraText
+    };
+    liveEl.textContent = "Updated: Cochran n₀ = " + fmtInt(res.n0) + ", target recruitment n_final = " + fmtInt(res.nFinal) + ".";
+  }
+
+  [confEl, moeEl, propEl, popEl, deffEl, attrEl].forEach(function (el) {
+    el.addEventListener("input", render);
+    el.addEventListener("change", render);
+  });
+
+  document.getElementById("calc").addEventListener("click", function () {
+    render();
+    if (errEl.hidden) {
+      document.getElementById("out").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  });
+
+  document.getElementById("preset-default").addEventListener("click", function () {
+    confEl.value = "0.95";
+    moeEl.value = "5";
+    propEl.value = "0.50";
+    popEl.value = "";
+    deffEl.value = "1.0";
+    attrEl.value = "10";
+    render();
+  });
+
+  document.getElementById("preset-cluster").addEventListener("click", function () {
+    confEl.value = "0.95";
+    moeEl.value = "5";
+    propEl.value = "0.50";
+    popEl.value = "1500";
+    deffEl.value = "1.5";
+    attrEl.value = "15";
+    render();
+  });
+
+  document.getElementById("preset-strict").addEventListener("click", function () {
+    confEl.value = "0.99";
+    moeEl.value = "3";
+    propEl.value = "0.50";
+    popEl.value = "";
+    deffEl.value = "1.2";
+    attrEl.value = "10";
+    render();
+  });
+
+  function setStatus(msg) {
+    var el = document.getElementById("copy-status");
+    el.textContent = msg;
+  }
+
+  document.getElementById("copy").addEventListener("click", function () {
+    if (!latestSummary) return;
+    if (!navigator.clipboard) {
+      setStatus("Clipboard API unavailable in this context; use Download JSON/CSV or Print dossier.");
+      return;
+    }
+    navigator.clipboard.writeText(latestSummary).then(function () {
+      setStatus("APA sample-size summary and references copied.");
+    }, function () {
+      setStatus("Copy blocked by browser permissions; use Download JSON/CSV or Print dossier.");
+    });
+  });
+
+  function downloadFile(filename, mime, content) {
+    var blob = new Blob([content], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  document.getElementById("export-audit").addEventListener("click", function () {
+    if (!latestState) return;
+    if (!window.GurjasExport) {
+      setStatus("Audit export script unavailable; use Copy or Download JSON/CSV.");
+      return;
+    }
+    window.GurjasExport.download({
+      toolId: "sample-size-calculator",
+      toolName: "Survey Sample Size & Power Explorer",
+      methodVersion: "1.0",
+      inputs: latestState.inputs,
+      results: latestState.outputs,
+      limitations: [
+        "Plans precision for a single descriptive population proportion only.",
+        "Does not estimate statistical power for regression slopes, ANOVA, mixed models, experiments or structural equation models.",
+        "Yamane's simplified expression is shown strictly as a comparison warning because it fixes p = 0.50 and z ≈ 2.00."
+      ],
+      decisionBoundary: "Descriptive survey-proportion precision planning aid—not a substitute for regression, experimental or SEM power analysis."
+    }).then(function () {
+      setStatus("Dossier downloaded (.md and .json).");
+    }, function () {
+      setStatus("Download blocked in this browser.");
+    });
+  });
+
+  document.getElementById("dl-json").addEventListener("click", function () {
+    if (!latestState) return;
+    downloadFile("survey-sample-size-plan.json", "application/json;charset=utf-8", JSON.stringify(latestState, null, 2));
+    setStatus("Downloaded survey-sample-size-plan.json.");
+  });
+
+  document.getElementById("dl-csv").addEventListener("click", function () {
+    if (!latestState) return;
+    var lines = [
+      "Parameter,Value",
+      "Confidence level," + (latestState.inputs.confidenceLevel * 100).toFixed(0) + "%",
+      "Margin of error (%)," + latestState.inputs.marginOfErrorPct,
+      "Expected proportion (p)," + latestState.inputs.expectedProportion,
+      "Population size (N)," + latestState.inputs.populationSize,
+      "Design effect (DEFF)," + latestState.inputs.designEffect,
+      "Anticipated non-response (%)," + latestState.inputs.anticipatedNonResponsePct,
+      "Cochran base n0," + latestState.outputs.cochranN0,
+      "Finite-population corrected n_FPC," + latestState.outputs.nFpc,
+      "Completed sample with DEFF," + latestState.outputs.completedWithDeff,
+      "Target recruitment n_final," + latestState.outputs.targetRecruitmentNFinal,
+      "Yamane comparison (restricted p=0.5 ~95%)," + latestState.outputs.yamaneComparison,
+      "",
+      "Confidence,±3% MOE,±5% MOE,±7% MOE"
+    ];
+    latestState.sensitivityMatrix.forEach(function (row) {
+      lines.push(row.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(","));
+    });
+    downloadFile("survey-sample-size-sensitivity.csv", "text/csv;charset=utf-8", lines.join("\n"));
+    setStatus("Downloaded survey-sample-size-sensitivity.csv.");
+  });
+
+  render();
+})();
+</script>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img src="../../assets/gurjas-mark.png" alt="" width="34" height="34" loading="lazy">
+      <p><strong>Gurjas Evidence and Policy Analytics</strong><br>Evidence-led decisions for institutions, policy and impact.</p>
+      <p class="foot-meta">Registered Micro Enterprise · UDYAM-PB-17-0132009<br>Patiala, Punjab, India · Serving India, Canada &amp; global clients (remote)</p>
+      <p class="foot-meta"><a href="tel:+919877295825" style="color:inherit">+91 98772 95825</a> · <a href="https://wa.me/919877295825" rel="noopener" style="color:inherit">WhatsApp</a> · <a href="mailto:support@gurjas.org" style="color:inherit">support@gurjas.org</a></p>
+    </div>
+    <nav aria-label="Footer — practice"><h2 class="foot-h">Practice</h2><ul>
+      <li><a href="../../about/">About</a></li><li><a href="../../services/">Services</a></li>
+      <li><a href="../../methods/">Methodology</a></li><li><a href="../../research/">Research</a></li>
+      <li><a href="../../publications/">Publications</a></li><li><a href="../../tools/">Research Tools</a></li></ul></nav>
+    <nav aria-label="Footer — organisation"><h2 class="foot-h">Organisation</h2><ul>
+      <li><a href="../../people/">People</a></li>
+      <li><a href="../../resources/">Resource Centre</a></li><li><a href="../../contact/">Contact</a></li></ul></nav>
+    <nav aria-label="Footer — governance"><h2 class="foot-h">Governance</h2><ul>
+      <li><a href="../../governance/">Ethics &amp; Governance</a></li>
+      <li><a href="../../ethics-charter/">Ethics Charter</a></li>
+      <li><a href="../../faq/">FAQ</a></li>
+      <li><a href="../../privacy/">Privacy Policy</a></li><li><a href="../../terms/">Terms of Use</a></li></ul></nav>
+  </div>
+  <div class="wrap foot-base">
+    <p>© <span id="yr">2026</span> Gurjas Evidence and Policy Analytics. All rights reserved. Original content, research and tools; text and code may not be copied or reproduced without permission.</p>
+    <p>Our claims are built to be checked. Citations, review record and metrics link to independent third-party sources — <a href="https://orcid.org/0000-0003-0337-7885" rel="noopener">ORCID</a>, <a href="https://scholar.google.com/citations?user=d8Kd4ywAAAAJ" rel="noopener">Google Scholar</a>, <a href="https://researchid.co/jasky786" rel="noopener">ResearchID</a> and <a href="https://www.webofscience.com/wos/author/record/IQW-3142-2023" rel="noopener">Web of Science</a> — that only the named author can hold.</p>
+  </div>
+</footer>
+<script src="../../script.js?v=30" defer></script>
+</body>
+</html>

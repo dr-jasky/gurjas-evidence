@@ -486,14 +486,14 @@
   var WA = "https://wa.me/919877295825";
   var TEL = "tel:+919877295825";
   var FACTS = {
-    toolCount: 9,
+    toolCount: 18,
     predatoryCheckerSignals: 13,
     metrics: {
       journalArticles: 10,
       bookChapters: 4,
-      googleScholarCitations: 204,
-      hIndex: 8,
-      i10Index: 8,
+      googleScholarCitations: 224,
+      hIndex: 9,
+      i10Index: 9,
       ssrnPublicPapers: 14,
       ssrnViews: 6886,
       ssrnDownloads: 1300,
@@ -540,11 +540,17 @@
     if (guideList) {
       var guideItem = document.createElement("li");
       guideItem.className = "nav-guide-item";
-      guideItem.innerHTML = '<button class="nav-guide" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="gurjas-site-guide" data-site-guide><span aria-hidden="true"></span>Find your route</button>';
+      guideItem.innerHTML = '<button class="nav-guide" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="gurjas-site-guide" data-site-guide><span aria-hidden="true"></span>Find your route<kbd class="nav-guide-kbd" aria-hidden="true">⌘K</kbd></button>';
       var contactItem = guideList.querySelector(".nav-cta");
       guideList.insertBefore(guideItem, contactItem ? contactItem.parentElement : null);
       guideButton = guideItem.querySelector("[data-site-guide]");
     }
+  } else if (!guideButton.classList.contains("nav-guide--compact") && !guideButton.querySelector(".nav-guide-kbd")) {
+    var kbd = document.createElement("kbd");
+    kbd.className = "nav-guide-kbd";
+    kbd.setAttribute("aria-hidden", "true");
+    kbd.textContent = "⌘K";
+    guideButton.appendChild(kbd);
   }
 
   var panel = document.createElement("div");
@@ -598,9 +604,9 @@
     var pricing = FACTS.pricing || {};
     return {
       services: { k: ["service", "consult", "advisory", "evaluation", "analytics", "naac", "iqac", "doctoral", "ngo", "csr", "help with"], a: 'Gurjas provides research consulting, policy evaluation, impact analytics, institutional (NAAC/IQAC) advisory, doctoral methodology support and NGO/CSR research. See the current scope and indicative ranges on <a href="/services/">Services</a>.' },
-      tools: { k: ["tool", "calculator", "sample size", "reliability", "validity", "readiness", "triage", "timeline", "grant", "sem", "free"], a: 'There are ' + (FACTS.toolCount || 9) + ' free tools. Six process inputs locally; the Literature-neighbour Journal Shortlist, Journal Evidence Checker and Recorded APC Lookup query named public databases only after you submit a search. Open the <a href="/tools/">Tools hub</a>.' },
+      tools: { k: ["tool", "calculator", "sample size", "reliability", "validity", "readiness", "triage", "timeline", "grant", "sem", "htmt", "doi", "citation", "budget", "effect", "prisma", "disclosure", "credit", "coi", "free"], a: 'There are ' + (FACTS.toolCount || 18) + ' free tools. Twelve run locally in your browser or against a static register; six query named public APIs only after you submit a search (including optional OpenAlex enrichment). Open the <a href="/tools/">Tools hub</a>.' },
       checker: { k: ["predatory", "journal", "checker", "legit", "scopus", "doaj", "fake journal", "verify journal"], a: 'The <a href="/tools/predatory-journal-checker/">Journal Evidence Checker</a> reports source-labelled identity, registry, indexing-snapshot and clone-alert evidence. It does not calculate a legitimacy score or issue an automatic verdict.' },
-      pubs: { k: ["publication", "paper", "research record", "citation", "scholar", "author", "jaskirat"], a: 'The published record currently lists ' + (metrics.journalArticles || 10) + ' journal articles and ' + (metrics.bookChapters || 4) + ' book chapters, with a snapshot of ' + (metrics.googleScholarCitations || 204) + ' Google Scholar citations. Verify the sources on <a href="/publications/">Publications</a>.' },
+      pubs: { k: ["publication", "paper", "research record", "citation", "scholar", "author", "jaskirat"], a: 'The published record currently lists ' + (metrics.journalArticles || 10) + ' journal articles and ' + (metrics.bookChapters || 4) + ' book chapters, with a snapshot of ' + (metrics.googleScholarCitations || 224) + ' Google Scholar citations. Verify the sources on <a href="/publications/">Publications</a>.' },
       methods: { k: ["method", "sem", "fsqca", "nca", "ardl", "garch", "econometric", "statistic", "analysis", "prisma"], a: 'Methods include SEM/PLS-SEM, fsQCA and NCA, ARDL and GARCH-family econometrics, and PRISMA-style synthesis. See <a href="/methods/">Methodology</a>.' },
       contact: { k: ["contact", "consult", "book", "call", "talk", "reach", "quote", "scope", "hire", "engage", "start"], a: 'Use the <a href="/contact/">structured contact form</a>, email <a href="mailto:support@gurjas.org">support@gurjas.org</a>, or WhatsApp <a href="' + WA + '" rel="noopener">+91 98772 95825</a>. The published response target is ' + (contact.responseSla || "usually within two working days") + '.' },
       whatsapp: { k: ["whatsapp", "wa", "message", "phone", "number", "mobile"], a: 'WhatsApp: <a href="' + WA + '" rel="noopener">+91 98772 95825</a>; telephone: <a href="' + TEL + '">the same number</a>. This assistant is automated and cannot confirm live availability.' },
@@ -666,6 +672,17 @@
   if (guideButton) guideButton.addEventListener("click", open);
   closeButton.addEventListener("click", close);
   document.addEventListener("keydown", function (event) {
+    if (guideButton && panel.hidden && !event.altKey) {
+      var active = document.activeElement;
+      var inField = active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.tagName === "SELECT" || active.isContentEditable);
+      var isCmdK = (event.metaKey || event.ctrlKey) && !event.shiftKey && event.key.toLowerCase() === "k";
+      var isSlash = !inField && !event.metaKey && !event.ctrlKey && !event.shiftKey && event.key === "/";
+      if (isCmdK || isSlash) {
+        event.preventDefault();
+        open();
+        return;
+      }
+    }
     if (panel.hidden) return;
     if (event.key === "Escape") { event.preventDefault(); close(); return; }
     if (event.key !== "Tab") return;
@@ -894,4 +911,303 @@
   }
 
   window.GurjasTrackEvent = trackEvent;
+})();
+
+
+/* ── Phase 2 Homepage Console, Pre-Check & Interaction Handlers ── */
+(function () {
+  "use strict";
+
+  /* 1. Hero Instant Journal Pre-Check Redirect (target reads #q= hash) */
+  var JOURNAL_CHECK_ROUTE = "tools/predatory-journal-checker/";
+  var precheckForm = document.getElementById("gj-precheck-form");
+  var precheckInput = document.getElementById("gj-issn-input");
+
+  if (precheckForm && precheckInput) {
+    precheckForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var query = precheckInput.value.trim();
+      var target = query
+        ? JOURNAL_CHECK_ROUTE + "#q=" + encodeURIComponent(query)
+        : JOURNAL_CHECK_ROUTE;
+      window.location.href = target;
+    });
+  }
+
+  /* 2. Governed Tools Local Console Filter, Tab Keyboard Nav & Expand Toggle */
+  var searchInput = document.getElementById("gj-tool-search");
+  var tabButtons = Array.prototype.slice.call(document.querySelectorAll(".gj-tab-btn"));
+  var toolCards = Array.prototype.slice.call(document.querySelectorAll(".gj-tool-card"));
+  var statusEl = document.getElementById("gj-tool-status");
+  var emptyEl = document.getElementById("gj-tools-empty");
+  var expandWrap = document.getElementById("gj-expand-wrap");
+  var expandBtn = document.getElementById("gj-expand-tools");
+
+  if (toolCards.length > 0) {
+    var totalCount = toolCards.length;
+    var featuredCount = toolCards.filter(function (card) {
+      return card.dataset.featured === "true";
+    }).length || totalCount;
+    var activeCategory = "all";
+    var isExpanded = false;
+
+    var renderTools = function () {
+      var term = (searchInput ? searchInput.value : "").trim().toLowerCase();
+      var isFiltering = term.length > 0 || activeCategory !== "all";
+      var matchedCount = 0;
+      var visibleCount = 0;
+
+      toolCards.forEach(function (card) {
+        var cat = card.dataset.category || "";
+        var featured = card.dataset.featured === "true";
+        var searchable = (
+          card.textContent + " " + (card.dataset.keywords || "")
+        ).toLowerCase();
+
+        var matchesCategory = activeCategory === "all" || cat === activeCategory;
+        var matchesTerm = !term || searchable.indexOf(term) !== -1;
+        var matches = matchesCategory && matchesTerm;
+
+        if (matches) matchedCount += 1;
+
+        var shouldShow = matches && (isFiltering || isExpanded || featured);
+        card.classList.toggle("is-hidden", !shouldShow);
+        if (shouldShow) visibleCount += 1;
+      });
+
+      if (emptyEl) {
+        emptyEl.hidden = matchedCount !== 0;
+        emptyEl.style.display = matchedCount === 0 ? "block" : "none";
+      }
+
+      if (expandWrap && expandBtn) {
+        var showToggle = !isFiltering && matchedCount > featuredCount;
+        expandWrap.hidden = !showToggle;
+        expandWrap.style.display = showToggle ? "flex" : "none";
+        expandBtn.setAttribute("aria-expanded", String(isExpanded));
+        var labelSpan = expandBtn.querySelector("span:first-child");
+        var arrowSpan = expandBtn.querySelector("span[aria-hidden]");
+        if (labelSpan && arrowSpan) {
+          labelSpan.textContent = isExpanded
+            ? "Show featured " + featuredCount + " tools"
+            : "Show all " + totalCount + " governed tools";
+          arrowSpan.textContent = isExpanded ? "↑" : "↓";
+        } else {
+          expandBtn.textContent = isExpanded
+            ? "Show featured " + featuredCount + " tools ↑"
+            : "Show all " + totalCount + " governed tools ↓";
+        }
+      }
+
+      if (statusEl) {
+        if (!isFiltering && !isExpanded && visibleCount < totalCount) {
+          statusEl.textContent =
+            "Showing " + visibleCount + " featured of " + totalCount + " tools · filtering locally";
+        } else {
+          statusEl.textContent =
+            "Showing " + visibleCount + " of " + totalCount + " tools · filtering locally";
+        }
+      }
+    };
+
+    var activateTab = function (btn, moveFocus) {
+      activeCategory = btn.dataset.filter || "all";
+      tabButtons.forEach(function (b) {
+        var active = b === btn;
+        b.setAttribute("aria-pressed", String(active));
+        if (b.getAttribute("role") === "tab") {
+          b.setAttribute("aria-selected", String(active));
+          b.setAttribute("tabindex", active ? "0" : "-1");
+        }
+      });
+      if (moveFocus) btn.focus();
+      renderTools();
+    };
+
+    tabButtons.forEach(function (btn, index) {
+      btn.addEventListener("click", function () {
+        activateTab(btn, false);
+      });
+      btn.addEventListener("keydown", function (event) {
+        var target = null;
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+          target = tabButtons[(index + 1) % tabButtons.length];
+        } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+          target = tabButtons[(index - 1 + tabButtons.length) % tabButtons.length];
+        } else if (event.key === "Home") {
+          target = tabButtons[0];
+        } else if (event.key === "End") {
+          target = tabButtons[tabButtons.length - 1];
+        }
+        if (!target) return;
+        event.preventDefault();
+        activateTab(target, true);
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener("input", renderTools);
+      searchInput.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && searchInput.value) {
+          searchInput.value = "";
+          renderTools();
+        }
+      });
+    }
+
+    var heroFinder = document.getElementById("gj-hero-tool-finder");
+    var heroQuery = document.getElementById("gj-hero-tool-query");
+    var toolkitHeading = document.getElementById("toolkit-heading");
+    var allToolsTab = tabButtons.find(function (btn) { return btn.dataset.filter === "all"; });
+
+    if (heroFinder && heroQuery && searchInput && toolkitHeading && allToolsTab) {
+      heroFinder.addEventListener("submit", function (event) {
+        event.preventDefault();
+        // Reuse the same local matcher; a previous category must not hide results.
+        searchInput.value = heroQuery.value.trim();
+        activateTab(allToolsTab, false);
+        toolkitHeading.focus({ preventScroll: true });
+        toolkitHeading.scrollIntoView({ block: "start" });
+      });
+      heroFinder.hidden = false;
+    }
+
+    if (expandBtn) {
+      expandBtn.addEventListener("click", function () {
+        isExpanded = !isExpanded;
+        renderTools();
+      });
+    }
+
+    renderTools();
+  }
+
+  function copyText(text) {
+    if (!text) return Promise.reject();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) resolve();
+        else reject();
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  /* 3. Direct Email Routing Pill Copy Handler */
+  var copyStatus = document.getElementById("gj-copy-status");
+  document.querySelectorAll(".gj-email-pill").forEach(function (pill) {
+    var timer = null;
+    pill.addEventListener("click", function () {
+      var text = pill.getAttribute("data-copy");
+      copyText(text).then(function () {
+        pill.classList.add("is-copied");
+        if (copyStatus) {
+          copyStatus.textContent = "Copied " + text + " to clipboard";
+        }
+        if (timer) window.clearTimeout(timer);
+        timer = window.setTimeout(function () {
+          pill.classList.remove("is-copied");
+        }, 2000);
+      }).catch(function () {});
+    });
+  });
+
+  /* 4. Long-Form Insight Enhancements (Reading Progress, Active TOC & APA 7 Citation) */
+  var proseEl = document.querySelector("main .prose");
+  var bylineEl = document.querySelector("main .byline");
+  if (proseEl && bylineEl) {
+    var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reducedMotion) {
+      var bar = document.createElement("div");
+      bar.className = "gj-read-progress";
+      bar.setAttribute("aria-hidden", "true");
+      var barFill = document.createElement("span");
+      bar.appendChild(barFill);
+      document.body.appendChild(bar);
+
+      var rafPending = false;
+      var updateProgress = function () {
+        rafPending = false;
+        var rect = proseEl.getBoundingClientRect();
+        var total = Math.max(1, proseEl.offsetHeight - window.innerHeight * 0.65);
+        var passed = Math.min(total, Math.max(0, -rect.top + window.innerHeight * 0.25));
+        barFill.style.width = ((passed / total) * 100).toFixed(1) + "%";
+      };
+      window.addEventListener("scroll", function () {
+        if (rafPending) return;
+        rafPending = true;
+        window.requestAnimationFrame(updateProgress);
+      }, { passive: true });
+      updateProgress();
+    }
+
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+    if (tocLinks.length && "IntersectionObserver" in window) {
+      var linkMap = {};
+      var targets = [];
+      tocLinks.forEach(function (link) {
+        var id = link.getAttribute("href").slice(1);
+        var el = id ? document.getElementById(id) : null;
+        if (el) {
+          linkMap[id] = link;
+          targets.push(el);
+        }
+      });
+      if (targets.length) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            tocLinks.forEach(function (a) { a.removeAttribute("aria-current"); });
+            var activeLink = linkMap[entry.target.id];
+            if (activeLink) activeLink.setAttribute("aria-current", "true");
+          });
+        }, { rootMargin: "-18% 0px -68% 0px", threshold: 0 });
+        targets.forEach(function (el) { io.observe(el); });
+      }
+    }
+
+    if (!bylineEl.querySelector(".byline-cite-btn")) {
+      var citeBtn = document.createElement("button");
+      citeBtn.type = "button";
+      citeBtn.className = "byline-cite-btn";
+      citeBtn.textContent = "Copy APA 7 citation";
+      var citeStatus = document.createElement("span");
+      citeStatus.className = "byline-copy-status";
+      citeStatus.setAttribute("role", "status");
+      citeStatus.setAttribute("aria-live", "polite");
+      bylineEl.appendChild(citeBtn);
+      bylineEl.appendChild(citeStatus);
+
+      citeBtn.addEventListener("click", function () {
+        var h1 = document.querySelector("main h1");
+        var title = h1 ? h1.textContent.trim().replace(/\s+/g, " ") : document.title;
+        var canonEl = document.querySelector('link[rel="canonical"]');
+        var url = (canonEl && canonEl.href) || window.location.href;
+        var rawByline = bylineEl.textContent || "";
+        var authorAnchor = bylineEl.querySelector("a");
+        var authorText = authorAnchor ? authorAnchor.textContent.trim() : "Gurjas Evidence and Policy Analytics";
+        var apaAuthor = /jaskirat\s+singh/i.test(authorText) ? "Singh, J." : authorText;
+        var mDate = rawByline.match(/Published\s+(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/i);
+        var apaDate = mDate ? mDate[3] + ", " + mDate[2] + " " + mDate[1] : String(new Date().getFullYear());
+        var citation = apaAuthor + " (" + apaDate + "). " + title + ". Gurjas Evidence and Policy Analytics. " + url;
+        copyText(citation).then(function () {
+          citeStatus.textContent = "Copied APA 7 citation";
+          window.setTimeout(function () { citeStatus.textContent = ""; }, 2600);
+        }).catch(function () {});
+      });
+    }
+  }
 })();

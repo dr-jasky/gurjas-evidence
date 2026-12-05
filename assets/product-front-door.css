@@ -28,7 +28,7 @@
 .product-front-door__shell {
   position: relative;
   z-index: 1;
-  width: min(1180px, calc(100% - 40px));
+  width: min(var(--max, 1160px), calc(100% - 40px));
   margin: 0 auto;
 }
 
@@ -98,7 +98,7 @@
   min-width: 0;
   padding: 15px 16px;
   border: 1px solid rgba(255,255,255,.2);
-  border-radius: 12px;
+  border-radius: var(--radius-sm, 6px);
   color: var(--pfd-ink);
   background: #fff;
   font: inherit;
@@ -107,7 +107,7 @@
 .product-front-door__search button {
   padding: 0 16px;
   border: 1px solid rgba(255,255,255,.24);
-  border-radius: 12px;
+  border-radius: var(--radius-sm, 6px);
   color: #fff;
   background: transparent;
   font: inherit;
@@ -151,7 +151,7 @@
 .product-front-door__tools {
   margin-top: clamp(44px, 6vw, 72px);
   padding: clamp(24px, 4vw, 42px);
-  border-radius: 28px;
+  border-radius: var(--radius-md, 10px);
   color: var(--pfd-ink);
   background: var(--pfd-paper);
   box-shadow: 0 32px 100px rgba(0,0,0,.24);
@@ -202,12 +202,12 @@
 
 .product-front-door__card a {
   display: flex;
-  min-height: 176px;
+  min-height: 0;
   height: 100%;
   flex-direction: column;
-  padding: 21px;
-  border: 1px solid #dde2e8;
-  border-radius: 16px;
+  padding: clamp(1.35rem, 2.2vw, 1.65rem);
+  border: 1px solid var(--border-light-subtle, #e6e1d3);
+  border-radius: var(--radius-md, 10px);
   color: inherit;
   background: #fff;
   text-decoration: none;

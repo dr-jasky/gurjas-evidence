@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Non-essential analytics load only after explicit consent through script.js. -->
+<title>Research Grant Budget Planner | ICSSR, ANRF &amp; UGC | Gurjas</title>
+<meta name="description" content="Plan a multi-year research budget by cost category, flag compliance questions and export CSV or JSON. Your entries stay in your browser.">
+<link rel="canonical" href="https://gurjas.org/tools/research-grant-budget-planner/">
+<meta name="author" content="Gurjas Evidence and Policy Analytics">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#041226">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gurjas Evidence and Policy Analytics">
+<meta property="og:title" content="Research Grant Budget Planner | ICSSR, ANRF &amp; UGC | Gurjas">
+<meta property="og:description" content="Plan a multi-year research budget by cost category, flag compliance questions and export CSV or JSON. Your entries stay in your browser.">
+<meta property="og:url" content="https://gurjas.org/tools/research-grant-budget-planner/">
+<meta property="og:image" content="https://gurjas.org/assets/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Research Grant Budget Planner | ICSSR, ANRF &amp; UGC | Gurjas">
+<meta name="twitter:description" content="Plan a multi-year research budget by cost category, flag compliance questions and export CSV or JSON. Your entries stay in your browser.">
+<meta name="twitter:image" content="https://gurjas.org/assets/og-preview.png">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap" media="print" onload="this.media=&#39;all&#39;">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap"></noscript>
+<link rel="preload" as="style" href="../../style.css?v=30">
+<link rel="stylesheet" href="../../style.css?v=30">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gurjas.org/#org","name":"Gurjas Evidence and Policy Analytics","alternateName":"Gurjas","url":"https://gurjas.org/","logo":{"@type":"ImageObject","url":"https://gurjas.org/assets/gurjas-logo.png"},"email":"support@gurjas.org","foundingDate":"2026-06-29","founder":{"@type":"Person","name":"Gurpreet Kaur"},"address":{"@type":"PostalAddress","addressLocality":"Patiala","addressRegion":"Punjab","addressCountry":"IN"},"identifier":{"@type":"PropertyValue","propertyID":"Udyam Registration Number","value":"UDYAM-PB-17-0132009"},"description":"An independent, women-led research and policy analytics practice providing evidence synthesis, impact evaluation, policy analysis and institutional advisory.","knowsAbout":["Research grant budgeting","Institutional overhead compliance","Impact evaluation","Policy analysis","Research design"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gurjas.org/"},{"@type":"ListItem","position":2,"name":"Research Tools","item":"https://gurjas.org/tools/"},{"@type":"ListItem","position":3,"name":"Research Grant Budget & Compliance Planner","item":"https://gurjas.org/tools/research-grant-budget-planner/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this planner enforce official ICSSR, ANRF, or UGC budget rules?","acceptedAnswer":{"@type":"Answer","text":"No. It is an arithmetic planning and self-check worksheet. Eligible heads, fellowship stipends, TA/DA ceilings, capital admissibility, and institutional overhead rules differ by scheme and call year and must be verified against the official ICSSR, ANRF, UGC, or funder notification."}},{"@type":"Question","name":"Why does the planner offer two institutional overhead bases?","acceptedAnswer":{"@type":"Answer","text":"Some funding schemes compute institutional overhead as a percentage of all direct costs, whereas others exclude non-recurring capital equipment or apply a fixed percentage ceiling on recurring heads only. Selecting the basis matching your scheme prevents under- or over-estimating the overhead request."}},{"@type":"Question","name":"How should a zero-overhead grant scheme be modelled?","acceptedAnswer":{"@type":"Answer","text":"Set Scheme Overhead Cap to 0% and Institutional Overhead Rate to 0%. If any non-zero overhead rate remains above a 0% cap, the compliance check flags it directly so it can be removed before institutional sign-off."}},{"@type":"Question","name":"Are any budget numbers or justification notes uploaded to Gurjas?","acceptedAnswer":{"@type":"Answer","text":"No. All calculations, compliance checks, CSV/JSON/Markdown exports, and printable dossiers run strictly inside your browser with zero outbound network requests."}}]}</script>
+</head>
+<body class="tool-page">
+<canvas class="evidence-field" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../../" aria-label="Gurjas Evidence and Policy Analytics — home">
+      <img src="../../assets/gurjas-mark.png" alt="" width="44" height="44">
+      <span class="brand-t">Gurjas<em>Evidence &amp; Policy Analytics</em></span>
+    </a>
+    <button class="nav-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open primary navigation">Menu</button>
+    <nav id="nav" class="site-nav" aria-label="Primary">
+      <ul><li><a href="../../about/">About</a></li><li><a href="../../services/">Services</a></li><li><a href="../../tools/" aria-current="page">Tools</a></li><li><a href="../../knowledge/">Library</a></li><li><a href="../../insights/">Insights</a></li><li><a href="../../contact/" class="nav-cta">Contact</a></li></ul>
+      <div class="nav-trust">
+        <span class="nav-trust-h">Verified externally</span>
+        <a href="https://orcid.org/0000-0003-0337-7885" rel="noopener">ORCID ↗</a>
+        <a href="https://scholar.google.com/citations?user=d8Kd4ywAAAAJ" rel="noopener">Google Scholar ↗</a>
+        <a href="https://researchid.co/jasky786" rel="noopener">ResearchID ↗</a>
+        <a href="https://www.webofscience.com/wos/author/record/IQW-3142-2023" rel="noopener">Web of Science ↗</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Research Grant Budget & Compliance Planner","url":"https://gurjas.org/tools/research-grant-budget-planner/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","softwareVersion":"1.0","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@id":"https://gurjas.org/#org"},"description":"Browser-local 1 to 3 year research grant budget calculator across Staff, Fieldwork, Equipment, Consumables, Contingency, and Institutional Overhead, with scheme-cap compliance checks and CSV, JSON, Markdown, and print exports."}</script>
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Free Research Tool · 100% Browser-Local</span>
+    <h1>Research Grant Budget &amp; Compliance Planner</h1>
+    <p class="lede">Structure 1–3 year grant budgets across standard academic budget heads, calculate institutional overhead on all or recurring direct costs, flag cap and justification gaps locally, and export CSV, JSON, or printable dossiers.</p>
+  </div>
+</div>
+
+<section aria-labelledby="budget-workspace-title">
+  <div class="wrap" style="max-width:1040px">
+    <h2 id="budget-workspace-title" class="sr-only">Grant budget workspace</h2>
+    <aside class="note" style="margin:0 0 2rem;padding:1.4rem 1.6rem;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold)">
+      <h2 style="margin:0 0 .75rem">What this tool can—and cannot—tell you</h2>
+      <p><strong>It computes multi-year line totals, head percentage shares, overhead ratios, and self-checks against scheme caps you enter.</strong> Everything runs locally inside your browser; zero figures or notes are transmitted anywhere.</p>
+      <p style="margin:.65rem 0 0"><strong>Boundary:</strong> Planning worksheet only—actual eligible heads, JRF/RA/staff stipends, TA/DA norms, capital limits, and institutional overhead rules must be verified against the official <a href="../grant-deadline-tracker/">ICSSR, ANRF, UGC, or funder scheme notification</a> before submission.</p>
+    </aside>
+
+    <div class="card tool-input-surface" style="gap:1.25rem">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:.8rem">
+        <div>
+          <h3 style="margin:0">Scheme rules, duration &amp; yearly line items</h3>
+          <p style="margin:.35rem 0 0;font-size:.92rem;color:var(--muted)">Calculations update immediately. Load an illustrative starting template below or adjust caps to match your scheme.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:.5rem">
+          <button type="button" class="btn btn-ghost preset-btn" data-preset="pilot" style="min-height:38px;padding:.45rem .85rem;font-size:.7rem">1-yr Pilot (10% OH)</button>
+          <button type="button" class="btn btn-ghost preset-btn" data-preset="survey" style="min-height:38px;padding:.45rem .85rem;font-size:.7rem">2-yr Field Study (10% OH)</button>
+          <button type="button" class="btn btn-ghost preset-btn" data-preset="institutional" style="min-height:38px;padding:.45rem .85rem;font-size:.7rem">3-yr Multi-Year (15% OH)</button>
+          <button type="button" class="btn btn-ghost preset-btn" data-preset="zero-oh" style="min-height:38px;padding:.45rem .85rem;font-size:.7rem">Zero-Overhead (0% cap)</button>
+        </div>
+      </div>
+
+      <div class="grid g3" style="gap:.95rem">
+        <label style="grid-column:1/-1">Working grant / scheme title (local export label only)
+          <input id="grant-title" type="text" value="Urban Household DPI &amp; Financial Inclusion Field Study" placeholder="e.g. Proposed ICSSR Major Project Draft">
+        </label>
+        <label>Project duration
+          <select id="duration">
+            <option value="1">1 year</option>
+            <option value="2" selected>2 years</option>
+            <option value="3">3 years</option>
+          </select>
+        </label>
+        <label>Display currency
+          <select id="currency">
+            <option value="INR" selected>INR (₹ — Indian numbering)</option>
+            <option value="USD">USD ($ — US numbering)</option>
+            <option value="CAD">CAD ($ — US/CA numbering)</option>
+          </select>
+        </label>
+        <label>Overhead calculation basis
+          <select id="oh-basis">
+            <option value="all" selected>% of all direct costs</option>
+            <option value="recurring">% of recurring direct costs (excl. Equipment)</option>
+          </select>
+        </label>
+        <label>Institutional overhead rate (%)
+          <input id="oh-rate" type="number" min="0" max="40" step="0.5" value="10">
+        </label>
+        <label>Scheme overhead cap (%) — set 0 if disallowed
+          <input id="oh-cap" type="number" min="0" max="40" step="0.5" value="10">
+        </label>
+        <label>Contingency guideline cap (% of direct costs)
+          <input id="cont-cap" type="number" min="0" max="30" step="0.5" value="5">
+        </label>
+        <label style="grid-column:1/-1">Optional scheme total ceiling (blank = no ceiling check)
+          <input id="scheme-ceiling" type="number" min="0" step="1000" placeholder="e.g. 1500000">
+        </label>
+      </div>
+
+      <div class="tool-matrix-scroll" style="margin-top:.25rem">
+        <table class="tool-matrix">
+          <thead>
+            <tr>
+              <th scope="col" style="min-width:190px">Budget Head</th>
+              <th scope="col" style="min-width:110px">Type</th>
+              <th scope="col" style="min-width:115px">Year 1</th>
+              <th scope="col" id="th-in-y2" style="min-width:115px">Year 2</th>
+              <th scope="col" id="th-in-y3" style="min-width:115px">Year 3</th>
+              <th scope="col" style="min-width:210px">Line-Item Justification Note</th>
+            </tr>
+          </thead>
+          <tbody id="input-rows">
+            <tr data-head="staff">
+              <th scope="row" style="background:var(--cream)!important;color:var(--navy)!important;text-transform:none;font-family:var(--sans);font-size:.86rem;letter-spacing:0;white-space:normal">Project Staff / JRF / RA</th>
+              <td>Recurring</td>
+              <td><input type="number" min="0" step="500" value="360000" data-year="1" aria-label="Project Staff Year 1"></td>
+              <td><input type="number" min="0" step="500" value="360000" data-year="2" aria-label="Project Staff Year 2"></td>
+              <td><input type="number" min="0" step="500" value="0" data-year="3" aria-label="Project Staff Year 3"></td>
+              <td><input type="text" value="One full-time Research Assistant across fieldwork and coding phases." aria-label="Project Staff justification note" placeholder="Concise basis / role"></td>
+            </tr>
+            <tr data-head="fieldwork">
+              <th scope="row" style="background:var(--cream)!important;color:var(--navy)!important;text-transform:none;font-family:var(--sans);font-size:.86rem;letter-spacing:0;white-space:normal">Fieldwork &amp; Survey Travel</th>
+              <td>Recurring</td>
+              <td><input type="number" min="0" step="500" value="180000" data-year="1" aria-label="Fieldwork and Survey Travel Year 1"></td>
+              <td><input type="number" min="0" step="500" value="90000" data-year="2" aria-label="Fieldwork and Survey Travel Year 2"></td>
+              <td><input type="number" min="0" step="500" value="0" data-year="3" aria-label="Fieldwork and Survey Travel Year 3"></td>
+              <td><input type="text" value="Household survey enumeration, transport, and local field accommodation." aria-label="Fieldwork justification note" placeholder="Concise travel / sampling basis"></td>
+            </tr>
+            <tr data-head="equipment">
+              <th scope="row" style="background:var(--cream)!important;color:var(--navy)!important;text-transform:none;font-family:var(--sans);font-size:.86rem;letter-spacing:0;white-space:normal">Equipment / Software / Datasets</th>
+              <td>Non-recurring</td>
+              <td><input type="number" min="0" step="500" value="95000" data-year="1" aria-label="Equipment, Software and Datasets Year 1"></td>
+              <td><input type="number" min="0" step="500" value="0" data-year="2" aria-label="Equipment, Software and Datasets Year 2"></td>
+              <td><input type="number" min="0" step="500" value="0" data-year="3" aria-label="Equipment, Software and Datasets Year 3"></td>
+              <td><input type="text" value="Survey tablets and statistical software licences acquired in Year 1." aria-label="Equipment justification note" placeholder="Concise hardware / licence basis"></td>
+            </tr>
+            <tr data-head="consumables">
+              <th scope="row" style="background:var(--cream)!important;color:var(--navy)!important;text-transform:none;font-family:var(--sans);font-size:.86rem;letter-spacing:0;white-space:normal">Consumables &amp; Dissemination</th>
+              <td>Recurring</td>
+              <td><input type="number" min="0" step="500" value="45000" data-year="1" aria-label="Consumables and Dissemination Year 1"></td>
+              <td><input type="number" min="0" step="500" value="65000" data-year="2" aria-label="Consumables and Dissemination Year 2"></td>
+              <td><input type="number" min="0" step="500" value="0" data-year="3" aria-label="Consumables and Dissemination Year 3"></td>
+              <td><input type="text" value="Instrument printing, ethics review printing, and Year 2 stakeholder workshop." aria-label="Consumables justification note" placeholder="Concise consumables / dissemination basis"></td>
+            </tr>
+            <tr data-head="contingency">
+              <th scope="row" style="background:var(--cream)!important;color:var(--navy)!important;text-transform:none;font-family:var(--sans);font-size:.86rem;letter-spacing:0;white-space:normal">Contingency</th>
+              <td>Recurring</td>
+              <td><input type="number" min="0" step="500" value="25000" data-year="1" aria-label="Contingency Year 1"></td>
+              <td><input type="number" min="0" step="500" value="25000" data-year="2" aria-label="Contingency Year 2"></td>
+              <td><input type="number" min="0" step="500" value="0" data-year="3" aria-label="Contingency Year 3"></td>
+              <td><input type="text" value="Unforeseen local translation, postal, and audit miscellaneous expenses." aria-label="Contingency justification note" placeholder="Concise contingency basis"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:.75rem;align-items:center">
+        <button type="button" id="build-budget" class="btn btn-solid">Build budget &amp; compliance check</button>
+        <button type="button" id="clear-budget" class="btn btn-ghost">Zero all line amounts</button>
+      </div>
+    </div>
+
+    <div id="out" data-tool-result>
+      <div class="grid g3" style="margin-bottom:1.5rem">
+        <div class="stat"><b id="kpi-grand">—</b><span id="kpi-grand-note">Grand total grant budget</span></div>
+        <div class="stat"><b id="kpi-direct">—</b><span id="kpi-direct-note">Total direct costs</span></div>
+        <div class="stat"><b id="kpi-oh">—</b><span id="kpi-oh-note">Institutional overhead</span></div>
+      </div>
+
+      <div class="card" style="margin-bottom:1.5rem">
+        <div>
+          <span class="eyebrow" style="margin-bottom:.35rem">Year-wise &amp; head-wise breakdown</span>
+          <h3 id="summary-heading" style="margin:0">Budget Summary Schedule</h3>
+        </div>
+        <div class="table-scroll" role="region" aria-label="Budget summary schedule" tabindex="0">
+          <table>
+            <thead id="summary-head"></thead>
+            <tbody id="summary-body"></tbody>
+            <tfoot id="summary-foot"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:1.5rem">
+        <div>
+          <span class="eyebrow" style="margin-bottom:.35rem">Automated self-checks (against your entered scheme caps)</span>
+          <h3 style="margin:0">Compliance Checklist &amp; Flags</h3>
+        </div>
+        <ul id="compliance-list" style="list-style:none;padding:0;margin:0;display:grid;gap:.75rem"></ul>
+      </div>
+
+      <div class="card" style="gap:1rem">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.75rem">
+          <div>
+            <span class="eyebrow" style="margin-bottom:.35rem">Proposal annex draft</span>
+            <h3 style="margin:0">Copyable Budget Justification Summary</h3>
+          </div>
+          <span id="copy-status" class="tool-copy-status" role="status" aria-live="polite"></span>
+        </div>
+        <pre id="justification-text"></pre>
+        <div class="tool-actions">
+          <button type="button" id="copy-just" class="btn btn-solid">Copy justification summary</button>
+          <button type="button" id="download-csv" class="btn btn-ghost">Download CSV</button>
+          <button type="button" id="download-json" class="btn btn-ghost">Download JSON</button>
+          <button type="button" id="download-audit" class="btn btn-ghost">Download audit record (.md + .json)</button>
+          <button type="button" id="print-budget" class="btn btn-ghost" onclick="window.print()">Print budget dossier</button>
+        </div>
+        <p id="export-status" role="status" aria-live="polite" style="margin:0;font-size:.85rem;color:var(--muted)"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band-cream" aria-labelledby="budget-guide-title">
+  <div class="wrap" style="max-width:1040px">
+    <div class="section-h">
+      <span class="eyebrow">Methodology &amp; Funder Verification</span>
+      <h2 id="budget-guide-title">Structuring a defensible academic grant budget</h2>
+      <p class="lede">Method version 1.0 · reviewed 28 November 2026. Clean arithmetic never overrides scheme eligibility—verify every cap, remuneration rate, and overhead rule in the official call notice.</p>
+    </div>
+
+    <div class="prose">
+      <p>Grant review panels and institutional finance officers routinely return proposals not because the research question is weak, but because overhead is applied to ineligible capital equipment, contingency exceeds programme ceilings, or line-item justifications repeat percentages without stating physical units (person-months, survey villages, or days of travel).</p>
+      <p>Keep non-recurring equipment clearly separated from recurring direct costs, enter the official call ceiling above, and inspect every compliance flag before sending the budget forward for Head of Department or Registrar endorsement.</p>
+    </div>
+
+    <div style="margin-top:2rem">
+      <details class="faq">
+        <summary>Does this planner enforce official ICSSR, ANRF, or UGC budget rules?</summary>
+        <p>No. It is an arithmetic planning and self-check worksheet. Eligible heads, fellowship stipends, TA/DA ceilings, capital admissibility, and institutional overhead rules differ by scheme and call year and must be verified against the official <a href="../grant-deadline-tracker/">ICSSR, ANRF, UGC, or funder notification</a>.</p>
+      </details>
+      <details class="faq">
+        <summary>Why does the planner offer two institutional overhead bases?</summary>
+        <p>Some funding schemes compute institutional overhead as a percentage of all direct costs, whereas others exclude non-recurring capital equipment or apply a fixed percentage ceiling on recurring heads only. Selecting the basis matching your scheme prevents under- or over-estimating the overhead request.</p>
+      </details>
+      <details class="faq">
+        <summary>How should a zero-overhead grant scheme be modelled?</summary>
+        <p>Set <strong>Scheme overhead cap</strong> to <code>0%</code> and <strong>Institutional overhead rate</strong> to <code>0%</code>. If any non-zero overhead rate remains above a <code>0%</code> cap, the compliance check flags it directly so it can be removed before institutional sign-off.</p>
+      </details>
+      <details class="faq">
+        <summary>Are any budget numbers or justification notes uploaded to Gurjas?</summary>
+        <p>No. All calculations, compliance checks, CSV/JSON/Markdown exports, and printable dossiers run strictly inside your browser with zero outbound network requests.</p>
+      </details>
+    </div>
+
+    <p class="note" style="margin-top:2rem">Checking scheme calls or need methodological design and costing input for a proposal? Inspect the <a href="../grant-deadline-tracker/">Indian Research Grant Deadline Tracker</a>, explore <a href="../../services/impact-evaluation/">Impact Evaluation</a>, or <a href="../../contact/">write to us early</a>.</p>
+  </div>
+</section>
+
+<script src="../../assets/tool-export.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var PRESETS = {
+    pilot: {
+      title: "1-Year Exploratory Pilot Study (Illustrative Template)",
+      duration: 1,
+      currency: "INR",
+      ohBasis: "all",
+      ohRate: 10,
+      ohCap: 10,
+      contCap: 5,
+      ceiling: 600000,
+      rows: {
+        staff: [180000, 0, 0, "Part-time Research Associate for 6 months of instrument testing and data cleaning."],
+        fieldwork: [120000, 0, 0, "Pilot household visits and travel across two urban municipal wards."],
+        equipment: [60000, 0, 0, "Two field tablets and statistical software licence for pilot coding."],
+        consumables: [40000, 0, 0, "Bilingual consent forms, questionnaire printing, and transcription."],
+        contingency: [20000, 0, 0, "Miscellaneous pilot logistics and stationery within 5% ceiling."]
+      }
+    },
+    survey: {
+      title: "Urban Household DPI & Financial Inclusion Field Study",
+      duration: 2,
+      currency: "INR",
+      ohBasis: "all",
+      ohRate: 10,
+      ohCap: 10,
+      contCap: 5,
+      ceiling: "",
+      rows: {
+        staff: [360000, 360000, 0, "One full-time Research Assistant across fieldwork and coding phases."],
+        fieldwork: [180000, 90000, 0, "Household survey enumeration, transport, and local field accommodation."],
+        equipment: [95000, 0, 0, "Survey tablets and statistical software licences acquired in Year 1."],
+        consumables: [45000, 65000, 0, "Instrument printing, ethics review printing, and Year 2 stakeholder workshop."],
+        contingency: [25000, 25000, 0, "Unforeseen local translation, postal, and audit miscellaneous expenses."]
+      }
+    },
+    institutional: {
+      title: "3-Year Multi-State Institutional Evaluation Study (Illustrative Template)",
+      duration: 3,
+      currency: "INR",
+      ohBasis: "recurring",
+      ohRate: 15,
+      ohCap: 15,
+      contCap: 5,
+      ceiling: 2800000,
+      rows: {
+        staff: [450000, 480000, 360000, "One JRF/Project Associate and seasonal field coordinators across three rounds."],
+        fieldwork: [220000, 220000, 90000, "Baseline, midline, and endline travel across study districts."],
+        equipment: [140000, 0, 0, "Field data-collection tablets and secure encrypted workstation."],
+        consumables: [55000, 55000, 95000, "Survey consumables, data-documentation workshops, and open-access dissemination."],
+        contingency: [30000, 30000, 25000, "Contingency kept below 5% of total direct expenditure."]
+      }
+    },
+    "zero-oh": {
+      title: "Zero-Overhead Doctoral / Minor Fellowship Worksheet",
+      duration: 2,
+      currency: "INR",
+      ohBasis: "all",
+      ohRate: 0,
+      ohCap: 0,
+      contCap: 5,
+      ceiling: 500000,
+      rows: {
+        staff: [120000, 120000, 0, "Part-time field enumeration support calculated at daily institutional norms."],
+        fieldwork: [80000, 50000, 0, "Fieldwork travel and archive visits across two data-collection waves."],
+        equipment: [0, 0, 0, ""],
+        consumables: [30000, 35000, 0, "Questionnaire printing, stationery, and dissemination seminar."],
+        contingency: [10000, 10000, 0, "Contingency reserve for travel/printing variations."]
+      }
+    }
+  };
+
+  var grantTitleEl = document.getElementById("grant-title");
+  var durationEl = document.getElementById("duration");
+  var currencyEl = document.getElementById("currency");
+  var ohBasisEl = document.getElementById("oh-basis");
+  var ohRateEl = document.getElementById("oh-rate");
+  var ohCapEl = document.getElementById("oh-cap");
+  var contCapEl = document.getElementById("cont-cap");
+  var ceilingEl = document.getElementById("scheme-ceiling");
+  var thInY2 = document.getElementById("th-in-y2");
+  var thInY3 = document.getElementById("th-in-y3");
+  var inputRowsEl = document.getElementById("input-rows");
+
+  var outEl = document.getElementById("out");
+  var kpiGrandEl = document.getElementById("kpi-grand");
+  var kpiGrandNoteEl = document.getElementById("kpi-grand-note");
+  var kpiDirectEl = document.getElementById("kpi-direct");
+  var kpiDirectNoteEl = document.getElementById("kpi-direct-note");
+  var kpiOhEl = document.getElementById("kpi-oh");
+  var kpiOhNoteEl = document.getElementById("kpi-oh-note");
+  var summaryHeadingEl = document.getElementById("summary-heading");
+  var summaryHeadEl = document.getElementById("summary-head");
+  var summaryBodyEl = document.getElementById("summary-body");
+  var summaryFootEl = document.getElementById("summary-foot");
+  var complianceListEl = document.getElementById("compliance-list");
+  var justificationTextEl = document.getElementById("justification-text");
+  var copyStatusEl = document.getElementById("copy-status");
+  var exportStatusEl = document.getElementById("export-status");
+
+  var latestState = null;
+
+  function esc(str) {
+    var s = document.createElement("span");
+    s.textContent = str == null ? "" : String(str);
+    return s.innerHTML;
+  }
+
+  function nonNegNum(val) {
+    var n = parseFloat(val);
+    return isFinite(n) && n > 0 ? n : 0;
+  }
+
+  function formatMoney(amount, currency) {
+    var locale = currency === "INR" ? "en-IN" : (currency === "CAD" ? "en-CA" : "en-US");
+    var symbol = currency === "INR" ? "₹" : (currency === "CAD" ? "CA$" : "$");
+    var rounded = Math.round(amount * 100) / 100;
+    var hasDecimals = Math.abs(rounded - Math.round(rounded)) > 0.005;
+    return symbol + rounded.toLocaleString(locale, {
+      minimumFractionDigits: hasDecimals ? 2 : 0,
+      maximumFractionDigits: hasDecimals ? 2 : 0
+    });
+  }
+
+  function syncDurationInputs(duration) {
+    thInY2.style.opacity = duration >= 2 ? "1" : ".4";
+    thInY3.style.opacity = duration >= 3 ? "1" : ".4";
+    Array.prototype.slice.call(inputRowsEl.querySelectorAll("tr")).forEach(function (tr) {
+      var y2 = tr.querySelector('input[data-year="2"]');
+      var y3 = tr.querySelector('input[data-year="3"]');
+      if (y2) y2.disabled = duration < 2;
+      if (y3) y3.disabled = duration < 3;
+    });
+  }
+
+  function readState() {
+    var duration = parseInt(durationEl.value, 10) || 2;
+    var currency = currencyEl.value || "INR";
+    var ohBasis = ohBasisEl.value || "all";
+    var ohRate = nonNegNum(ohRateEl.value);
+    var ohCap = nonNegNum(ohCapEl.value);
+    var contCapRaw = String(contCapEl.value || "").trim();
+    var contCap = contCapRaw === "" ? null : nonNegNum(contCapRaw);
+    var ceilingRaw = String(ceilingEl.value || "").trim();
+    var ceiling = ceilingRaw === "" ? null : nonNegNum(ceilingRaw);
+    var title = (grantTitleEl.value || "").trim() || "Untitled Grant Proposal Budget";
+
+    syncDurationInputs(duration);
+
+    var heads = [];
+    var directYears = [0, 0, 0];
+    var recurringTotal = 0;
+    var equipmentTotal = 0;
+
+    Array.prototype.slice.call(inputRowsEl.querySelectorAll("tr")).forEach(function (tr) {
+      var key = tr.getAttribute("data-head");
+      var label = tr.querySelector("th").textContent.trim();
+      var classification = tr.children[1].textContent.trim();
+      var y1 = nonNegNum(tr.querySelector('input[data-year="1"]').value);
+      var y2 = duration >= 2 ? nonNegNum(tr.querySelector('input[data-year="2"]').value) : 0;
+      var y3 = duration >= 3 ? nonNegNum(tr.querySelector('input[data-year="3"]').value) : 0;
+      var note = tr.querySelector('input[type="text"]').value.trim();
+      var total = y1 + y2 + y3;
+
+      directYears[0] += y1;
+      directYears[1] += y2;
+      directYears[2] += y3;
+
+      if (key === "equipment") {
+        equipmentTotal += total;
+      } else {
+        recurringTotal += total;
+      }
+
+      heads.push({
+        key: key,
+        label: label,
+        classification: classification,
+        y1: y1,
+        y2: y2,
+        y3: y3,
+        total: total,
+        note: note
+      });
+    });
+
+    var directTotal = directYears[0] + directYears[1] + directYears[2];
+    var ohYears = heads.reduce(function (acc, h) {
+      if (ohBasis === "recurring" && h.key === "equipment") return acc;
+      acc[0] += h.y1 * (ohRate / 100);
+      acc[1] += h.y2 * (ohRate / 100);
+      acc[2] += h.y3 * (ohRate / 100);
+      return acc;
+    }, [0, 0, 0]);
+    var ohBasisTotal = ohBasis === "recurring" ? recurringTotal : directTotal;
+    var ohTotal = ohYears[0] + ohYears[1] + ohYears[2];
+    var grandYears = [
+      directYears[0] + ohYears[0],
+      directYears[1] + ohYears[1],
+      directYears[2] + ohYears[2]
+    ];
+    var grandTotal = directTotal + ohTotal;
+    var contingencyHead = heads.filter(function (h) { return h.key === "contingency"; })[0];
+    var contingencyTotal = contingencyHead ? contingencyHead.total : 0;
+
+    return {
+      title: title,
+      duration: duration,
+      currency: currency,
+      ohBasis: ohBasis,
+      ohRate: ohRate,
+      ohCap: ohCap,
+      contCap: contCap,
+      ceiling: ceiling,
+      heads: heads,
+      directYears: directYears,
+      directTotal: directTotal,
+      recurringTotal: recurringTotal,
+      equipmentTotal: equipmentTotal,
+      contingencyTotal: contingencyTotal,
+      ohBasisTotal: ohBasisTotal,
+      ohYears: ohYears,
+      ohTotal: ohTotal,
+      grandYears: grandYears,
+      grandTotal: grandTotal
+    };
+  }
+
+  function pct(part, whole) {
+    if (!whole || whole <= 0) return 0;
+    return (part / whole) * 100;
+  }
+
+  function buildComplianceFlags(s) {
+    var flags = [];
+
+    // 1. Overhead Cap
+    if (s.ohCap === 0 && s.ohRate > 0) {
+      flags.push({
+        level: "flag",
+        badge: "Exceeds 0% cap",
+        text: "Institutional overhead rate (" + s.ohRate + "%) is non-zero while the scheme overhead cap is set to 0% (disallowed). Set overhead rate to 0% or verify if this scheme permits institutional charges."
+      });
+    } else if (s.ohRate > s.ohCap) {
+      flags.push({
+        level: "flag",
+        badge: "Exceeds entered cap",
+        text: "Institutional overhead rate (" + s.ohRate + "%) exceeds your configured scheme cap (" + s.ohCap + "%). Reduce the rate by " + (s.ohRate - s.ohCap).toFixed(1) + " percentage points or verify scheme rules."
+      });
+    } else if (s.ohRate > 0 && s.ohBasis === "all" && s.equipmentTotal > 0) {
+      flags.push({
+        level: "warn",
+        badge: "Verify OH basis",
+        text: "Overhead (" + s.ohRate + "%) is within the " + s.ohCap + "% cap, calculated on all direct costs including Equipment (" + formatMoney(s.equipmentTotal, s.currency) + "). Confirm whether your funder excludes capital equipment from the overhead base."
+      });
+    } else {
+      flags.push({
+        level: "pass",
+        badge: "Aligned",
+        text: "Institutional overhead (" + s.ohRate + "% = " + formatMoney(s.ohTotal, s.currency) + ") is within the configured scheme cap (" + s.ohCap + "%)."
+      });
+    }
+
+    // 2. Contingency Cap
+    var contPctDirect = pct(s.contingencyTotal, s.directTotal);
+    if (s.contCap !== null) {
+      if (s.directTotal > 0 && contPctDirect > s.contCap + 0.001) {
+        flags.push({
+          level: "flag",
+          badge: "Exceeds contingency cap",
+          text: "Contingency (" + formatMoney(s.contingencyTotal, s.currency) + ") is " + contPctDirect.toFixed(1) + "% of direct costs, above the configured " + s.contCap + "% cap."
+        });
+      } else {
+        flags.push({
+          level: "pass",
+          badge: "Aligned",
+          text: "Contingency accounts for " + contPctDirect.toFixed(1) + "% of direct costs (within your " + s.contCap + "% guideline threshold)."
+        });
+      }
+    } else {
+      flags.push({
+        level: "warn",
+        badge: "No cap entered",
+        text: "Contingency guideline cap is blank; Contingency accounts for " + contPctDirect.toFixed(1) + "% of direct costs."
+      });
+    }
+
+    // 3. Scheme Ceiling
+    if (s.ceiling !== null) {
+      if (s.grandTotal > s.ceiling) {
+        flags.push({
+          level: "flag",
+          badge: "Over scheme ceiling",
+          text: "Grand total (" + formatMoney(s.grandTotal, s.currency) + ") exceeds the entered scheme ceiling (" + formatMoney(s.ceiling, s.currency) + ") by " + formatMoney(s.grandTotal - s.ceiling, s.currency) + "."
+        });
+      } else {
+        flags.push({
+          level: "pass",
+          badge: "Within ceiling",
+          text: "Grand total (" + formatMoney(s.grandTotal, s.currency) + ") stays within the entered ceiling (" + formatMoney(s.ceiling, s.currency) + "), leaving " + formatMoney(s.ceiling - s.grandTotal, s.currency) + " headroom."
+        });
+      }
+    } else {
+      flags.push({
+        level: "warn",
+        badge: "Optional check skipped",
+        text: "No maximum scheme ceiling entered. Add your call's financial cap above to verify total headroom."
+      });
+    }
+
+    // 4. Justification Notes
+    var missingNotes = s.heads.filter(function (h) { return h.total > 0 && !h.note; }).map(function (h) { return h.label; });
+    var fundedCount = s.heads.filter(function (h) { return h.total > 0; }).length;
+    if (fundedCount === 0) {
+      flags.push({
+        level: "warn",
+        badge: "All zeros",
+        text: "No direct expenditure amounts are entered yet."
+      });
+    } else if (missingNotes.length) {
+      flags.push({
+        level: "warn",
+        badge: "Missing justification",
+        text: "Funded line items missing a written justification note: " + missingNotes.join("; ") + "."
+      });
+    } else {
+      flags.push({
+        level: "pass",
+        badge: "Notes documented",
+        text: "All " + fundedCount + " funded direct budget heads include a justification note."
+      });
+    }
+
+    // 5. Capital / Equipment Share
+    var equipPct = pct(s.equipmentTotal, s.grandTotal);
+    if (equipPct > 30) {
+      flags.push({
+        level: "warn",
+        badge: "High capital share",
+        text: "Equipment / Software / Datasets represents " + equipPct.toFixed(1) + "% of the total budget (" + formatMoney(s.equipmentTotal, s.currency) + "). Verify capital ceilings and institutional procurement rules."
+      });
+    } else {
+      flags.push({
+        level: "pass",
+        badge: "Capital share",
+        text: "Non-recurring Equipment / Software / Datasets accounts for " + equipPct.toFixed(1) + "% of the grand total grant budget."
+      });
+    }
+
+    return flags;
+  }
+
+  function buildJustificationText(s, flags) {
+    var lines = [
+      "BUDGET & COMPLIANCE SUMMARY — " + s.title,
+      "Duration: " + s.duration + " year" + (s.duration === 1 ? "" : "s") +
+        " | Currency: " + s.currency +
+        " | Overhead basis: " + (s.ohBasis === "recurring" ? s.ohRate + "% of recurring direct costs (excl. Equipment)" : s.ohRate + "% of all direct costs"),
+      "",
+      "TOTAL SUMMARY:",
+      "- Total Direct Costs: " + formatMoney(s.directTotal, s.currency) + " (" + pct(s.directTotal, s.grandTotal).toFixed(1) + "% of grand total; Recurring: " + formatMoney(s.recurringTotal, s.currency) + "; Non-recurring Equipment: " + formatMoney(s.equipmentTotal, s.currency) + ")",
+      "- Institutional Overhead (" + s.ohRate + "%): " + formatMoney(s.ohTotal, s.currency) + " (" + pct(s.ohTotal, s.grandTotal).toFixed(1) + "% of grand total)",
+      "- Grand Total Grant Request: " + formatMoney(s.grandTotal, s.currency) + (s.ceiling !== null ? " (Entered scheme ceiling: " + formatMoney(s.ceiling, s.currency) + ")" : ""),
+      "",
+      "LINE-ITEM BUDGET & JUSTIFICATION:"
+    ];
+
+    s.heads.forEach(function (h, idx) {
+      if (h.total <= 0 && !h.note) return;
+      var yrParts = ["Y1: " + formatMoney(h.y1, s.currency)];
+      if (s.duration >= 2) yrParts.push("Y2: " + formatMoney(h.y2, s.currency));
+      if (s.duration >= 3) yrParts.push("Y3: " + formatMoney(h.y3, s.currency));
+      lines.push((idx + 1) + ". " + h.label + " [" + h.classification + "]: " + formatMoney(h.total, s.currency) +
+        " (" + pct(h.total, s.grandTotal).toFixed(1) + "% of total; " + yrParts.join(", ") + ")");
+      lines.push("   Justification: " + (h.note || "[Justification note pending]"));
+    });
+
+    var ohYrParts = ["Y1: " + formatMoney(s.ohYears[0], s.currency)];
+    if (s.duration >= 2) ohYrParts.push("Y2: " + formatMoney(s.ohYears[1], s.currency));
+    if (s.duration >= 3) ohYrParts.push("Y3: " + formatMoney(s.ohYears[2], s.currency));
+    lines.push("6. Institutional Overhead (" + s.ohRate + "%): " + formatMoney(s.ohTotal, s.currency) +
+      " (" + pct(s.ohTotal, s.grandTotal).toFixed(1) + "% of total; " + ohYrParts.join(", ") + ")");
+    lines.push("   Basis: Applied to " + formatMoney(s.ohBasisTotal, s.currency) + " (" + (s.ohBasis === "recurring" ? "recurring direct costs excluding Equipment" : "all direct costs") + "); configured scheme cap = " + s.ohCap + "%.");
+
+    lines.push("", "SELF-CHECK NOTES:");
+    flags.forEach(function (f) {
+      lines.push("- [" + f.badge.toUpperCase() + "] " + f.text);
+    });
+    lines.push("", "Disclaimer: Planning worksheet generated locally in browser. Verify official scheme guidelines, fellowship norms, and institutional approvals prior to submission.");
+    return lines.join("\n");
+  }
+
+  function render() {
+    var s = readState();
+    var flags = buildComplianceFlags(s);
+    var justification = buildJustificationText(s, flags);
+    latestState = { state: s, flags: flags, justification: justification };
+
+    kpiGrandEl.textContent = formatMoney(s.grandTotal, s.currency);
+    kpiGrandNoteEl.textContent = s.ceiling !== null
+      ? (s.grandTotal <= s.ceiling ? "Within " + formatMoney(s.ceiling, s.currency) + " entered ceiling" : "Exceeds " + formatMoney(s.ceiling, s.currency) + " ceiling")
+      : s.duration + "-year total (" + s.currency + ")";
+
+    kpiDirectEl.textContent = formatMoney(s.directTotal, s.currency);
+    kpiDirectNoteEl.textContent = "Recurring " + formatMoney(s.recurringTotal, s.currency) + " · Capital " + formatMoney(s.equipmentTotal, s.currency);
+
+    kpiOhEl.textContent = formatMoney(s.ohTotal, s.currency);
+    kpiOhNoteEl.textContent = s.ohRate + "% of " + (s.ohBasis === "recurring" ? "recurring direct" : "direct") + " · " + pct(s.ohTotal, s.grandTotal).toFixed(1) + "% of grand total";
+
+    summaryHeadingEl.textContent = s.title + " (" + s.duration + "-Year Schedule)";
+
+    var headCells = '<th scope="col">Budget Head</th><th scope="col">Class</th><th scope="col" style="text-align:right">Year 1</th>';
+    if (s.duration >= 2) headCells += '<th scope="col" style="text-align:right">Year 2</th>';
+    if (s.duration >= 3) headCells += '<th scope="col" style="text-align:right">Year 3</th>';
+    headCells += '<th scope="col" style="text-align:right">Total</th><th scope="col" style="text-align:right">% Share</th>';
+    summaryHeadEl.innerHTML = "<tr>" + headCells + "</tr>";
+
+    summaryBodyEl.innerHTML = s.heads.map(function (h) {
+      var cells = "<td><strong>" + esc(h.label) + "</strong></td><td>" + esc(h.classification) + '</td><td style="text-align:right;font-variant-numeric:tabular-nums">' + esc(formatMoney(h.y1, s.currency)) + "</td>";
+      if (s.duration >= 2) cells += '<td style="text-align:right;font-variant-numeric:tabular-nums">' + esc(formatMoney(h.y2, s.currency)) + "</td>";
+      if (s.duration >= 3) cells += '<td style="text-align:right;font-variant-numeric:tabular-nums">' + esc(formatMoney(h.y3, s.currency)) + "</td>";
+      cells += '<td style="text-align:right;font-weight:600;font-variant-numeric:tabular-nums">' + esc(formatMoney(h.total, s.currency)) + '</td><td style="text-align:right;font-variant-numeric:tabular-nums">' + pct(h.total, s.grandTotal).toFixed(1) + "%</td>";
+      return "<tr>" + cells + "</tr>";
+    }).join("");
+
+    var directFoot = '<tr style="background:#f7f4ec;font-weight:600"><td>Subtotal · Direct Costs</td><td>Direct basis</td><td style="text-align:right;font-variant-numeric:tabular-nums">' + esc(formatMoney(s.directYears[0], s.currency)) + "</td>";
+    if (s.duration >= 2) directFoot += '<td style="text-align:right;font-variant-numeric:tabular-nums">' + esc(formatMoney(s.directYears[1], s.currency)) + "</td>";
+    if (s.duration >= 3) directFoot += '<td style="text-align:right;font-variant-numeric:tabular-nums">' + esc(formatMoney(s.directYears[2], s.currency)) + "</td>";
+    directFoot += '<td style="text-align:right;font-variant-numeric:tabular-nums">' + esc(formatMoney(s.directTotal, s.currency)) + '</td><td style="text-align:right;font-variant-numeric:tabular-nums">' + pct(s.directTotal, s.grandTotal).toFixed(1) + "%</td></tr>";
+
+    var ohFoot = '<tr><td>Institutional Overhead (' + esc(String(s.ohRate)) + '%)</td><td>' + (s.ohBasis === "recurring" ? "Recurring basis" : "Direct basis") + '</td><td style="text-align:right;font-variant-numeric:tabular-nums">' + esc(formatMoney(s.ohYears[0], s.currency)) + "</td>";
+    if (s.duration >= 2) ohFoot += '<td style="text-align:right;font-variant-numeric:tabular-nums">' + esc(formatMoney(s.ohYears[1], s.currency)) + "</td>";
+    if (s.duration >= 3) ohFoot += '<td style="text-align:right;font-variant-numeric:tabular-nums">' + esc(formatMoney(s.ohYears[2], s.currency)) + "</td>";
+    ohFoot += '<td style="text-align:right;font-weight:600;font-variant-numeric:tabular-nums">' + esc(formatMoney(s.ohTotal, s.currency)) + '</td><td style="text-align:right;font-variant-numeric:tabular-nums">' + pct(s.ohTotal, s.grandTotal).toFixed(1) + "%</td></tr>";
+
+    var grandFoot = '<tr style="background:#06264e;color:#fff;font-weight:700"><td style="color:#fff">Grand Total Grant Budget</td><td style="color:#d9b968">All heads</td><td style="text-align:right;font-variant-numeric:tabular-nums;color:#fff">' + esc(formatMoney(s.grandYears[0], s.currency)) + "</td>";
+    if (s.duration >= 2) grandFoot += '<td style="text-align:right;font-variant-numeric:tabular-nums;color:#fff">' + esc(formatMoney(s.grandYears[1], s.currency)) + "</td>";
+    if (s.duration >= 3) grandFoot += '<td style="text-align:right;font-variant-numeric:tabular-nums;color:#fff">' + esc(formatMoney(s.grandYears[2], s.currency)) + "</td>";
+    grandFoot += '<td style="text-align:right;font-variant-numeric:tabular-nums;color:#d9b968">' + esc(formatMoney(s.grandTotal, s.currency)) + '</td><td style="text-align:right;font-variant-numeric:tabular-nums;color:#fff">' + (s.grandTotal > 0 ? "100.0%" : "0.0%") + "</td></tr>";
+
+    summaryFootEl.innerHTML = directFoot + ohFoot + grandFoot;
+
+    complianceListEl.innerHTML = flags.map(function (f) {
+      return '<li style="display:flex;flex-wrap:wrap;align-items:baseline;gap:.75rem;padding:.75rem .9rem;border:1px solid var(--line);border-radius:6px;background:var(--paper)">' +
+        '<span class="tool-badge tool-badge--' + esc(f.level) + '">' + esc(f.badge) + "</span>" +
+        '<span style="flex:1;min-width:220px;font-size:.93rem;line-height:1.55">' + esc(f.text) + "</span>" +
+        "</li>";
+    }).join("");
+
+    justificationTextEl.textContent = justification;
+  }
+
+  function applyPreset(name) {
+    var p = PRESETS[name];
+    if (!p) return;
+    grantTitleEl.value = p.title;
+    durationEl.value = String(p.duration);
+    currencyEl.value = p.currency;
+    ohBasisEl.value = p.ohBasis;
+    ohRateEl.value = String(p.ohRate);
+    ohCapEl.value = String(p.ohCap);
+    contCapEl.value = String(p.contCap);
+    ceilingEl.value = p.ceiling === "" ? "" : String(p.ceiling);
+
+    Array.prototype.slice.call(inputRowsEl.querySelectorAll("tr")).forEach(function (tr) {
+      var key = tr.getAttribute("data-head");
+      var vals = p.rows[key] || [0, 0, 0, ""];
+      tr.querySelector('input[data-year="1"]').value = String(vals[0]);
+      tr.querySelector('input[data-year="2"]').value = String(vals[1]);
+      tr.querySelector('input[data-year="3"]').value = String(vals[2]);
+      tr.querySelector('input[type="text"]').value = vals[3];
+    });
+    render();
+    exportStatusEl.textContent = "Loaded preset worksheet. Verify figures and caps against your official scheme rules.";
+  }
+
+  function csvCell(v) {
+    var str = String(v == null ? "" : v);
+    if (/^[=+\-@]/.test(str)) str = "'" + str;
+    return '"' + str.replace(/"/g, '""') + '"';
+  }
+
+  function triggerDownload(filename, mime, content) {
+    var blob = new Blob([content], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  // Event bindings
+  Array.prototype.slice.call(document.querySelectorAll(".preset-btn")).forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      applyPreset(btn.getAttribute("data-preset"));
+    });
+  });
+
+  [grantTitleEl, durationEl, currencyEl, ohBasisEl, ohRateEl, ohCapEl, contCapEl, ceilingEl].forEach(function (el) {
+    el.addEventListener("input", render);
+    el.addEventListener("change", render);
+  });
+  inputRowsEl.addEventListener("input", render);
+
+  document.getElementById("build-budget").addEventListener("click", function () {
+    render();
+    outEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  document.getElementById("clear-budget").addEventListener("click", function () {
+    Array.prototype.slice.call(inputRowsEl.querySelectorAll('input[type="number"]')).forEach(function (inp) {
+      inp.value = "0";
+    });
+    render();
+    exportStatusEl.textContent = "Reset all yearly line-item amounts to 0.";
+  });
+
+  document.getElementById("copy-just").addEventListener("click", function () {
+    if (!latestState) return;
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+      copyStatusEl.textContent = "Clipboard unavailable; copy directly from the summary block.";
+      return;
+    }
+    navigator.clipboard.writeText(latestState.justification).then(function () {
+      copyStatusEl.textContent = "Copied justification summary.";
+      setTimeout(function () { copyStatusEl.textContent = ""; }, 2400);
+    }, function () {
+      copyStatusEl.textContent = "Clipboard access declined; select and copy manually.";
+    });
+  });
+
+  document.getElementById("download-csv").addEventListener("click", function () {
+    if (!latestState) return;
+    var s = latestState.state;
+    var lines = [
+      csvCell("Project Title") + "," + csvCell(s.title),
+      csvCell("Duration (Years)") + "," + csvCell(s.duration),
+      csvCell("Currency") + "," + csvCell(s.currency),
+      csvCell("Overhead Basis") + "," + csvCell(s.ohBasis === "recurring" ? "Recurring direct costs (excl. Equipment)" : "All direct costs"),
+      csvCell("Overhead Rate (%)") + "," + csvCell(s.ohRate),
+      csvCell("Scheme Overhead Cap (%)") + "," + csvCell(s.ohCap),
+      "",
+      ["Budget Head", "Classification", "Year 1", "Year 2", "Year 3", "Total", "% Share of Grant", "Justification Note"].map(csvCell).join(",")
+    ];
+    s.heads.forEach(function (h) {
+      lines.push([
+        h.label,
+        h.classification,
+        h.y1,
+        s.duration >= 2 ? h.y2 : 0,
+        s.duration >= 3 ? h.y3 : 0,
+        h.total,
+        pct(h.total, s.grandTotal).toFixed(2) + "%",
+        h.note
+      ].map(csvCell).join(","));
+    });
+    lines.push(["Subtotal Direct Costs", "Direct", s.directYears[0], s.duration >= 2 ? s.directYears[1] : 0, s.duration >= 3 ? s.directYears[2] : 0, s.directTotal, pct(s.directTotal, s.grandTotal).toFixed(2) + "%", ""].map(csvCell).join(","));
+    lines.push(["Institutional Overhead (" + s.ohRate + "%)", s.ohBasis, s.ohYears[0].toFixed(2), s.duration >= 2 ? s.ohYears[1].toFixed(2) : 0, s.duration >= 3 ? s.ohYears[2].toFixed(2) : 0, s.ohTotal.toFixed(2), pct(s.ohTotal, s.grandTotal).toFixed(2) + "%", "Cap " + s.ohCap + "%"].map(csvCell).join(","));
+    lines.push(["Grand Total Grant Budget", "All", s.grandYears[0].toFixed(2), s.duration >= 2 ? s.grandYears[1].toFixed(2) : 0, s.duration >= 3 ? s.grandYears[2].toFixed(2) : 0, s.grandTotal.toFixed(2), s.grandTotal > 0 ? "100.00%" : "0.00%", ""].map(csvCell).join(","));
+    triggerDownload("research-grant-budget-plan.csv", "text/csv;charset=utf-8", lines.join("\n") + "\n");
+    exportStatusEl.textContent = "Downloaded research-grant-budget-plan.csv.";
+  });
+
+  document.getElementById("download-json").addEventListener("click", function () {
+    if (!latestState) return;
+    var payload = {
+      toolId: "research-grant-budget-planner",
+      methodVersion: "1.0",
+      generatedAt: new Date().toISOString(),
+      budget: latestState.state,
+      complianceChecks: latestState.flags
+    };
+    triggerDownload("research-grant-budget-plan.json", "application/json;charset=utf-8", JSON.stringify(payload, null, 2) + "\n");
+    exportStatusEl.textContent = "Downloaded research-grant-budget-plan.json.";
+  });
+
+  document.getElementById("download-audit").addEventListener("click", function () {
+    if (!latestState) return;
+    if (!window.GurjasExport) {
+      exportStatusEl.textContent = "Export helper failed to load; use Download CSV or Download JSON instead.";
+      return;
+    }
+    var s = latestState.state;
+    window.GurjasExport.download({
+      toolId: "research-grant-budget-planner",
+      toolName: "Research Grant Budget & Compliance Planner",
+      methodVersion: "1.0",
+      inputs: {
+        title: s.title,
+        durationYears: s.duration,
+        currency: s.currency,
+        overheadBasis: s.ohBasis,
+        overheadRatePct: s.ohRate,
+        schemeOverheadCapPct: s.ohCap,
+        contingencyCapPct: s.contCap,
+        schemeCeiling: s.ceiling
+      },
+      results: {
+        directTotal: s.directTotal,
+        overheadTotal: s.ohTotal,
+        grandTotal: s.grandTotal,
+        heads: s.heads,
+        complianceChecks: latestState.flags
+      },
+      limitations: [
+        "Planning worksheet only; arithmetic calculations and cap checks use the rates and caps you enter.",
+        "Eligible heads, JRF/RA fellowships, TA/DA limits, equipment admissibility, and institutional overhead basis vary by scheme and must be verified against official ICSSR, ANRF, UGC, or funder notifications."
+      ],
+      decisionBoundary: "Does not verify scheme eligibility, institutional approval, or compliance beyond the threshold values entered by the user."
+    }).then(function () {
+      exportStatusEl.textContent = "Audit record downloaded (.md and .json).";
+    }, function () {
+      exportStatusEl.textContent = "Browser blocked download; copy the justification summary instead.";
+    });
+  });
+
+  render();
+
+  var yr = document.getElementById("yr");
+  if (yr) yr.textContent = new Date().getFullYear();
+})();
+</script>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img src="../../assets/gurjas-mark.png" alt="" width="34" height="34" loading="lazy">
+      <p><strong>Gurjas Evidence and Policy Analytics</strong><br>Evidence-led decisions for institutions, policy and impact.</p>
+      <p class="foot-meta">Registered Micro Enterprise · UDYAM-PB-17-0132009<br>Patiala, Punjab, India · Serving India, Canada &amp; global clients (remote)</p>
+      <p class="foot-meta"><a href="tel:+919877295825" style="color:inherit">+91 98772 95825</a> · <a href="https://wa.me/919877295825" rel="noopener" style="color:inherit">WhatsApp</a> · <a href="mailto:support@gurjas.org" style="color:inherit">support@gurjas.org</a></p>
+    </div>
+    <nav aria-label="Footer — practice"><h2 class="foot-h">Practice</h2><ul>
+      <li><a href="../../about/">About</a></li><li><a href="../../services/">Services</a></li>
+      <li><a href="../../methods/">Methodology</a></li><li><a href="../../research/">Research</a></li>
+      <li><a href="../../publications/">Publications</a></li><li><a href="../../tools/">Research Tools</a></li></ul></nav>
+    <nav aria-label="Footer — organisation"><h2 class="foot-h">Organisation</h2><ul>
+      <li><a href="../../people/">People</a></li>
+      <li><a href="../../resources/">Resource Centre</a></li><li><a href="../../contact/">Contact</a></li></ul></nav>
+    <nav aria-label="Footer — governance"><h2 class="foot-h">Governance</h2><ul>
+      <li><a href="../../governance/">Ethics &amp; Governance</a></li>
+      <li><a href="../../ethics-charter/">Ethics Charter</a></li>
+      <li><a href="../../faq/">FAQ</a></li>
+      <li><a href="../../privacy/">Privacy Policy</a></li><li><a href="../../terms/">Terms of Use</a></li></ul></nav>
+  </div>
+  <div class="wrap foot-base">
+    <p>© <span id="yr">2026</span> Gurjas Evidence and Policy Analytics. All rights reserved. Original content, research and tools; text and code may not be copied or reproduced without permission.</p>
+    <p>Our claims are built to be checked. Citations, review record and metrics link to independent third-party sources — <a href="https://orcid.org/0000-0003-0337-7885" rel="noopener">ORCID</a>, <a href="https://scholar.google.com/citations?user=d8Kd4ywAAAAJ" rel="noopener">Google Scholar</a>, <a href="https://researchid.co/jasky786" rel="noopener">ResearchID</a> and <a href="https://www.webofscience.com/wos/author/record/IQW-3142-2023" rel="noopener">Web of Science</a> — that only the named author can hold.</p>
+  </div>
+</footer>
+<script src="../../script.js?v=11" defer></script>
+</body>
+</html>

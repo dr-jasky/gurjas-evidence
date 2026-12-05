@@ -1,14 +1,14 @@
 {
-  "reviewed": "2026-11-14",
+  "reviewed": "2026-11-24",
   "brand": "Gurjas Evidence and Policy Analytics",
-  "toolCount": 11,
+  "toolCount": 18,
   "predatoryCheckerSignals": 13,
   "metrics": {
     "journalArticles": 10,
     "bookChapters": 4,
-    "googleScholarCitations": 204,
-    "hIndex": 8,
-    "i10Index": 8,
+    "googleScholarCitations": 224,
+    "hIndex": 9,
+    "i10Index": 9,
     "ssrnPublicPapers": 14,
     "ssrnViews": 6886,
     "ssrnDownloads": 1300,
@@ -32,7 +32,7 @@
     "globalFindex": {
       "adults": 101528,
       "economies": 97,
-      "panel": "2021\u20132024",
+      "panel": "2021–2024",
       "doi": "10.5281/zenodo.20932393"
     },
     "aucrIndia": {
@@ -40,28 +40,28 @@
       "analyticalSample": 34,
       "pillars": 4,
       "weightingSchemes": 3,
-      "robustnessRange": "0.89\u20130.94",
+      "robustnessRange": "0.89–0.94",
       "doi": "10.5281/zenodo.20860992"
     }
   },
   "evidence": {
     "googleScholar": {
-      "asOf": "2026-11-14",
+      "asOf": "2026-11-24",
       "url": "https://scholar.google.com/citations?user=d8Kd4ywAAAAJ&hl=en",
       "basis": "Owner-supplied Google Scholar profile export"
     },
     "ssrn": {
-      "asOf": "2026-11-14",
+      "asOf": "2026-11-24",
       "url": "https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=7349141",
       "basis": "Owner-supplied authenticated SSRN My Papers export"
     },
     "researchId": {
-      "asOf": "2026-11-14",
+      "asOf": "2026-11-24",
       "url": "https://researchid.co/jasky786",
       "basis": "Secondary profile cross-check; not used as the live citation authority"
     },
     "webOfScience": {
-      "asOf": "2026-11-14",
+      "asOf": "2026-11-24",
       "url": "https://www.webofscience.com/wos/author/record/IQW-3142-2023",
       "basis": "Owner-supplied Web of Science My peer review records export"
     }

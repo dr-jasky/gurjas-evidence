@@ -22,9 +22,16 @@ primary source recorded beside it in the proof ledger rather than this site alon
 
 ## Research tools (free, no sign-up)
 
-- [Tools hub](https://gurjas.org/tools/): eleven public tools; each states its processing location and what it does not decide
+- [Tools hub](https://gurjas.org/tools/): eighteen established public tools plus three public-beta decision workflows; each states its processing location and what it does not decide
 - [Journal Evidence Checker](https://gurjas.org/tools/predatory-journal-checker/): source-labelled journal evidence, no legitimacy score
 - [Research Readiness Triage](https://gurjas.org/tools/research-readiness-triage/): evidence-control gap register, no readiness score
+- [DOI Lookup & Citation Formatter](https://gurjas.org/tools/doi-citation-formatter/): Crossref DOI lookup or offline metadata formatting into APA 7, Chicago, MLA 9, Harvard and BibTeX
+- [Survey Sample Size & Power Explorer](https://gurjas.org/tools/sample-size-calculator/): Cochran, finite-population, Yamane, design-effect and non-response survey sample planning
+- [HTMT & Fornell–Larcker Checker](https://gurjas.org/tools/htmt-discriminant-validity-checker/): discriminant validity boundary verification for construct correlation and AVE matrices
+- [Effect Size & Metric Converter](https://gurjas.org/tools/effect-size-converter/): browser-local conversions across Cohen's d, Hedges' g, Pearson's r, Fisher's z, Odds Ratio, eta-squared and Cohen's f²
+- [PRISMA 2020 Screening & Attrition Flow Builder](https://gurjas.org/tools/prisma-flow-builder/): count-conservation checker, printable SVG PRISMA diagram and APA methods builder
+- [CRediT, AI & COI Disclosure Generator](https://gurjas.org/tools/disclosure-statement-builder/): submission-ready contributor role, AI-assistance, funding and competing-interest statements
+- [Research Grant Budget & Compliance Planner](https://gurjas.org/tools/research-grant-budget-planner/): multi-year institutional research grant budget worksheet with overhead and contingency cap checks
 
 ## Practice
 

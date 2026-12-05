@@ -32,8 +32,8 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap" media="print" onload="this.media=&#39;all&#39;">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap"></noscript>
-<link rel="preload" as="style" href="../style.css?v=12">
-<link rel="stylesheet" href="../style.css?v=12">
+<link rel="preload" as="style" href="../style.css?v=30">
+<link rel="stylesheet" href="../style.css?v=30">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://gurjas.org/#org", "name": "Gurjas Evidence and Policy Analytics", "alternateName": "Gurjas", "url": "https://gurjas.org/", "logo": {"@type": "ImageObject", "url": "https://gurjas.org/assets/gurjas-logo.png"}, "email": "support@gurjas.org", "foundingDate": "2026-06-29", "founder": {"@type": "Person", "name": "Gurpreet Kaur"}, "address": {"@type": "PostalAddress", "addressLocality": "Patiala", "addressRegion": "Punjab", "addressCountry": "IN"}, "identifier": {"@type": "PropertyValue", "propertyID": "Udyam Registration Number", "value": "UDYAM-PB-17-0132009"}, "description": "An independent, women-led research and policy analytics practice providing evidence synthesis, impact evaluation, policy analysis and institutional advisory.", "knowsAbout": ["Financial inclusion", "Digital public infrastructure", "Impact evaluation", "Policy analysis", "Urban poverty", "Research methodology"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://gurjas.org/"}, {"@type": "ListItem", "position": 2, "name": "FAQ", "item": "https://gurjas.org/faq/"}]}]}</script>
 </head>
 <body>
@@ -71,7 +71,7 @@
 {"@type":"Question","name":"How long does a typical engagement take?","acceptedAnswer":{"@type":"Answer","text":"A manuscript readiness review: one to two weeks. A statistical analysis engagement: two to six weeks depending on model complexity. Institutional accreditation support: scoped in months, milestone by milestone. Every scope document carries its own timeline."}},
 {"@type":"Question","name":"Will you be named on the research you support?","acceptedAnswer":{"@type":"Answer","text":"Authorship follows standard academic criteria of substantial intellectual contribution — discussed openly at scoping. Advisory and analytical support without authorship is acknowledged or not, at the client's preference; misrepresentation in either direction is declined."}},
 {"@type":"Question","name":"Do you offer discounts for students?","acceptedAnswer":{"@type":"Answer","text":"An academic-hardship consideration exists and is granted case by case — it is never advertised as a negotiating lever. Our free research tools exist so that core planning needs cost nothing at all."}},
-{"@type":"Question","name":"Who actually does the work?","acceptedAnswer":{"@type":"Answer","text":"The principal team, led by Dr. Jaskirat Singh (Ph.D., ICSSR Postdoctoral Fellow), with specialist associates engaged under confidentiality agreements where scope requires. We never subcontract without disclosure."}},
+{"@type":"Question","name":"Who actually does the work?","acceptedAnswer":{"@type":"Answer","text":"Gurjas is founder-led by Gurpreet Kaur, with Dr. Jaskirat Singh (Ph.D., former ICSSR Postdoctoral Fellow) serving as Pro Bono Chief Consultant. Where a scope requires specialist expertise, associates are engaged only under disclosed confidentiality agreements. We never subcontract without disclosure."}},
 {"@type":"Question","name":"What happens if you decline my request?","acceptedAnswer":{"@type":"Answer","text":"We tell you why, and where possible point you to what we can legitimately do instead. Declines are counted in our public Declined Engagements Register — anonymously, always."}}
 ]}</script>
 <div class="hero">
@@ -82,23 +82,72 @@
   </div>
 </div>
 
-<section>
-  <div class="wrap" style="max-width:52em">
+<section class="band-cream" aria-label="Filter frequently asked questions">
+  <div class="wrap wrap--narrow">
+    <div class="filter-bar" role="search" aria-label="Filter frequently asked questions">
+      <div class="filter-bar__row">
+        <label class="sr-only" for="faq-filter-q">Search questions and answers</label>
+        <input id="faq-filter-q" class="filter-bar__input" type="search" placeholder="Filter 14 questions by keyword (e.g. ghostwrite, NAAC, pricing, AI, confidential)…" autocomplete="off">
+        <p id="faq-filter-status" class="filter-bar__status" aria-live="polite">Showing all 14 questions across 3 sections.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="faq-ethics-title">
+  <div class="wrap wrap--narrow">
+    <div class="section-h">
+      <span class="eyebrow">Ethics &amp; Boundaries</span>
+      <h2 id="faq-ethics-title">Integrity, confidentiality &amp; authorship</h2>
+    </div>
     <details class="faq"><summary>Do you write theses or research papers for clients?</summary><p>No. We do not ghostwrite theses, chapters or papers, and we do not produce academic work for others to submit as their own. Our role is methodological, analytical, advisory and pedagogical: we design, review, analyse, critique and teach. See the <a href="../ethics-charter/">Ethics Charter</a>.</p></details>
     <details class="faq"><summary>Can you guarantee publication in a Scopus or ABDC journal?</summary><p>No one can, and anyone who promises this is not describing research. We improve the probability of acceptance through rigorous methods, journal fit and reviewer-response strategy — outcomes remain with the journal.</p></details>
-    <details class="faq"><summary>How does an engagement begin?</summary><p>With a short written note describing your objective, data status, timeline and expected output. We respond within two working days with a scope and fee. Larger engagements begin with a paid diagnostic that is creditable against the full engagement.</p></details>
-    <details class="faq"><summary>How is your pricing structured?</summary><p>By written scope, never hourly surprises. Scholar engagements take a 50% advance; institutional engagements are milestone-billed under a master services agreement. Indicative bands are published on our <a href="../services/">Services page</a>.</p></details>
     <details class="faq"><summary>Do you use AI tools in your work?</summary><p>Yes, the way we use statistical software: as instruments under expert human control, for literature scanning, code drafting and editing. Never to fabricate data, invent citations, or produce text for clients to submit as their own. Clients may request a description of AI assistance used in their deliverables — see our <a href="../governance/#ai">AI transparency statement</a>.</p></details>
     <details class="faq"><summary>Is my data confidential?</summary><p>Yes. Client datasets and institutional materials are used only for the agreed scope, access-limited to those working on the engagement, and deleted or returned on request when it closes.</p></details>
+    <details class="faq"><summary>Will you be named on the research you support?</summary><p>Authorship follows standard academic criteria of substantial intellectual contribution — discussed openly at scoping. Advisory and analytical support without authorship is acknowledged or not, at the client's preference; misrepresentation in either direction is declined.</p></details>
+  </div>
+</section>
+
+<section class="alt" aria-labelledby="faq-process-title">
+  <div class="wrap wrap--narrow">
+    <div class="section-h">
+      <span class="eyebrow">Scope &amp; Engagement Process</span>
+      <h2 id="faq-process-title">How engagements begin, run &amp; close</h2>
+    </div>
+    <details class="faq"><summary>How does an engagement begin?</summary><p>With a short written note describing your objective, data status, timeline and expected output. We respond within two working days with a scope and fee. Larger engagements begin with a paid diagnostic that is creditable against the full engagement.</p></details>
+    <details class="faq"><summary>Who actually does the work?</summary><p>Gurjas is founder-led by Gurpreet Kaur, with Dr. Jaskirat Singh (Ph.D., former ICSSR Postdoctoral Fellow) serving as Pro Bono Chief Consultant. Where a scope requires specialist expertise, associates are engaged only under disclosed confidentiality agreements. We never subcontract without disclosure.</p></details>
+    <details class="faq"><summary>How long does a typical engagement take?</summary><p>A manuscript readiness review: one to two weeks. A statistical analysis engagement: two to six weeks depending on model complexity. Institutional accreditation support: scoped in months, milestone by milestone. Every scope document carries its own timeline.</p></details>
+    <details class="faq"><summary>Do you work with international clients?</summary><p>Yes. We work remotely with clients in India, Canada and globally, and can invoice in INR or foreign currency for export engagements.</p></details>
+    <details class="faq"><summary>What happens if you decline my request?</summary><p>We tell you why, and where possible point you to what we can legitimately do instead. Declines are counted in our public <a href="../ethics-charter/">Declined Engagements Register</a> — anonymously, always.</p></details>
+  </div>
+</section>
+
+<section aria-labelledby="faq-methods-title">
+  <div class="wrap wrap--narrow">
+    <div class="section-h">
+      <span class="eyebrow">Methods, Tools &amp; Pricing</span>
+      <h2 id="faq-methods-title">Capabilities, accreditation &amp; pricing</h2>
+    </div>
     <details class="faq"><summary>Can you help our institution get a specific NAAC grade?</summary><p>We prepare institutions to present their genuine performance at its strongest: criterion-wise gap analysis, data validation readiness, documentation architecture and mock assessment. We do not and cannot guarantee grades, and we decline engagements premised on manufactured evidence.</p></details>
     <details class="faq"><summary>What methods do you specialise in?</summary><p>SEM, CFA and PLS-SEM; fsQCA and NCA; ARDL and GARCH-family econometrics; PRISMA-style evidence synthesis; and mixed-methods integration — the same methods in our team's <a href="../publications/">peer-reviewed publications</a>.</p></details>
-    <details class="faq"><summary>Do you work with international clients?</summary><p>Yes. We work remotely with clients in India, Canada and globally, and can invoice in INR or foreign currency for export engagements.</p></details>
-    <details class="faq"><summary>How long does a typical engagement take?</summary><p>A manuscript readiness review: one to two weeks. A statistical analysis engagement: two to six weeks depending on model complexity. Institutional accreditation support: scoped in months, milestone by milestone. Every scope document carries its own timeline.</p></details>
-    <details class="faq"><summary>Will you be named on the research you support?</summary><p>Authorship follows standard academic criteria of substantial intellectual contribution — discussed openly at scoping. Advisory and analytical support without authorship is acknowledged or not, at the client's preference; misrepresentation in either direction is declined.</p></details>
+    <details class="faq"><summary>How is your pricing structured?</summary><p>By written scope, never hourly surprises. Scholar engagements take a 50% advance; institutional engagements are milestone-billed under a master services agreement. Indicative bands are published on our <a href="../services/">Services page</a>.</p></details>
     <details class="faq"><summary>Do you offer discounts for students?</summary><p>An academic-hardship consideration exists and is granted case by case — it is never advertised as a negotiating lever. Our <a href="../tools/">free research tools</a> exist so that core planning needs cost nothing at all.</p></details>
-    <details class="faq"><summary>Who actually does the work?</summary><p>The principal team, led by Dr. Jaskirat Singh (Ph.D., ICSSR Postdoctoral Fellow), with specialist associates engaged under confidentiality agreements where scope requires. We never subcontract without disclosure.</p></details>
-    <details class="faq"><summary>What happens if you decline my request?</summary><p>We tell you why, and where possible point you to what we can legitimately do instead. Declines are counted in our public <a href="../ethics-charter/">Declined Engagements Register</a> — anonymously, always.</p></details>
     <p class="note">A question we haven't answered? Write to <a href="mailto:support@gurjas.org">support@gurjas.org</a> — good questions end up on this page.</p>
+  </div>
+</section>
+
+<section class="alt" aria-labelledby="h-cta">
+  <div class="wrap">
+    <div class="section-h">
+      <span class="eyebrow">Start with a clear scope</span>
+      <h2 id="h-cta">Ready to test a research question or tool?</h2>
+      <p class="lede">Share your objective, data status and timeline through the intake form, explore our free browser tools, or review the Ethics Charter.</p>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-solid" href="../contact/">Open the intake form →</a>
+      <a class="btn btn-ghost" href="../tools/">Explore free research tools</a>
+      <a class="btn btn-ghost" href="../ethics-charter/">Read Ethics Charter</a>
+    </div>
   </div>
 </section>
 
@@ -116,7 +165,7 @@
       <li><a href="../methods/">Methodology</a></li><li><a href="../research/">Research</a></li>
       <li><a href="../publications/">Publications</a></li><li><a href="../tools/">Research Tools</a></li></ul></nav>
     <nav aria-label="Footer — organisation"><h2 class="foot-h">Organisation</h2><ul>
-      <li><a href="../people/">People</a></li><li><a href="../advisory/">Advisory Board</a></li>
+      <li><a href="../people/">People</a></li>
       <li><a href="../resources/">Resource Centre</a></li><li><a href="../contact/">Contact</a></li></ul></nav>
     <nav aria-label="Footer — governance"><h2 class="foot-h">Governance</h2><ul>
       <li><a href="../governance/">Ethics &amp; Governance</a></li>
@@ -126,9 +175,41 @@
   </div>
   <div class="wrap foot-base">
     <p>© <span id="yr">2026</span> Gurjas Evidence and Policy Analytics. All rights reserved. Original content, research and tools; text and code may not be copied or reproduced without permission.</p>
-    <p>Our claims are built to be checked. Citations, review record and metrics link to independent third-party sources — <a href="https://orcid.org/0000-0003-0337-7885" rel="noopener">ORCID</a>, <a href="https://scholar.google.com/citations?user=d8Kd4ywAAAAJ" rel="noopener">Google Scholar</a> and <a href="https://www.webofscience.com/wos/author/record/IQW-3142-2023" rel="noopener">Web of Science</a> — that only the named author can hold. Advisors serve in a non-executive, voluntary capacity; affiliations are for identification only and do not imply endorsement.</p>
+    <p>Our claims are built to be checked. Citations, review record and metrics link to independent third-party sources — <a href="https://orcid.org/0000-0003-0337-7885" rel="noopener">ORCID</a>, <a href="https://scholar.google.com/citations?user=d8Kd4ywAAAAJ" rel="noopener">Google Scholar</a> and <a href="https://www.webofscience.com/wos/author/record/IQW-3142-2023" rel="noopener">Web of Science</a> — that only the named author can hold.</p>
   </div>
 </footer>
-<script src="../script.js?v=11" defer></script>
+<script src="../script.js?v=30" defer></script>
+<script>
+(function () {
+  var input = document.getElementById("faq-filter-q");
+  var status = document.getElementById("faq-filter-status");
+  if (!input || !status) return;
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main > section[aria-labelledby^="faq-"]'));
+  var items = Array.prototype.slice.call(document.querySelectorAll("details.faq"));
+  function update() {
+    var q = input.value.trim().toLowerCase();
+    var shown = 0;
+    items.forEach(function (el) {
+      var match = !q || el.textContent.toLowerCase().indexOf(q) !== -1;
+      el.hidden = !match;
+      if (match) shown += 1;
+    });
+    sections.forEach(function (sec) {
+      var visibleInSec = sec.querySelectorAll("details.faq:not([hidden])").length;
+      sec.hidden = visibleInSec === 0;
+    });
+    status.textContent = q
+      ? ("Showing " + shown + " of " + items.length + " questions matching \"" + input.value.trim() + "\".")
+      : ("Showing all " + items.length + " questions across 3 sections.");
+  }
+  input.addEventListener("input", update);
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && input.value) {
+      input.value = "";
+      update();
+    }
+  });
+})();
+</script>
 </body>
 </html>

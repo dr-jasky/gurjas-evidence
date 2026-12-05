@@ -5,9 +5,9 @@ const standard = JSON.parse(fs.readFileSync('data/tool-interface-standard.json',
 const contracts = JSON.parse(fs.readFileSync('data/tool-contracts.json', 'utf8'));
 
 assert.equal(standard.schemaVersion, '1.0', 'tool standard must expose a stable schema version');
-assert.equal(contracts.tools.length, 11, 'the public inventory must retain exactly eleven governed tools');
-assert.deepEqual(new Set(contracts.tools.map((tool) => tool.id)).size, 11, 'tool IDs must be unique');
-assert.deepEqual(new Set(contracts.tools.map((tool) => tool.url)).size, 11, 'tool URLs must be unique');
+assert.equal(contracts.tools.length, 18, 'the public inventory must retain exactly eighteen governed tools');
+assert.deepEqual(new Set(contracts.tools.map((tool) => tool.id)).size, 18, 'tool IDs must be unique');
+assert.deepEqual(new Set(contracts.tools.map((tool) => tool.url)).size, 18, 'tool URLs must be unique');
 
 const allowedMaturity = new Set(standard.allowedMaturity);
 const semanticVersion = /^\d+(?:\.\d+)+(?:-[a-z0-9.-]+)?$/i;
@@ -62,4 +62,4 @@ assert.ok(standard.claimRules.length >= 3, 'claim standard must prohibit unsuppo
 assert.ok(standard.exportRules.permitted.includes('local JSON'), 'inspectable local JSON export must remain permitted');
 assert.ok(standard.exportRules.prohibited.includes('remote storage by default'), 'remote default storage must remain prohibited');
 
-console.log('Gurjas Tool Standard passed for eleven governed tools, including maturity-aware versions, evidence, privacy, limitations, decisions and export boundaries.');
+console.log('Gurjas Tool Standard passed for eighteen governed tools, including maturity-aware versions, evidence, privacy, limitations, decisions and export boundaries.');

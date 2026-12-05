@@ -4,13 +4,15 @@ import fs from 'node:fs';
 const contract = JSON.parse(fs.readFileSync('data/product-front-door.json', 'utf8'));
 const proof = JSON.parse(fs.readFileSync('data/home-proof-system.json', 'utf8'));
 const taxonomy = JSON.parse(fs.readFileSync('data/knowledge-taxonomy.json', 'utf8'));
+const site = JSON.parse(fs.readFileSync('site/data/site.json', 'utf8'));
 const html = fs.readFileSync('_site/index.html', 'utf8');
+const knowledgeHtml = fs.readFileSync('_site/knowledge/index.html', 'utf8');
 
 assert.equal(contract.version, 1, 'product front door must expose its governed version');
 assert.equal(contract.status, 'pilot', 'front-door launch must remain explicitly classified as a pilot');
-assert.equal(contract.tools.length, 11, 'front door must expose all eleven governed public tools');
-assert.equal(new Set(contract.tools.map((tool) => tool.id)).size, 11, 'tool IDs must be unique');
-assert.equal(new Set(contract.tools.map((tool) => tool.path)).size, 11, 'tool paths must be unique');
+assert.equal(contract.tools.length, 18, 'front door must expose all eighteen governed public tools');
+assert.equal(new Set(contract.tools.map((tool) => tool.id)).size, 18, 'tool IDs must be unique');
+assert.equal(new Set(contract.tools.map((tool) => tool.path)).size, 18, 'tool paths must be unique');
 
 for (const tool of contract.tools) {
   assert.ok(tool.id && tool.label && tool.category && tool.description && tool.path, `${tool.id || 'tool'} must be fully described`);
@@ -29,37 +31,51 @@ assert.deepEqual(
   'front door must link the exact active knowledge pillars',
 );
 
-const sectionMatch = html.match(/<section class="product-front-door"[\s\S]*?<\/section>/);
-assert.ok(sectionMatch, 'generated homepage must contain one product-front-door section');
-assert.equal((html.match(/<section class="product-front-door"/g) || []).length, 1, 'product front door must render exactly once');
-const frontDoor = sectionMatch[0];
+assert.ok(html.includes('<main id="main" class="home-main">'), 'generated homepage must expose the unified home-main landmark');
 
-assert.ok(frontDoor.includes('Every research task.'), 'homepage must lead with the approved task-first proposition');
-assert.ok(frontDoor.includes('One verified toolkit.'), 'homepage must retain the governed verification promise');
-assert.ok(frontDoor.includes('aria-label="Where policy meets proof"'), 'the earlier policy-to-proof identity must return as an accessible kinetic motif');
-assert.ok(frontDoor.includes('product-front-door__motion-line'), 'policy-to-proof motion must have a dedicated decorative signal track');
-assert.ok(frontDoor.includes('data-product-search'), 'front door must expose a progressively enhanced task search');
-assert.ok(frontDoor.includes('aria-live="polite"'), 'task-search result count must be announced accessibly');
-assert.equal((frontDoor.match(/data-product-tool/g) || []).length, 11, 'all eleven tool cards must be present in the opening product section');
-assert.equal((frontDoor.match(/data-product-tool[^>]*hidden/g) || []).length, 0, 'all tool cards must be visible before filtering');
+const heroMatch = html.match(/<section class="gj-hero"[\s\S]*?<\/section>/);
+assert.ok(heroMatch, 'generated homepage must contain the opening gj-hero section');
+const hero = heroMatch[0];
+assert.ok(hero.includes('Policy meets <em>proof.</em>'), 'hero must preserve the policy-meets-proof proposition');
+assert.ok(hero.includes('data-fact="toolCount">18<'), 'hero eyebrow must expose the governed eighteen-tool count');
+assert.ok(hero.includes('id="gj-precheck-form"'), 'hero instrument card must expose the instant journal pre-check form');
+assert.ok(hero.includes('https://researchid.co/jasky786'), 'hero verification strip must include ResearchID');
 
+const toolkitMatch = html.match(/<section[^>]+id="toolkit"[\s\S]*?<\/section>/);
+assert.ok(toolkitMatch, 'generated homepage must contain the #toolkit section');
+const toolkit = toolkitMatch[0];
+assert.ok(toolkit.includes('Eighteen governed tools. No detour.'), 'toolkit section must carry the governed heading');
+assert.ok(toolkit.includes('id="gj-tool-search"'), 'toolkit must expose a progressively enhanced task search');
+assert.ok(toolkit.includes('id="gj-tool-status" role="status" aria-live="polite"'), 'task-search count must be announced accessibly');
+assert.equal((toolkit.match(/class="gj-tool-card"/g) || []).length, 18, 'all eighteen tool cards must be rendered in the homepage toolkit grid');
+
+const decodeAmp = (text) => text.replaceAll('&amp;', '&').replace(/\band\b/gi, '&').toLowerCase();
 for (const tool of contract.tools) {
-  assert.ok(frontDoor.includes(`href="${tool.path}"`), `${tool.id} must be directly actionable from the homepage`);
-  assert.ok(frontDoor.includes(tool.label), `${tool.id} must use the task-oriented public label`);
+  assert.ok(toolkit.includes(`href="${tool.path}"`), `${tool.id} must be directly actionable from the homepage toolkit`);
+  assert.ok(
+    decodeAmp(toolkit).includes(decodeAmp(tool.label)),
+    `${tool.id} must expose its task-oriented public label`,
+  );
 }
 
-for (const item of contract.trustItems) {
-  assert.ok(frontDoor.includes(item), `trust strip must preserve: ${item}`);
+for (const workflowRoute of [
+  'tools/research-design-selector/',
+  'tools/journal-evaluation-workflow/',
+  'tools/evidence-pathway-navigator/',
+]) {
+  assert.ok(toolkit.includes(`href="${workflowRoute}"`), `workflows dock must link ${workflowRoute}`);
 }
 
-assert.ok(frontDoor.includes('href="knowledge/"'), 'front door must route to the existing Research Library');
+assert.ok(html.includes('href="knowledge/"'), 'homepage must route to the existing Research Library');
 for (const pillar of contract.library.activePillars) {
-  assert.ok(frontDoor.includes(`href="${pillar.path}"`), `front door must link active pillar ${pillar.path}`);
+  assert.ok(
+    knowledgeHtml.includes(`href="${pillar.path.replace(/^knowledge\//, '')}"`),
+    `Research Library must link active pillar ${pillar.path}`,
+  );
 }
-assert.ok(!frontDoor.includes('href="library/"'), 'front door must not create a duplicate library architecture');
-assert.ok(!html.includes('aria-labelledby="h-tools"'), 'the lower duplicate tool section must be removed from generated output');
-assert.ok(html.indexOf('product-front-door') < html.indexOf('home-ledger'), 'tools and knowledge must appear before audience and capability proof');
-assert.ok(html.indexOf('product-front-door') < html.indexOf('home-principal-profile'), 'Principal Consultant metrics must remain secondary to the product front door');
+assert.ok(!toolkit.includes('href="library/"'), 'homepage toolkit must not create a duplicate library architecture');
+assert.ok(!html.includes('aria-labelledby="h-tools"'), 'the lower duplicate legacy tool section must remain absent');
+assert.ok(html.indexOf('id="toolkit"') < html.indexOf('id="proof-ledger"'), 'tools must appear before personal academic proof records');
 
 const primaryNav = html.match(/<nav id="nav" class="site-nav" aria-label="Primary">\s*(<ul>[\s\S]*?<\/ul>)/)?.[1] || '';
 assert.ok(primaryNav, 'homepage must expose one deterministic primary-navigation list');
@@ -83,50 +99,30 @@ assert.ok(html.indexOf('</ul>') < html.indexOf('nav-guide--compact'), 'compact r
 
 assert.equal(proof.version, 1, 'homepage proof system must expose its governed version');
 assert.equal(proof.status, 'pilot', 'proof-system refinement must remain explicitly classified as a pilot');
-assert.equal(proof.signals.length, 4, 'compact proof band must expose exactly four high-signal items');
+assert.equal(proof.signals.length, 4, 'compact proof band must preserve four registered signals');
 assert.equal(new Set(proof.signals.map((signal) => signal.id)).size, 4, 'proof signal IDs must be unique');
 
-const proofMatch = html.match(/<div class="home-proof-system"[\s\S]*?<\/details><\/div>/);
-assert.ok(proofMatch, 'generated homepage must contain the compact institutional proof system');
-const proofSystem = proofMatch[0];
-const proofBand = proofSystem.split('<details class="home-principal-profile">')[0];
-const profilePanel = proofSystem.slice(proofSystem.indexOf('<details class="home-principal-profile">'));
+const proofLedgerMatch = html.match(/<section[^>]+id="proof-ledger"[\s\S]*?<\/section>/);
+assert.ok(proofLedgerMatch, 'generated homepage must contain the #proof-ledger vault');
+const proofLedger = proofLedgerMatch[0];
+assert.ok((proofLedger.match(/class="gj-kpi-cell"/g) || []).length === 6, 'proof ledger must display six verified academic KPI cells');
+assert.ok(proofLedger.includes('https://doi.org/10.5281/zenodo.20932393'), 'proof ledger must link Global Findex DOI deposit');
+assert.ok(proofLedger.includes('https://doi.org/10.5281/zenodo.20860992'), 'proof ledger must link AUCR India DOI deposit');
+assert.ok(proofLedger.includes('<details class="gj-audit-drawer">'), 'attribution boundary disclosure must use a native expandable drawer');
+assert.ok(!proofLedger.includes('<details class="gj-audit-drawer" open'), 'attribution drawer must remain collapsed by default');
+assert.ok(proofLedger.includes('Pro Bono Chief Consultant'), 'proof attribution must state Pro Bono Chief Consultant');
+assert.ok(proofLedger.includes('href="people/#jaskirat-singh"'), 'proof attribution must link to Dr. Jaskirat Singh profile');
+assert.ok(proofLedger.includes('href="evidence/#claims"'), 'proof attribution must link to Proof Ledger claims');
+assert.ok(proofLedger.includes('not Gurjas organisational client volume or performance metrics'), 'expanded attribution must separate personal metrics from Gurjas performance');
 
-assert.equal((proofBand.match(/data-proof-signal=/g) || []).length, 4, 'proof band must render four infographic signals');
-for (const signal of proof.signals) {
-  assert.ok(proofBand.includes(`data-proof-signal="${signal.id}"`), `${signal.id} must render in the compact proof band`);
-  assert.ok(proofBand.includes(signal.title), `${signal.id} must use its governed public title`);
-  assert.ok(proofBand.includes(`href="${signal.path}"`), `${signal.id} must link to inspectable evidence`);
-}
-assert.ok(!proofBand.includes('30+'), 'the compact institutional proof band must not lead with the modest founder-project count');
-assert.ok(!proofBand.includes('h-index'), 'the compact institutional proof band must not lead with personal bibliometric metrics');
-assert.ok(!html.includes('home-capability-card'), 'oversized legacy evidence cards must be removed from generated output');
-assert.ok(!html.includes('home-academic-record'), 'legacy always-open academic strip must be removed from generated output');
-
-assert.ok(profilePanel.startsWith('<details class="home-principal-profile">'), 'Principal Consultant evidence must use a native expandable disclosure');
-assert.ok(!profilePanel.startsWith('<details class="home-principal-profile" open'), 'Principal Consultant detail must remain collapsed by default');
-for (const role of proof.profile.roles) {
-  assert.ok(profilePanel.includes(role), `expanded profile must preserve verified role: ${role}`);
-}
-for (const metric of proof.profile.metrics) {
-  assert.ok(profilePanel.includes(`data-fact="${metric.factPath}"`), `expanded profile must preserve governed metric ${metric.factPath}`);
-}
-for (const item of proof.profile.experience) {
-  assert.ok(profilePanel.includes(item.value), `expanded profile must preserve contextual experience value ${item.value}`);
-  assert.ok(profilePanel.includes(item.boundary), `expanded profile must expose the boundary for ${item.value}`);
-}
-assert.ok(profilePanel.includes('not Gurjas organisational performance metrics'), 'expanded metrics must remain separated from organisational performance');
-
-assert.ok(html.includes('assets/product-front-door.css?v=2'), 'homepage must load the cache-busted front-door stylesheet');
-assert.ok(html.includes('assets/home-proof-refinement.css?v=1'), 'homepage must load the governed motion and proof stylesheet');
+assert.ok(html.includes(`style.css?v=${site.assetVersion}`), 'homepage must load the shared versioned stylesheet');
 assert.ok(html.includes('assets/site-nav-compact.css?v=1'), 'homepage must load the shared compact route-utility stylesheet');
-assert.ok(html.includes('assets/product-front-door.js?v=1'), 'homepage must load the local-only task filter');
+assert.ok(html.includes(`script.js?v=${site.assetVersion}`), 'homepage must load the shared progressive enhancement script');
 assert.ok(!html.includes('assets/capability-metrics.css?v=1'), 'generated homepage must not load the superseded capability-card stylesheet');
-assert.match(html, /<title>Free Research Tools and Reviewed Research Library \| Gurjas<\/title>/, 'homepage title must describe the product front door');
 
 for (const claim of contract.prohibitedClaims) {
   assert.ok(!html.toLowerCase().includes(claim.toLowerCase()), `homepage must exclude unsupported claim: ${claim}`);
 }
-assert.ok(!/₹499|pro subscription|five uses per day|5 uses\/day|create an account/i.test(frontDoor), 'pilot front door must not introduce unvalidated monetisation or account gates');
+assert.ok(!/₹499|pro subscription|five uses per day|5 uses\/day|create an account/i.test(hero + toolkit), 'toolkit must not introduce unvalidated monetisation or account gates');
 
-console.log('Product front-door, compact navigation, kinetic policy/proof motif and governed proof system passed.');
+console.log('Homepage front-door, compact navigation, eighteen-tool console and proof ledger checks passed.');

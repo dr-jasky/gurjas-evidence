@@ -107,14 +107,21 @@ for direct_selector in [".stat > span{", ".alt .stat > span{", ".navy-band .stat
 tool_routes = [
     "apc-checker",
     "apc-invoice-triage",
+    "disclosure-statement-builder",
+    "doi-citation-formatter",
+    "effect-size-converter",
     "grant-deadline-tracker",
+    "htmt-discriminant-validity-checker",
     "journal-finder",
     "naac-readiness-scorecard",
     "phd-timeline-planner",
     "predatory-journal-checker",
+    "prisma-flow-builder",
     "reference-integrity-checker",
+    "research-grant-budget-planner",
     "research-readiness-triage",
     "reliability-validity-kit",
+    "sample-size-calculator",
     "sem-sample-size-calculator",
 ]
 for slug in tool_routes:
@@ -292,8 +299,8 @@ if "Metrics reviewed 15 July 2026" in publications_page:
 
 try:
     facts = json.loads((ROOT / "data/site-facts.json").read_text(encoding="utf-8"))
-    if facts.get("toolCount") != 11:
-        errors.append("site-facts.json: toolCount must be 11")
+    if facts.get("toolCount") != 18:
+        errors.append("site-facts.json: toolCount must be 18")
     if facts.get("predatoryCheckerSignals") != 13:
         errors.append("site-facts.json: predatoryCheckerSignals must match the 13-signal checker")
     metrics = facts.get("metrics", {})
@@ -401,11 +408,23 @@ except Exception as exc:
     errors.append(f"proof-ledger.json: invalid: {exc}")
 
 try:
+    proof_system = json.loads((ROOT / "data/home-proof-system.json").read_text(encoding="utf-8"))
+    current_facts = json.loads((ROOT / "data/site-facts.json").read_text(encoding="utf-8"))
+    if proof_system.get("reviewed") != current_facts.get("reviewed"):
+        errors.append("home-proof-system.json: reviewed date must match site-facts.json")
+    for metric in proof_system.get("profile", {}).get("metrics", []):
+        fact_path = metric.get("factPath", "")
+        if str(metric.get("fallback", "")) != str(nested_value(current_facts, fact_path)):
+            errors.append(f"home-proof-system.json: fallback for {fact_path} drifted from site-facts.json")
+except Exception as exc:
+    errors.append(f"home-proof-system.json: invalid: {exc}")
+
+try:
     contract_data = json.loads((ROOT / "data/tool-contracts.json").read_text(encoding="utf-8"))
     contracts = contract_data.get("tools", [])
     contract_ids = [contract.get("id") for contract in contracts]
-    if contract_data.get("schemaVersion") != "1.0" or len(contracts) != 11:
-        errors.append("tool-contracts.json: expected schema version 1.0 and exactly eleven contracts")
+    if contract_data.get("schemaVersion") != "1.0" or len(contracts) != 18:
+        errors.append("tool-contracts.json: expected schema version 1.0 and exactly eighteen contracts")
     if set(contract_ids) != set(tool_routes) or len(contract_ids) != len(set(contract_ids)):
         errors.append("tool-contracts.json: contracts must map one-to-one to production tool routes")
     for contract in contracts:
@@ -553,13 +572,266 @@ if "offers.css" in homepage or "offers.css" in services:
     errors.append("homepage/services: use the shared visual system; do not load a detached offer stylesheet")
 if (ROOT / "offers.css").exists():
     errors.append("offers.css: detached offer visual systems are prohibited")
-if homepage.count('id="h-caps"') != 1:
-    errors.append("index.html: commercial pathway section must appear exactly once")
-if homepage.count('class="home-section') != 5:
-    errors.append("index.html: decision-focused homepage must remain compressed to five primary sections")
-for duplicate_section in ['id="h-creds"', 'id="h-insights"']:
-    if duplicate_section in homepage:
-        errors.append(f"index.html: duplicated secondary homepage section must not return: {duplicate_section}")
+if 'class="home-main"' in homepage:
+    if homepage.count('id="main"') != 1 or len(re.findall(r"<main\b", homepage, re.I)) != 1:
+        errors.append("index.html: must contain exactly one <main id=\"main\"> landmark")
+    if len(re.findall(r"<h1\b", homepage, re.I)) != 1:
+        errors.append("index.html: must contain exactly one <h1> heading")
+    home_ids = re.findall(r'\bid="([^"]+)"', homepage)
+    if len(home_ids) != len(set(home_ids)):
+        errors.append("index.html: duplicate element IDs are prohibited")
+    for required_band in [
+        'id="hero-heading"',
+        'id="pathways"',
+        'id="toolkit"',
+        'id="proof-ledger"',
+        'id="execution"',
+        'id="ethics"',
+        'id="intake"',
+    ]:
+        if homepage.count(required_band) != 1:
+            errors.append(f"index.html: redesigned homepage band must appear exactly once: {required_band}")
+    for removed_section in ['id="h-creds"', 'id="h-insights"', 'id="advisory"']:
+        if removed_section in homepage:
+            errors.append(f"index.html: retired homepage section must not return: {removed_section}")
+    for obsolete_asset in ["capability-metrics.css", "capability-metrics.js"]:
+        if obsolete_asset in homepage:
+            errors.append(f"index.html: obsolete asset reference remains: {obsolete_asset}")
+    for required_profile in [
+        "https://orcid.org/0000-0003-0337-7885",
+        "https://scholar.google.com/citations?user=d8Kd4ywAAAAJ",
+        "https://researchid.co/jasky786",
+        "https://www.webofscience.com/wos/author/record/IQW-3142-2023",
+    ]:
+        if required_profile not in homepage:
+            errors.append(f"index.html: missing authoritative verification profile: {required_profile}")
+    if "pro bono chief consultant" not in homepage.lower():
+        errors.append("index.html: Pro Bono Chief Consultant framing is required")
+    for forbidden_identity in [
+        "0000-0002-8242-6320",
+        "7iI8g4AAAAAJ",
+        "K-9286-2019",
+        "0000-0002-" + "1234-5678",
+        "0000-0000-" + "0000-0000",
+        "jaskirat@gurjas.org",
+    ]:
+        if forbidden_identity in homepage:
+            errors.append(f"index.html: unverified or fabricated identifier remains: {forbidden_identity}")
+    if "support@gurjas.org" not in homepage:
+        errors.append("index.html: authoritative contact email support@gurjas.org is missing")
+    for required_boundary in [
+        "ethics-charter/",
+        "No ghostwriting",
+        "No false guarantees",
+    ]:
+        if required_boundary not in homepage:
+            errors.append(f"index.html: missing required governance boundary: {required_boundary}")
+    for forbidden_home_advisory in ["advisory/", "Sarvjeet", "Gurdip", "Aditya Madan", "Advisory Board", "Principal Consultant", "Chief Methodologist"]:
+        if forbidden_home_advisory.lower() in homepage.lower():
+            errors.append(f"index.html: retired advisory/staff reference must not appear: {forbidden_home_advisory}")
+    for prohibited_claim in [
+        "we guarantee",
+        "100% success",
+        "users served",
+        "countries reached",
+        "240,000+ journals",
+        "300+ entries",
+        "DOI Pre-Check",
+        "Enter ISSN or DOI",
+        "Guided projects (30+)",
+    ]:
+        if prohibited_claim.lower() in homepage.lower():
+            errors.append(f"index.html: prohibited or inaccurate claim remains: {prohibited_claim}")
+    if re.search(r'(?<!no\s)(?<!zero\s)\bguaranteed\s+(?:outcome|outcomes|publication|accreditation)\b', homepage, re.I):
+        errors.append("index.html: positive guarantee claim is prohibited")
+    home_head = homepage[:homepage.find("</head>")] if "</head>" in homepage else ""
+    for block in re.findall(r'<script\s+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', home_head, re.I | re.S):
+        try:
+            graph_nodes = json.loads(block).get("@graph", [])
+            for node in graph_nodes:
+                if isinstance(node, dict) and node.get("@type") in {"Organization", "WebSite"}:
+                    errors.append(f"index.html: <head> JSON-LD must not duplicate {node.get('@type')} injected by base.html")
+        except Exception:
+            pass
+    if 'id="gj-precheck-form"' not in homepage or 'action="tools/predatory-journal-checker/"' not in homepage:
+        errors.append("index.html: hero journal pre-check form must target tools/predatory-journal-checker/")
+    if 'id="gj-tool-status"' not in homepage or 'aria-live="polite"' not in homepage[homepage.find('id="gj-tool-status"'):homepage.find('id="gj-tool-status"') + 120]:
+        errors.append("index.html: #gj-tool-status must expose aria-live=\"polite\"")
+    if 'id="gj-expand-wrap"' not in homepage or "hidden" not in homepage[homepage.find('id="gj-expand-wrap"'):homepage.find('id="gj-expand-wrap"') + 80]:
+        errors.append("index.html: #gj-expand-wrap must be hidden by default for no-JS readability")
+    tools_start = homepage.find('id="home-tool-grid"')
+    tools_end = homepage.find('id="gj-tools-empty"', tools_start)
+    tools_grid = homepage[tools_start:tools_end] if tools_start >= 0 and tools_end > tools_start else ""
+    if tools_grid.count('class="gj-tool-card"') != 18:
+        errors.append("index.html: #home-tool-grid must render exactly eighteen .gj-tool-card items")
+    first_card_start = tools_grid.find('class="gj-tool-card"')
+    first_href_start = tools_grid.rfind("<a ", 0, first_card_start) if first_card_start >= 0 else -1
+    if first_href_start < 0 or 'href="tools/predatory-journal-checker/"' not in tools_grid[first_href_start:first_card_start]:
+        errors.append("index.html: Predatory Journal Checker must be the first featured tool in #home-tool-grid")
+    for slug in tool_routes:
+        tool_path = f"tools/{slug}/"
+        if tool_path not in tools_grid:
+            errors.append(f"index.html: missing tool route in #home-tool-grid: {tool_path}")
+    for workflow_path in [
+        "tools/research-design-selector/",
+        "tools/journal-evaluation-workflow/",
+        "tools/evidence-pathway-navigator/",
+    ]:
+        if workflow_path not in homepage:
+            errors.append(f"index.html: missing beta workflow route: {workflow_path}")
+    for required_fact in [
+        "toolCount",
+        "predatoryCheckerSignals",
+        "metrics.journalArticles",
+        "metrics.bookChapters",
+        "metrics.googleScholarCitations",
+        "metrics.hIndex",
+        "metrics.i10Index",
+        "metrics.wosPeerReviewRecords",
+    ]:
+        if f'data-fact="{required_fact}"' not in homepage:
+            errors.append(f"index.html: missing required data-fact binding: {required_fact}")
+    if '<section class="gj-band-parchment gj-advisory-section" id="advisory"' in homepage:
+        errors.append("index.html: retired #advisory section must not return")
+    if "eleven governed tools" in homepage.lower():
+        errors.append("index.html: stale 'Eleven governed tools' wording must not return")
+    homepage_plain = " ".join(re.sub(r"<[^>]+>", " ", homepage).split())
+    if "Eighteen governed tools. No detour." not in homepage_plain and "18 governed tools. No detour." not in homepage_plain:
+        errors.append("index.html: Band 03 heading must reflect 18 / Eighteen governed tools. No detour.")
+    people_page = (ROOT / "people/index.html").read_text(encoding="utf-8")
+    if "pro bono chief consultant" not in people_page.lower():
+        errors.append("people/index.html: Pro Bono Chief Consultant framing is required")
+    for role_rel in [
+        "about/index.html",
+        "evidence/index.html",
+        "publications/index.html",
+        "experience/index.html",
+        "insights/index.html",
+        "faq/index.html",
+        "humans.txt",
+        "data/entity-graph.json",
+        "data/home-proof-system.json",
+        "data/home-capability-metrics.json",
+        "data/proof-ledger.json",
+    ]:
+        role_text = (ROOT / role_rel).read_text(encoding="utf-8").lower()
+        if "pro bono chief consultant" not in role_text:
+            errors.append(f"{role_rel}: Pro Bono Chief Consultant framing is required")
+    for profile_page_name, profile_page_text in [
+        ("people/index.html", people_page),
+        ("evidence/index.html", evidence_page),
+        ("publications/index.html", publications_page),
+        ("experience/index.html", (ROOT / "experience/index.html").read_text(encoding="utf-8")),
+    ]:
+        if "https://researchid.co/jasky786" not in profile_page_text:
+            errors.append(f"{profile_page_name}: missing ResearchID verification link")
+    for fact_page_name, fact_page_text in [
+        ("index.html", homepage),
+        ("evidence/index.html", evidence_page),
+        ("people/index.html", people_page),
+        ("publications/index.html", publications_page),
+    ]:
+        for fact_match in re.finditer(r'<span\b([^>]*\bdata-fact="([^"]+)"[^>]*)>([^<]+)</span>', fact_page_text):
+            attrs, fact_path, fallback = fact_match.groups()
+            if "data-fact-format" in attrs or "data-fact-suffix" in attrs:
+                continue
+            try:
+                expected_val = str(nested_value(facts, fact_path))
+                if fallback.strip() != expected_val:
+                    errors.append(f"{fact_page_name}: data-fact=\"{fact_path}\" fallback {fallback!r} does not match site-facts.json ({expected_val!r})")
+            except KeyError:
+                errors.append(f"{fact_page_name}: unknown data-fact path: {fact_path}")
+    if "15 Jul 2026" in evidence_page:
+        errors.append("evidence/index.html: stale snapshot date 15 Jul 2026 remains")
+    privacy_page = (ROOT / "privacy/index.html").read_text(encoding="utf-8")
+    if "Three tools make a submitted lookup" in privacy_page:
+        errors.append("privacy/index.html: stale tool-lookup count remains")
+    tools_hub_page = (ROOT / "tools/index.html").read_text(encoding="utf-8")
+    tools_section_depth = 0
+    for tag_match in re.finditer(r"<(/?)section\b([^>]*)>", tools_hub_page, re.IGNORECASE):
+        is_close, attrs = tag_match.groups()
+        if is_close:
+            tools_section_depth = max(0, tools_section_depth - 1)
+        else:
+            if re.search(r'class="[^"]*\btool-group\b', attrs) and tools_section_depth > 0:
+                errors.append("tools/index.html: section.tool-group must be un-nested at top level inside <main>")
+                break
+            tools_section_depth += 1
+    knowledge_hub_page = (ROOT / "knowledge/index.html").read_text(encoding="utf-8")
+    if "<input" in knowledge_hub_page.lower():
+        errors.append("knowledge/index.html: must not include <input> elements (use button-only pillar filters)")
+    retired_patterns = [
+        "principal consultant",
+        "chief methodologist",
+        "principal-consultant",
+        "pro bono consultant",
+        "methodological contributor",
+        "dr. sarvjeet",
+        "sarvjeet kaur chatrath",
+        "dr. gurdip",
+        "gurdip singh batra",
+        "aditya madan",
+        "advisory board",
+    ]
+    checked_governance_sources = [
+        ROOT / "humans.txt",
+        ROOT / "site/data/site.json",
+        ROOT / "site/templates/footer.html",
+        ROOT / "site/fragments/advisory-main.html",
+        ROOT / "site/fragments/home-advisory.html",
+        ROOT / "data/entity-graph.json",
+        ROOT / "data/home-proof-system.json",
+        ROOT / "data/home-capability-metrics.json",
+        ROOT / "data/proof-ledger.json",
+        ROOT / "index.html",
+        ROOT / "about/index.html",
+        ROOT / "people/index.html",
+        ROOT / "advisory/index.html",
+        ROOT / "experience/index.html",
+        ROOT / "publications/index.html",
+        ROOT / "evidence/index.html",
+        ROOT / "contact/index.html",
+        ROOT / "resources/index.html",
+        ROOT / "ethics-charter/index.html",
+        ROOT / "knowledge/index.html",
+        ROOT / "governance/index.html",
+        ROOT / "faq/index.html",
+        ROOT / "insights/index.html",
+        ROOT / "privacy/index.html",
+        ROOT / "terms/index.html",
+        ROOT / "research/index.html",
+        ROOT / "methods/index.html",
+        ROOT / "services/index.html",
+        ROOT / "tools/index.html",
+        ROOT / "404.html",
+    ]
+    if (ROOT / "_site").exists():
+        checked_governance_sources.extend(sorted((ROOT / "_site").rglob("*.html")))
+    for gov_path in checked_governance_sources:
+        if not gov_path.exists():
+            continue
+        gov_text = gov_path.read_text(encoding="utf-8").lower()
+        gov_rel = gov_path.relative_to(ROOT)
+        for retired in retired_patterns:
+            if retired in gov_text:
+                errors.append(f"{gov_rel}: retired title or advisory reference remains: {retired}")
+    for no_advisory_link_path in [
+        ROOT / "index.html",
+        ROOT / "about/index.html",
+        ROOT / "people/index.html",
+        ROOT / "site/templates/footer.html",
+        ROOT / "site/data/site.json",
+    ]:
+        if "advisory/" in no_advisory_link_path.read_text(encoding="utf-8"):
+            errors.append(f"{no_advisory_link_path.relative_to(ROOT)}: must not link to advisory/")
+else:
+    if homepage.count('id="h-caps"') != 1:
+        errors.append("index.html: commercial pathway section must appear exactly once")
+    if homepage.count('class="home-section') != 5:
+        errors.append("index.html: decision-focused homepage must remain compressed to five primary sections")
+    for duplicate_section in ['id="h-creds"', 'id="h-insights"']:
+        if duplicate_section in homepage:
+            errors.append(f"index.html: duplicated secondary homepage section must not return: {duplicate_section}")
 if services.count('class="priority-offer-card"') != 4:
     errors.append("services/index.html: services hub must present exactly four priority offers")
 for required in [
@@ -581,27 +853,52 @@ for route in ["research-integrity", "naac-evidence-readiness", "impact-evaluatio
 for stale_schema_fragment in ["#research-consulting", "#policy-evaluation", "#impact-analytics", "#doctoral-support"]:
     if stale_schema_fragment in services:
         errors.append(f"services/index.html: stale hidden service schema remains: {stale_schema_fragment}")
-if homepage.count('class="home-proof-group"') != 2:
-    errors.append("index.html: proof ribbon requires one accessible group and one seamless duplicate")
-if homepage.count('class="home-proof-group" aria-hidden="true" hidden') != 1 or homepage.count('tabindex="-1"') < 4:
-    errors.append("index.html: duplicate proof-ribbon links must remain hidden from assistive technology and keyboard focus")
-if 'class="home-proofbar"' in homepage or ".home-proofbar" in style:
-    errors.append("homepage: boxed proof rail must not replace the premium moving ribbon")
-for required in ["@keyframes home-proof-scroll", ".home-proof-track.is-ready", ".home-proof-ticker:hover .home-proof-track", ".home-proof-group[hidden]{display:none}", '.home-proof-group[aria-hidden="true"]{display:none}']:
-    if required not in style:
-        errors.append(f"style.css: proof ribbon is missing motion/accessibility control: {required}")
-for required in ['querySelector(".home-proof-ticker")', 'duplicate.hidden = false', 'track.classList.add("is-ready")']:
-    if required not in script:
-        errors.append(f"script.js: proof ribbon is missing progressive enhancement control: {required}")
-if homepage.count('class="home-tool-group"') != 3:
-    errors.append("index.html: homepage tools must be organised into exactly three expandable groups")
-if homepage.count('class="home-tool-group" open') != 1:
-    errors.append("index.html: exactly one homepage tool group must be expanded by default")
-tools_start = homepage.find('class="home-tool-groups"')
-predatory_start = homepage.find('tools/predatory-journal-checker/', tools_start)
-next_tool_start = homepage.find('class="home-row"', predatory_start + 1)
-if tools_start < 0 or predatory_start < 0 or (next_tool_start >= 0 and predatory_start > next_tool_start):
-    errors.append("index.html: Predatory Journal Checker must remain the first featured tool")
+if 'class="home-main"' not in homepage:
+    if homepage.count('class="home-proof-group"') != 2:
+        errors.append("index.html: proof ribbon requires one accessible group and one seamless duplicate")
+    if homepage.count('class="home-proof-group" aria-hidden="true" hidden') != 1 or homepage.count('tabindex="-1"') < 4:
+        errors.append("index.html: duplicate proof-ribbon links must remain hidden from assistive technology and keyboard focus")
+    if 'class="home-proofbar"' in homepage or ".home-proofbar" in style:
+        errors.append("homepage: boxed proof rail must not replace the premium moving ribbon")
+    for required in ["@keyframes home-proof-scroll", ".home-proof-track.is-ready", ".home-proof-ticker:hover .home-proof-track", ".home-proof-group[hidden]{display:none}", '.home-proof-group[aria-hidden="true"]{display:none}']:
+        if required not in style:
+            errors.append(f"style.css: proof ribbon is missing motion/accessibility control: {required}")
+    for required in ['querySelector(".home-proof-ticker")', 'duplicate.hidden = false', 'track.classList.add("is-ready")']:
+        if required not in script:
+            errors.append(f"script.js: proof ribbon is missing progressive enhancement control: {required}")
+    if homepage.count('class="home-tool-group"') != 3:
+        errors.append("index.html: homepage tools must be organised into exactly three expandable groups")
+    if homepage.count('class="home-tool-group" open') != 1:
+        errors.append("index.html: exactly one homepage tool group must be expanded by default")
+    tools_start = homepage.find('class="home-tool-groups"')
+    predatory_start = homepage.find('tools/predatory-journal-checker/', tools_start)
+    next_tool_start = homepage.find('class="home-row"', predatory_start + 1)
+    if tools_start < 0 or predatory_start < 0 or (next_tool_start >= 0 and predatory_start > next_tool_start):
+        errors.append("index.html: Predatory Journal Checker must remain the first featured tool")
+else:
+    for required in [
+        ".gj-tools-expand-wrap[hidden]",
+        ".gj-email-pill.is-copied",
+        "body.home a:focus-visible",
+        ".band-cream",
+        ".gj-seam-gold",
+        ".alt .card",
+        ":where(body:not(.home)",
+        ".wrap--narrow",
+        ".pub-tag",
+    ]:
+        if required not in style:
+            errors.append(f"style.css: Phase 2 homepage/inner-page styling is missing: {required}")
+    for required in [
+        'JOURNAL_CHECK_ROUTE + "#q="',
+        "expandWrap.hidden = !showToggle",
+        'getElementById("gj-copy-status")',
+        'b.setAttribute("aria-pressed"',
+    ]:
+        if required not in script:
+            errors.append(f"script.js: Phase 2 homepage is missing interaction/accessibility control: {required}")
+    if '?q=" + encodeURIComponent' in script or "?q=${encodeURIComponent" in script:
+        errors.append("script.js: pre-check redirect must use #q= hash expected by predatory-journal-checker")
 if not (ROOT / "reviews/session3-visual-contract.md").exists():
     errors.append("session3: visual contract is missing")
 

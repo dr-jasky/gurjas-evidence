@@ -15,7 +15,7 @@ const escapeHtml = (value) => value
 
 assert.equal(standard.interfaceComponent?.version, '1.0', 'shared interface component requires a governed version');
 assert.ok(standard.requiredPageSignals?.standardPanel, 'tool standard must require the shared disclosure panel');
-assert.equal(contracts.tools.length, 11, 'shared disclosure panel must cover exactly eleven tools');
+assert.equal(contracts.tools.length, 18, 'shared disclosure panel must cover exactly eighteen tools');
 
 for (const tool of contracts.tools) {
   const relativeRoute = tool.url.replace(/^\/+/, '');
@@ -77,4 +77,4 @@ assert.match(css, /@media print/, 'shared panel requires a printable treatment')
 assert.match(css, /@media \(forced-colors: active\)/, 'shared panel must support forced colours');
 assert.doesNotMatch(css, /\.tool-standard-panel[^{]*\{[^}]*display:\s*none/is, 'shared panel must never be hidden by its own stylesheet');
 
-console.log('Shared Gurjas Tool Standard disclosure panel passed across all eleven governed tools.');
+console.log('Shared Gurjas Tool Standard disclosure panel passed across all eighteen governed tools.');

@@ -19,9 +19,9 @@ const resourcesHub = fs.readFileSync("resources/index.html", "utf8");
 const evidenceHub = fs.readFileSync("evidence/index.html", "utf8");
 const stylesheet = fs.readFileSync("assets/decision-workflows.css", "utf8");
 
-assert.equal(facts.toolCount, 11, "the established public-tool inventory must remain governed separately");
-assert.equal(contracts.tools.length, 11, "the existing public tool-contract registry must remain one-to-one with its eleven established routes");
-assert.equal(frontDoor.tools.length, 11, "the established homepage tool front door must not be silently reclassified by a beta release");
+assert.equal(facts.toolCount, 18, "the established public-tool inventory must remain governed separately");
+assert.equal(contracts.tools.length, 18, "the existing public tool-contract registry must remain one-to-one with its eighteen established routes");
+assert.equal(frontDoor.tools.length, 18, "the established homepage tool front door must not be silently reclassified by a beta release");
 assert.equal(manifest.tools.length, 3, "the decision-system manifest must govern exactly the three connected workflows");
 assert.match(evidenceHub, /href="\.\.\/data\/decision-tools-manifest\.json"/);
 
@@ -91,7 +91,7 @@ assert.match(stylesheet, /@media\(max-width:800px\)/);
 assert.match(stylesheet, /@media print/);
 assert.match(stylesheet, /prefers-reduced-motion:reduce/);
 assert.ok(!stylesheet.includes("@keyframes"), "decision workflows must not introduce decorative keyframes");
-assert.match(toolsHub, /Eleven established tools, three public-beta workflows/);
+assert.match(toolsHub, /Eighteen established tools, three public-beta workflows/);
 assert.match(toolsHub, /Connected governed decision workflows/);
 assert.match(evidenceHub, /Three public-beta workflows, one governed record contract/);
 

@@ -32,8 +32,8 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap" media="print" onload="this.media=&#39;all&#39;">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap"></noscript>
-<link rel="preload" as="style" href="../../style.css?v=12">
-<link rel="stylesheet" href="../../style.css?v=12">
+<link rel="preload" as="style" href="../../style.css?v=30">
+<link rel="stylesheet" href="../../style.css?v=30">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://gurjas.org/#org", "name": "Gurjas Evidence and Policy Analytics", "alternateName": "Gurjas", "url": "https://gurjas.org/", "logo": {"@type": "ImageObject", "url": "https://gurjas.org/assets/gurjas-logo.png"}, "email": "support@gurjas.org", "address": {"@type": "PostalAddress", "addressLocality": "Patiala", "addressRegion": "Punjab", "addressCountry": "IN"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://gurjas.org/"}, {"@type": "ListItem", "position": 2, "name": "Research Tools", "item": "https://gurjas.org/tools/"}, {"@type": "ListItem", "position": 3, "name": "APC Invoice Triage", "item": "https://gurjas.org/tools/apc-invoice-triage/"}]}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"APC Invoice Triage","url":"https://gurjas.org/tools/apc-invoice-triage/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","softwareVersion":"1.0","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@id":"https://gurjas.org/#org"},"description":"Turns questionnaire answers about a received APC invoice into a discrepancy register of documented fraud patterns, mismatches and open questions. It does not determine whether an invoice is genuine or whether to pay it."}</script>
 </head>
@@ -46,13 +46,14 @@
       <img src="../../assets/gurjas-mark.png" alt="" width="44" height="44">
       <span class="brand-t">Gurjas<em>Evidence &amp; Policy Analytics</em></span>
     </a>
-    <button class="nav-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <button class="nav-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open primary navigation">Menu</button>
     <nav id="nav" class="site-nav" aria-label="Primary">
-      <ul><li><a href="../../about/">About</a></li><li><a href="../../services/">Services</a></li><li class="has-sub"><button class="sub-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-current="true">Our Work</button><ul class="subnav"><li><a href="../../methods/">Methods</a></li><li><a href="../../research/">Research</a></li><li><a href="../../publications/">Publications</a></li><li><a href="../../insights/">Insights</a></li></ul></li><li><a href="../../tools/" aria-current="page">Tools</a></li><li><a href="../../contact/" class="nav-cta">Contact</a></li></ul>
+      <ul><li><a href="../../about/">About</a></li><li><a href="../../services/">Services</a></li><li><a href="../../tools/" aria-current="page">Tools</a></li><li><a href="../../knowledge/">Library</a></li><li><a href="../../insights/">Insights</a></li><li><a href="../../contact/" class="nav-cta">Contact</a></li></ul>
       <div class="nav-trust">
         <span class="nav-trust-h">Verified externally</span>
         <a href="https://orcid.org/0000-0003-0337-7885" rel="noopener">ORCID ↗</a>
         <a href="https://scholar.google.com/citations?user=d8Kd4ywAAAAJ" rel="noopener">Google Scholar ↗</a>
+        <a href="https://researchid.co/jasky786" rel="noopener">ResearchID ↗</a>
         <a href="https://www.webofscience.com/wos/author/record/IQW-3142-2023" rel="noopener">Web of Science ↗</a>
       </div>
     </nav>
@@ -151,11 +152,11 @@
           </ul>
         </div>
         <p class="note" style="margin-top:1rem"><strong>No overall verdict is calculated.</strong> A single "Common fraud pattern" answer can be decisive even when every other answer is Consistent. This register does not determine whether the invoice is genuine or whether you should pay it.</p>
-        <div class="cta-row" style="margin-top:1rem">
-          <button id="export-triage" class="btn btn-ghost" type="button" style="cursor:pointer">Download audit record (.md + .json)</button>
-          <button id="print-triage" class="btn btn-ghost" type="button" style="cursor:pointer;margin-left:.5rem" onclick="window.print()">Print discrepancy register</button>
+        <div class="tool-actions">
+          <button id="export-triage" class="btn btn-ghost" type="button">Download audit record (.md + .json)</button>
+          <button id="print-triage" class="btn btn-ghost" type="button" onclick="window.print()">Print discrepancy register</button>
         </div>
-        <p id="export-status" role="status" aria-live="polite" style="margin:.6rem 0 0;color:var(--muted)"></p>
+        <p id="export-status" class="tool-copy-status" role="status" aria-live="polite" style="margin:.6rem 0 0"></p>
       </div>
     </section>
 
@@ -181,8 +182,9 @@
       <li><a href="../../methods/">Methodology</a></li><li><a href="../../research/">Research</a></li>
       <li><a href="../../publications/">Publications</a></li><li><a href="../../tools/">Research Tools</a></li></ul></nav>
     <nav aria-label="Footer — organisation"><h2 class="foot-h">Organisation</h2><ul>
-      <li><a href="../../people/">People</a></li><li><a href="../../advisory/">Advisory Board</a></li>
-      <li><a href="../../resources/">Resource Centre</a></li><li><a href="../../contact/">Contact</a></li></ul></nav>
+      <li><a href="../../people/">People</a></li><li><a href="../../experience/">Founder-Led Experience</a></li>
+      <li><a href="../../resources/">Resource Centre</a></li><li><a href="../../evidence/">Proof Ledger</a></li>
+      <li><a href="../../contact/">Contact</a></li></ul></nav>
     <nav aria-label="Footer — governance"><h2 class="foot-h">Governance</h2><ul>
       <li><a href="../../governance/">Ethics &amp; Governance</a></li>
       <li><a href="../../ethics-charter/">Ethics Charter</a></li>
@@ -191,7 +193,7 @@
   </div>
   <div class="wrap foot-base">
     <p>© <span id="yr">2026</span> Gurjas Evidence and Policy Analytics. All rights reserved. Original content, research and tools; text and code may not be copied or reproduced without permission.</p>
-    <p>Our claims are built to be checked. Citations, review record and metrics link to independent third-party sources — <a href="https://orcid.org/0000-0003-0337-7885" rel="noopener">ORCID</a>, <a href="https://scholar.google.com/citations?user=d8Kd4ywAAAAJ" rel="noopener">Google Scholar</a> and <a href="https://www.webofscience.com/wos/author/record/IQW-3142-2023" rel="noopener">Web of Science</a> — that only the named author can hold.</p>
+    <p>Our claims are built to be checked. Citations, review record and metrics link to independent third-party sources — <a href="https://orcid.org/0000-0003-0337-7885" rel="noopener">ORCID</a>, <a href="https://scholar.google.com/citations?user=d8Kd4ywAAAAJ" rel="noopener">Google Scholar</a>, <a href="https://researchid.co/jasky786" rel="noopener">ResearchID</a> and <a href="https://www.webofscience.com/wos/author/record/IQW-3142-2023" rel="noopener">Web of Science</a> — that only the named author can hold.</p>
   </div>
 </footer>
 <script src="../../assets/tool-export.js"></script>
@@ -251,6 +253,7 @@ function normalizeDomain(input){
 
 var STATUS_LABEL={consistent:"CONSISTENT",discrepancy:"DISCREPANCY","fraud-pattern":"COMMON FRAUD PATTERN","not-answered":"NOT ANSWERED"};
 var STATUS_COLOR={consistent:"#2e6a3f",discrepancy:"var(--gold-d)","fraud-pattern":"#8a2e2e","not-answered":"var(--muted)"};
+var STATUS_CLASS={consistent:"tool-badge tool-badge--pass",discrepancy:"tool-badge tool-badge--warn","fraud-pattern":"tool-badge tool-badge--flag","not-answered":"tool-badge"};
 
 function classifyPaymentMethod(v){
   if(v==="crypto")return{status:"fraud-pattern",label:"Payment method",text:"Requests for cryptocurrency payment are a documented fraud pattern for fake or hijacked-journal invoices. Legitimate publishers do not require payment in cryptocurrency."};
@@ -321,7 +324,7 @@ form.addEventListener("submit",function(event){
     return '<div style="border:1px solid var(--line);border-left:4px solid '+STATUS_COLOR[item.status]+';border-radius:4px;padding:.8rem 1rem">'
       +'<div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:baseline">'
       +'<strong style="font-size:.9rem">'+esc(item.label)+'</strong>'
-      +'<span style="font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:'+STATUS_COLOR[item.status]+'">'+STATUS_LABEL[item.status]+'</span>'
+      +'<span class="'+STATUS_CLASS[item.status]+'">'+STATUS_LABEL[item.status]+'</span>'
       +'</div><p style="margin:.4rem 0 0;font-size:.9rem;color:var(--muted)">'+esc(item.text)+'</p></div>';
   }).join("");
   formStatus.textContent="Register built below.";
@@ -346,6 +349,6 @@ exportBtn.addEventListener("click",function(){
 var y=document.getElementById("yr");if(y)y.textContent=new Date().getFullYear();
 })();
 </script>
-<script src="../../script.js?v=11" defer></script>
+<script src="../../script.js?v=30" defer></script>
 </body>
 </html>

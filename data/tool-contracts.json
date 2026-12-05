@@ -496,6 +496,243 @@
       "limitations": "This is a dated reference register, not an automated grant availability service. Specific ICSSR\u2013NSTC and Major/Minor submission deadlines were checked against official notices on 15 October 2026; other schemes require current portal verification.",
       "decisionBoundary": "No current grant availability, admission, application eligibility or funding award is implied by being listed.",
       "userDataStorage": "No application or personal data is collected. Following an official link leaves gurjas.org."
+    },
+    {
+      "id": "sample-size-calculator",
+      "name": "Survey Sample Size & Power Explorer",
+      "url": "/tools/sample-size-calculator/",
+      "status": "production",
+      "methodVersion": "1.0",
+      "reviewed": "2026-11-28",
+      "purpose": "Calculate Cochran infinite-population, finite-population corrected (FPC), design-effect (DEFF) and attrition-adjusted survey sample sizes with sensitivity bounds and Yamane comparison warnings.",
+      "processing": "local-browser",
+      "outboundRequests": [],
+      "sources": [
+        {
+          "name": "Cochran, W. G. (1977), Sampling Techniques (3rd ed.) — standard finite and infinite proportion formulas",
+          "url": "/tools/sample-size-calculator/",
+          "access": "formula implemented locally in browser"
+        }
+      ],
+      "outputs": [
+        "Cochran base sample size n0",
+        "finite-population corrected sample size",
+        "DEFF-adjusted effective sample size",
+        "attrition-adjusted recruitment target",
+        "3x3 sensitivity table across margins of error and confidence levels",
+        "Yamane comparison note and editable methods draft"
+      ],
+      "notChecked": [
+        "regression, mediation or SEM inferential power",
+        "sub-group cross-tabulation adequacy",
+        "sampling frame coverage or non-response bias",
+        "intracluster correlation from pilot data"
+      ],
+      "limitations": "Proportion precision formulas assume probability sampling and user-supplied prior variance (p), DEFF and attrition assumptions; post-collection weighting or complex clustering can alter actual precision.",
+      "decisionBoundary": "The calculation reports transparent formula arithmetic under stated assumptions; it does not certify statistical adequacy for inferential models or guarantee study approval.",
+      "userDataStorage": "All parameters and outputs remain in the user's browser and are not transmitted to Gurjas servers."
+    },
+    {
+      "id": "htmt-discriminant-validity-checker",
+      "name": "HTMT & Fornell–Larcker Checker",
+      "url": "/tools/htmt-discriminant-validity-checker/",
+      "status": "production",
+      "methodVersion": "1.0",
+      "reviewed": "2026-11-28",
+      "purpose": "Compute and inspect heterotrait-monotrait (HTMT) ratios and Fornell–Larcker AVE square-root comparisons across latent constructs locally in the browser.",
+      "processing": "local-browser",
+      "outboundRequests": [],
+      "sources": [
+        {
+          "name": "Henseler, Ringle & Sarstedt (2015) HTMT criterion and Fornell & Larcker (1981) AVE criterion — implemented locally",
+          "url": "/tools/htmt-discriminant-validity-checker/",
+          "access": "disclosed discriminant-validity rules calculated in browser"
+        }
+      ],
+      "outputs": [
+        "pairwise HTMT ratio check against 0.85 and 0.90 markers",
+        "Fornell–Larcker sqrt(AVE) diagonal vs inter-construct correlation check",
+        "flag register for borderline or elevated construct pairs",
+        "downloadable or copyable methods boundary note"
+      ],
+      "notChecked": [
+        "raw respondent indicator data normality or missingness",
+        "construct unidimensionality or cross-loadings",
+        "HTMT2 or bootstrap confidence intervals unless externally supplied",
+        "model fit indices or theoretical construct distinctiveness"
+      ],
+      "limitations": "Results depend strictly on the correlation, loading or AVE values entered by the researcher; threshold markers (0.85/0.90) are literature conventions, not universal pass/fail laws.",
+      "decisionBoundary": "The tool surfaces arithmetic comparisons against named reference rules; it does not establish construct validity or justify dropping items without substantive theory review.",
+      "userDataStorage": "All entered matrices and parameters remain strictly in the user's browser."
+    },
+    {
+      "id": "doi-citation-formatter",
+      "name": "DOI Lookup & Citation Formatter",
+      "url": "/tools/doi-citation-formatter/",
+      "status": "production",
+      "methodVersion": "1.0",
+      "reviewed": "2026-11-28",
+      "purpose": "Retrieve bibliographic metadata for a DOI from the public Crossref REST API (or offline manual entry), surface Crossref update-to/updated-by notices and format editable draft citations in APA 7th, Chicago, MLA 9th, Harvard, IEEE and BibTeX.",
+      "processing": "direct-third-party-requests",
+      "outboundRequests": [
+        {
+          "recipient": "Crossref",
+          "data": "DOI string submitted by the user",
+          "trigger": "Lookup / format button",
+          "url": "https://api.crossref.org/works/"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Crossref REST API",
+          "url": "https://api.crossref.org/",
+          "access": "live public bibliographic metadata API"
+        }
+      ],
+      "outputs": [
+        "source-labelled DOI metadata summary and Crossref update-to/updated-by alert",
+        "draft citations in APA 7th, Chicago, MLA 9th, Harvard and IEEE formats",
+        "copyable and downloadable BibTeX entry",
+        "missing-field verification warnings"
+      ],
+      "notChecked": [
+        "publisher-deposited metadata accuracy vs PDF version of record",
+        "author name order or diacritic overrides not deposited in Crossref",
+        "journal legitimacy, indexing or full reference-list verification (use Journal Evidence Checker or Reference & DOI Integrity Checker)",
+        "editorial style nuances for legal, archive or institutional citations"
+      ],
+      "limitations": "Crossref records occasionally omit issue numbers, page ranges or proper title casing. Formatted outputs are editable drafts that require human proofreading before manuscript submission.",
+      "decisionBoundary": "Metadata resolution reflects Crossref publisher deposits as returned; it does not certify bibliographic accuracy or endorse the cited publication.",
+      "userDataStorage": "The DOI query goes directly from the user's browser to Crossref; Gurjas does not receive or store queries."
+    },
+    {
+      "id": "research-grant-budget-planner",
+      "name": "Research Grant Budget & Compliance Planner",
+      "url": "/tools/research-grant-budget-planner/",
+      "status": "production",
+      "methodVersion": "1.0",
+      "reviewed": "2026-11-28",
+      "purpose": "Structure research grant budget heads, indirect/overhead caps, timeline tranches and pre-submission compliance notes locally in the browser.",
+      "processing": "local-browser",
+      "outboundRequests": [],
+      "sources": [
+        {
+          "name": "Gurjas grant-planning worksheet and public Indian/international scheme structure",
+          "url": "/tools/research-grant-budget-planner/",
+          "access": "editable browser worksheet"
+        }
+      ],
+      "outputs": [
+        "itemised budget table by standard grant heads",
+        "overhead cap percentage and total cost checks",
+        "pre-submission compliance and documentation checklist",
+        "printable or exportable budget summary"
+      ],
+      "notChecked": [
+        "current call notification ceilings or latest funder circular revisions",
+        "applicant, PI or host institution eligibility",
+        "institutional finance-office GFR or audit compliance",
+        "currency conversion or tax/GST treatment"
+      ],
+      "limitations": "Budget ceilings and allowable head percentages vary across calls and funding agencies; default rules are planning scaffolds that must be verified against the active call document.",
+      "decisionBoundary": "The planner organises arithmetic and review prompts; it does not determine funder eligibility, institutional sign-off or award compliance.",
+      "userDataStorage": "All budget entries and checklist items remain locally in the user's browser and are not transmitted externally."
+    },
+    {
+      "id": "effect-size-converter",
+      "name": "Effect Size & Metric Converter",
+      "url": "/tools/effect-size-converter/",
+      "status": "production",
+      "methodVersion": "1.0",
+      "reviewed": "2026-11-29",
+      "purpose": "Convert transparently between Cohen's d, Hedges' g, Pearson's r, Fisher's z, Odds Ratio (OR / ln OR), eta-squared and Cohen's f-squared with explicit variance-assumption warnings.",
+      "processing": "local-browser",
+      "outboundRequests": [],
+      "sources": [
+        {
+          "name": "Borenstein, Hedges, Higgins & Rothstein (2009) effect-size conversion formulas",
+          "url": "/tools/effect-size-converter/",
+          "access": "formulas implemented locally in browser"
+        }
+      ],
+      "outputs": [
+        "converted metric family cards across d, g, r, z, OR, eta-squared and f-squared",
+        "Hedges' J finite-sample correction",
+        "design-assumption and dichotomisation warnings",
+        "copyable APA 7th conversion summary and JSON export"
+      ],
+      "notChecked": [
+        "raw participant data normality, clustering or heteroscedasticity",
+        "exact confidence intervals without study-level standard errors or N",
+        "variance-equivalence when comparing heterogeneous designs (e.g. observational OR vs randomised trial d)"
+      ],
+      "limitations": "Approximate cross-family conversions assume standard distributional conditions (e.g. equal variance or continuous underlying traits); converting odds ratios or eta-squared across distinct study designs requires manual methodological justification.",
+      "decisionBoundary": "The tool computes disclosed algebraic identities; it does not validate study comparability for meta-analytic pooling or establish practical importance.",
+      "userDataStorage": "All entered statistics remain locally in the user's browser and are not transmitted externally."
+    },
+    {
+      "id": "prisma-flow-builder",
+      "name": "PRISMA 2020 Screening & Attrition Flow Builder",
+      "url": "/tools/prisma-flow-builder/",
+      "status": "production",
+      "methodVersion": "1.0",
+      "reviewed": "2026-11-29",
+      "purpose": "Audit PRISMA 2020 systematic-review stage counts for arithmetic conservation and render an inspectable, printable SVG flow diagram with an APA 7th summary.",
+      "processing": "local-browser",
+      "outboundRequests": [],
+      "sources": [
+        {
+          "name": "Page et al. (2021) PRISMA 2020 Statement and Flow Diagram structure",
+          "url": "/tools/prisma-flow-builder/",
+          "access": "conservation equations and SVG template run locally in browser"
+        }
+      ],
+      "outputs": [
+        "stage-by-stage arithmetic conservation verification (pass/flag badges)",
+        "live printable and downloadable SVG PRISMA 2020 flow diagram",
+        "copyable APA 7th search-and-screening methods paragraph",
+        "JSON and Markdown audit export"
+      ],
+      "notChecked": [
+        "underlying search-string syntax, database deduplication accuracy or risk-of-bias scoring",
+        "eligibility criteria appropriateness or inter-rater reliability (kappa)",
+        "completeness of PROSPERO or OSF registration"
+      ],
+      "limitations": "Passing arithmetic conservation confirms internal count consistency across stages; it does not verify that excluded studies were correctly screened or that all relevant databases were searched.",
+      "decisionBoundary": "The builder checks numerical flow consistency and formats diagrams; it does not substitute for full PRISMA 2020 checklist adherence or substantive screening review.",
+      "userDataStorage": "All study counts, exclusion labels and generated diagrams remain strictly in the user's browser."
+    },
+    {
+      "id": "disclosure-statement-builder",
+      "name": "CRediT, AI & COI Disclosure Generator",
+      "url": "/tools/disclosure-statement-builder/",
+      "status": "production",
+      "methodVersion": "1.0",
+      "reviewed": "2026-11-29",
+      "purpose": "Draft structured journal submission disclosures covering 14 NISO CRediT author contribution roles, generative-AI assistance, funding acknowledgements, conflict-of-interest and data-availability statements.",
+      "processing": "local-browser",
+      "outboundRequests": [],
+      "sources": [
+        {
+          "name": "NISO CRediT taxonomy (14 contributor roles) and Gurjas AI & Ethics governance guidelines",
+          "url": "/governance/#ai",
+          "access": "disclosed statement templates run locally in browser"
+        }
+      ],
+      "outputs": [
+        "formatted CRediT author contribution statement",
+        "transparent AI-assistance disclosure or zero-use declaration",
+        "funding, conflict-of-interest and data-availability statement blocks",
+        "copyable full submission pack and Markdown/JSON export"
+      ],
+      "notChecked": [
+        "target journal publisher-specific template variations (Elsevier, Springer Nature, Sage, Taylor & Francis, Wiley)",
+        "factual truthfulness of author contributions or funding grants",
+        "institutional IRB/ethics clearance numbers or embargo rules"
+      ],
+      "limitations": "Publishers update AI and CRediT wording policies regularly; generated blocks are structured first drafts that authors must verify against the target journal's current author instructions.",
+      "decisionBoundary": "This drafting utility formats user-entered disclosures; it does not establish authorship eligibility, ethics compliance or journal policy acceptance.",
+      "userDataStorage": "All author names, roles and funding details remain locally in the user's browser."
     }
   ]
 }
