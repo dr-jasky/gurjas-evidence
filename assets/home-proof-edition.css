@@ -210,3 +210,26 @@
   .gh-feature .folio{padding-top:1rem}
   .gh-feature .spec-intro h2{font-size:clamp(1.85rem,7.5vw,2.4rem)}
 }
+
+/* Preserve the approved editorial Home opening; keep utilities accessible below it. */
+body.gh-proof-home .gh-feature.gh-navy{background:radial-gradient(ellipse at 77% 47%,#152c49 0,transparent 58%),#0b1b31}
+body.gh-proof-home .gh-feature .composition{width:min(calc(100% - 2 * clamp(21px,5.3vw,76px)),1220px);grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr);gap:clamp(24px,5vw,76px);padding-block:clamp(35px,6vw,85px) 2rem}
+body.gh-proof-home .gh-feature .intro h1{font-size:clamp(3.45rem,5.9vw,6.4rem);line-height:.95;margin-block:1.3rem 1.45rem}
+body.gh-proof-home .gh-feature .intro .label{color:#ebcd8d}
+body.gh-proof-home .gh-feature .intro .lede{font-size:clamp(1.05rem,1.65vw,1.36rem);max-width:33ch;color:#e3eaf2;line-height:1.47}
+body.gh-proof-home .gh-feature .actions .cta{color:#182640;border:1px solid #ebcd85;border-radius:3px;background:linear-gradient(110deg,#d4ad60,#f0d28e 64%,#dfba70);padding-inline:1.2rem}
+body.gh-proof-home .gh-feature .actions .cta:hover{background:#f1d899}
+body.gh-proof-home .gh-feature .actions .secondary{color:#f3f2ee}
+body.gh-proof-home .gh-feature .edition-home-art{grid-row:1;grid-column:2;margin:0;min-width:0}
+.edition-home-art img{width:100%;max-height:445px;object-fit:contain;display:block}
+.edition-home-art figcaption{display:flex;justify-content:space-between;gap:.65rem;border-top:1px solid #415368;padding-top:.6rem;color:#c5d0df;font:650 .65rem/1.35 var(--font-sans);letter-spacing:.13em;text-transform:uppercase}
+.edition-home-art figcaption span:first-child{color:#e6c985}
+body.gh-proof-home .gh-feature .gh-quick{grid-row:2;grid-column:1/-1;margin:0;border-top:1px solid #415368}
+@media(max-width:660px){
+ body.gh-proof-home .gh-feature .composition{grid-template-columns:minmax(0,1fr);row-gap:1rem;padding-block:2rem 1rem}
+ body.gh-proof-home .gh-feature .intro h1{font-size:clamp(3rem,15vw,5.1rem);margin-block:.9rem 1rem}
+ body.gh-proof-home .gh-feature .edition-home-art{grid-row:2;grid-column:1}
+ .edition-home-art img{max-height:215px}
+ .edition-home-art figcaption{font-size:.58rem}
+ body.gh-proof-home .gh-feature .gh-quick{grid-row:3}
+}
