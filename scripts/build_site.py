@@ -137,6 +137,13 @@ def publish_sitewide_navigation(output: Path) -> None:
         if 'assets/site-nav-compact.css?v=1' not in source:
             raise RuntimeError(f"{target.relative_to(output)}: compact navigation stylesheet is missing")
 
+        # The edition roles sit after legacy route and component CSS.
+        relative_root = "../" * len(target.relative_to(output).parent.parts)
+        edition_link = f'<link rel="stylesheet" href="{relative_root}assets/edition-consistency.css?v=1">'
+        if "</head>" not in source:
+            raise RuntimeError(f"{target.relative_to(output)} is missing a closing head")
+        if edition_link not in source:
+            source = source.replace("</head>", edition_link + "\n</head>", 1)
         target.write_text(source, encoding="utf-8")
         checked += 1
 
