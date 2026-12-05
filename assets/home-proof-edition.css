@@ -146,14 +146,6 @@
 .gh-feature .trail-panel p { font-size:14px }
 }
 
-/* Host integration: keep the existing menu, accessibility helpers and local search. */
-body.gh-proof-home > .site-head { background:#061c37; border-bottom:1px solid #4b5d75; box-shadow:none; }
-body.gh-proof-home .site-head .head-in { min-height:76px; }
-body.gh-proof-home .site-head .brand-t { color:#fafbfd; }
-body.gh-proof-home .site-head .brand-t em { color:#e5ded0; font-family:var(--font-sans); font-size:.54rem; letter-spacing:.11em; border:0; padding:0; }
-body.gh-proof-home .site-head .site-nav > ul > li > a { color:#f6f7fa; text-transform:none; letter-spacing:normal; }
-body.gh-proof-home .site-head .site-nav > ul > li > a.nav-cta { background:transparent; border:1px solid #9c824f; color:#f0d68f; box-shadow:none; }
-body.gh-proof-home .site-head .nav-btn { color:#f0d68f; min-height:44px; }
 .gh-feature.gh-navy { background:#041a37; color:#f6f3ec; font-family:var(--font-sans); }
 .gh-feature .gj-hero { padding:0; }
 .gh-feature .intro h1 em { display:block; }
@@ -176,9 +168,6 @@ body.gh-proof-home .site-head .nav-btn { color:#f0d68f; min-height:44px; }
 .gh-feature .gh-quick .gj-instrument-desc a { color:#f1d783;text-decoration:underline;text-underline-offset:3px; }
 .gh-feature .gh-count { color:#d4dfed;font-size:.83rem;margin:8px 0; }
 .gh-feature .gh-quick .gj-verified-bar { margin-top:12px; }
-@media (max-width:850px) {
-  body.gh-proof-home .site-head .head-in { min-height:66px; }
-}
 @media (max-width:660px) {
   .gh-feature .gh-quick { grid-row:4;margin-top:-8px; }
   .gh-feature .task { align-items:center;min-height:44px; }
@@ -189,16 +178,11 @@ body.gh-proof-home .site-head .nav-btn { color:#f0d68f; min-height:44px; }
   .gh-feature .gj-hero-tool-finder:not([hidden]) { display:block;margin:14px 0 0; }
   .gh-feature .gj-hero-tool-finder > div { grid-template-columns:minmax(0,1fr) auto;gap:7px; }
   .gh-feature .gj-hero-tool-finder label { font-size:.8rem;margin-bottom:4px; }
-  .gh-feature .gj-hero-tool-finder input { font-size:.86rem; }
   .gh-feature .gj-hero-tool-finder button.gj-btn-gold { background:transparent;color:#f3d68e;border:1px solid #a58b56;white-space:nowrap;font-size:.75rem; }
 }
 @media print { .gh-feature.gh-navy { background:white; color:#111; } .gh-feature .analytical { display:none; } }
 
-/* First-party font copies keep this proof surface legible and faithful without external font requests. */
-@font-face{font-family:"Gurjas Proof Fraunces";src:url(home-proof-fonts/fraunces.woff2) format("woff2");font-weight:300 650;font-display:swap}
-@font-face{font-family:"Gurjas Proof Fraunces";src:url(home-proof-fonts/fraunces-i.woff2) format("woff2");font-weight:300 650;font-style:italic;font-display:swap}
-@font-face{font-family:"Gurjas Proof Archivo";src:url(home-proof-fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
-.gh-feature{--serif:"Gurjas Proof Fraunces",Fraunces,Georgia,serif;--sans:"Gurjas Proof Archivo",Archivo,Arial,sans-serif;font-family:var(--sans)}
+.gh-feature{--serif:var(--font-serif);--sans:var(--font-sans);font-family:var(--sans)}
 .gh-feature .wrap{padding-inline:0}
 .gh-feature.gh-navy .gj-hero{background:none}
 .gh-feature.gh-navy .intro h1,.gh-feature.gh-navy .folio h2{color:#f6f3ec}

@@ -3012,7 +3012,7 @@ button:hover > .gj-arrow {
 /* Stage 1 design contract. Explicit opt-in on /, /tools/ and SEM only.
    Keep legacy root tokens untouched. Recipes below adapt existing markup;
    editorial layouts and the approved section rhythm remain independent. */
-body.ds-pilot {
+body:is(.ds-pilot, .ds-editorial) {
   --ds-rail: 1160px;
   --ds-work-rail: 880px;
   --ds-gutter: 28px;
@@ -3215,7 +3215,7 @@ body.ds-pilot {
   body.ds-pilot .prose :is(p, li) { font-family: var(--ds-editorial); }
 
   @media (max-width: 680px) {
-    body.ds-pilot { --ds-gutter: 20px; }
+    body:is(.ds-pilot, .ds-editorial) { --ds-gutter: 20px; }
     body.ds-pilot .ds-workspace .btn { width: 100%; }
   }
 }
@@ -3231,4 +3231,203 @@ body.ds-pilot {
   }
   body.ds-pilot .ds-workspace,
   body.ds-pilot .ds-fields { gap: 1.1rem; }
+}
+
+/* Institutional and editorial landing pages share the pilot's visual tokens,
+   not its homepage and calculator layouts. Keep articles out of this batch. */
+@media screen and (forced-colors: none) {
+  body.ds-editorial main .wrap { padding-inline: var(--ds-gutter); }
+  body.ds-editorial main :is(.hero, .library-hero) .lede {
+    font-family: var(--ds-ui);
+    font-size: clamp(1rem, .95rem + .25vw, 1.125rem);
+    font-style: normal;
+    line-height: 1.65;
+  }
+  body.ds-editorial main .eyebrow {
+    font: 500 var(--ds-meta-size)/1.5 var(--ds-meta);
+    letter-spacing: .14em;
+  }
+  /* Service offers remain editorial rows, not boxed cards. */
+  body.ds-editorial main .priority-offer-card { border-radius: 0; box-shadow: none; }
+  body.ds-editorial main :is(.person, .form-card, .reach-card, .library-card, .card) {
+    border-radius: var(--ds-radius);
+    box-shadow: none;
+  }
+  body.ds-editorial main :is(.person, .form-card, .reach-card, .library-card) {
+    border-color: var(--ds-rule);
+    padding: var(--ds-space-3);
+  }
+  body.ds-editorial main :is(.person, .form-card) {
+    background: var(--ds-working);
+    border-top-color: var(--ds-emphasis);
+  }
+  body.ds-editorial main .reach-card { background: var(--ds-inset); }
+  body.ds-editorial main :is(.person, .library-card, .card):hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  body.ds-editorial main :is(.btn, .library-cta) {
+    min-height: 48px;
+    border-radius: var(--ds-radius);
+    font-family: var(--ds-ui);
+    box-shadow: none;
+  }
+  body.ds-editorial main .btn-solid {
+    color: var(--navy-x);
+    background: var(--ds-action);
+    border: 1px solid var(--ds-emphasis);
+  }
+  body.ds-editorial main .btn-solid:hover {
+    color: var(--navy-x);
+    background: var(--gold-bright);
+  }
+  body.ds-editorial main :is(.gj-tab-btn, .library-filter-btn, .filter-bar__btn) {
+    min-height: 44px;
+  }
+  body.ds-editorial main :is(.filter-bar__input, .field input, .field select) {
+    min-height: 48px;
+    min-width: 0;
+    border-radius: var(--ds-radius);
+  }
+  body.ds-editorial main .form-row > .field { min-width: 0; }
+  body.ds-editorial main :is(a, button, input, select, textarea, summary):focus-visible {
+    outline: 3px solid var(--navy);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px var(--ds-action);
+  }
+}
+
+/* Proof design system: a common voice and frame, not a common page layout. */
+@font-face{font-family:"Gurjas Fraunces";src:url(assets/home-proof-fonts/fraunces.woff2) format("woff2");font-weight:300 650;font-display:swap}
+@font-face{font-family:"Gurjas Fraunces";src:url(assets/home-proof-fonts/fraunces-i.woff2) format("woff2");font-weight:300 650;font-style:italic;font-display:swap}
+@font-face{font-family:"Gurjas Archivo";src:url(assets/home-proof-fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --disp:"Gurjas Fraunces",Fraunces,Georgia,serif;
+  --sans:"Gurjas Archivo",Archivo,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --proof-header:#061c37;
+  --proof-hero:#041a37;
+  --proof-rule:#4b5e76;
+  --proof-action:#e8cd85;
+  --proof-surface:#fff;
+  --proof-gutter:clamp(18px,5vw,26px);
+  --proof-hero-art:radial-gradient(ellipse at 86% 70%,#0b2b52 0,transparent 64%),linear-gradient(150deg,#061b36,#041a37 64%,#061e3b);
+}
+@media screen and (forced-colors:none){
+  body > .site-head{
+    background:var(--proof-header);
+    border-bottom-color:var(--proof-rule);
+    box-shadow:none;
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+  }
+  body > .site-head .head-in{min-height:76px}
+  body > .site-head .brand-t{color:#fafbfd}
+  body > .site-head .brand-t em{
+    color:#e5ded0;font-family:var(--sans);font-size:.56rem;font-weight:650;
+    letter-spacing:.10em;border:0;padding:0;
+  }
+  body > .site-head .site-nav > ul > li > a{
+    color:#f6f7fa;text-transform:none;letter-spacing:normal;
+  }
+  body > .site-head .site-nav > ul > li > a:is(:hover,:focus-visible,[aria-current="page"]){color:var(--proof-action)}
+  body > .site-head .site-nav > ul > li > a.nav-cta{
+    background:transparent;border:1px solid #9c824f;color:#f0d68f;box-shadow:none;
+  }
+
+  /* One hero family, with lightweight contour artwork on editorial entrances. */
+  body:not(.home) main :is(.hero,.offer-hero,.library-hero,.library-entry-hero,.knowledge-hero,.experience-hero,.page-hero){
+    background:var(--proof-hero-art)!important;
+    color:#eef2f8;border-bottom:1px solid var(--proof-rule);
+  }
+  body:not(.home,.tool-page) main :is(.hero,.offer-hero,.library-hero,.knowledge-hero,.experience-hero,.page-hero){
+    background:url(assets/home-proof-contours.svg) no-repeat right -140px bottom -210px / min(760px,86vw) auto,var(--proof-hero-art)!important;
+  }
+  body:not(.home) main :is(.hero,.offer-hero,.library-hero,.library-entry-hero,.knowledge-hero,.experience-hero,.page-hero) h1{
+    color:#fafbfd;font-family:var(--disp);font-weight:450;letter-spacing:-.027em;
+  }
+  body:not(.home) main :is(.hero,.offer-hero,.library-hero,.library-entry-hero,.knowledge-hero,.experience-hero,.page-hero) .lede{
+    color:#d7e0ee;font:400 clamp(1rem,.94rem + .24vw,1.15rem)/1.64 var(--sans);
+  }
+  body:not(.home) main :is(.hero,.offer-hero,.library-hero,.library-entry-hero,.knowledge-hero,.experience-hero,.page-hero) :is(.eyebrow,h1 em){
+    color:var(--proof-action);
+  }
+  body:not(.home) main :is(.hero,.offer-hero,.library-hero,.library-entry-hero,.knowledge-hero,.experience-hero,.page-hero) .lede a{
+    color:var(--proof-action);text-decoration:underline;
+  }
+  body:not(.home) main .page-hero{padding-block:clamp(2.5rem,5.8vw,4.8rem)}
+  body:not(.home) main :is(.library-hero,.library-entry-hero){padding-block:0}
+  body:not(.home) main :is(.library-hero__inner,.library-entry-hero__inner){padding-block:clamp(3.25rem,6vw,4.75rem)}
+  main :is(.hero,.offer-hero,.library-hero,.knowledge-hero,.experience-hero) .btn-solid{
+    background:#d9b968;border-color:#d9b968;color:#172641;
+  }
+  main :is(.hero,.offer-hero,.library-hero,.knowledge-hero,.experience-hero) .btn-solid:is(:hover,:focus-visible){
+    background:#f0d68f;border-color:#f0d68f;color:#172641;
+  }
+  body.tool-page main .card{
+    background:var(--proof-surface);border-radius:6px;box-shadow:none;
+  }
+  body.tool-page main .card:hover{box-shadow:none}
+  body.tool-page main .tool-input-surface:hover{border-top-color:var(--gold-d)}
+}
+
+@media screen and (max-width:767px){
+  body > .site-head{position:relative;inset-block-start:auto}
+  body > .site-head .head-in,
+  body.gh-proof-home > .site-head .head-in{
+    min-height:60px;padding-inline:var(--proof-gutter);gap:.7rem;
+  }
+  body > .site-head .brand{gap:.65rem;min-width:0}
+  body > .site-head .brand img{width:36px;height:auto;flex:none}
+  body > .site-head .brand-t{font-size:1.3rem}
+  body > .site-head .nav-btn{
+    min-width:66px;min-height:44px;padding-inline:.65rem;flex:none;
+    border-color:#9c824f;color:#f0d68f;border-radius:4px;
+    font-size:.8125rem;letter-spacing:.035em;text-transform:none;
+  }
+  body > .site-head .nav-btn[aria-expanded="true"]{background:#122b48;color:#fff}
+  body > .site-head .site-nav.open{
+    max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px);
+    background:#09213d;border-bottom:1px solid #83724e;
+  }
+  body > .site-head .site-nav ul{padding-inline:var(--proof-gutter)}
+  body > .site-head .site-nav > ul > li > a{
+    min-height:44px;display:flex;align-items:center;font-size:.9375rem;
+  }
+  body > .site-head .site-nav > ul > li > a.nav-cta{padding-inline:.65rem;margin-block:.45rem 0}
+  body > .site-head .nav-guide--compact{width:calc(100% - 2 * var(--proof-gutter));margin-inline:var(--proof-gutter);min-height:44px}
+  body > .site-head .nav-trust{padding-inline:var(--proof-gutter)}
+  body > .site-head .nav-trust a{min-height:44px}
+  body > .site-head .site-nav .sub-btn{min-height:44px}
+  body:not(.home) main :is(.hero,.offer-hero,.library-hero,.library-entry-hero,.knowledge-hero,.experience-hero,.page-hero){
+    padding-block:clamp(2rem,7vw,3rem);
+  }
+  body:not(.home) main :is(.hero,.offer-hero,.library-hero,.library-entry-hero,.knowledge-hero,.experience-hero,.page-hero) h1{
+    font-size:clamp(2rem,7.85vw,3rem);line-height:1.07;overflow-wrap:anywhere;
+  }
+  body:not(.home) main :is(.hero,.offer-hero,.library-hero,.library-entry-hero,.knowledge-hero,.experience-hero,.page-hero) .eyebrow{
+    margin-bottom:.9rem;gap:.65rem;letter-spacing:.13em;
+  }
+  body:not(.home) main :is(.hero,.offer-hero,.library-hero,.library-entry-hero,.knowledge-hero,.experience-hero,.page-hero) .eyebrow::before{
+    width:1.45rem;flex:0 0 1.45rem;
+  }
+  body:not(.home) main :is(.hero,.offer-hero,.library-hero,.library-entry-hero,.knowledge-hero,.experience-hero,.page-hero) .wrap,
+  body.tool-page main > section > .wrap{padding-inline:var(--proof-gutter)}
+  body:not(.home) main :is(.hero,.offer-hero,.library-hero,.library-entry-hero,.knowledge-hero,.experience-hero,.page-hero) .lede{margin-top:1rem}
+  body:not(.home) main :is(.library-hero,.library-entry-hero){padding-block:0}
+  body:not(.home) main :is(.library-hero__inner,.library-entry-hero__inner){
+    padding-block:clamp(2rem,7vw,3rem);gap:1.4rem;
+  }
+  body:not(.home) main .experience-hero h1{max-width:20ch}
+  body:not(.home) main .experience-hero h1 span{max-width:none}
+  body.tool-page main > section:not(.hero){padding-block:clamp(2.25rem,7vw,3.1rem)}
+  body.tool-page main .card{padding:clamp(.85rem,4.5vw,1.25rem)}
+  body main :is(input:not([type=checkbox],[type=radio],[type=hidden],[type=range],[type=submit],[type=button],[type=reset],[type=color],[type=image]),select,textarea),
+  body.tool-page main section table :is(input:not([type=checkbox],[type=radio],[type=hidden],[type=range],[type=submit],[type=button],[type=reset],[type=color],[type=image]),select,textarea){
+    font-size:max(16px,1rem)!important;max-width:100%;
+  }
+}
+@media screen and (max-width:767px) and (scripting:none){
+  body > .site-head .site-nav > ul > li > a{font-size:.8125rem}
+  body > .site-head .site-nav > ul > li > a.nav-cta{margin:0;padding-inline:0;border:0;border-bottom:1px solid #53647a}
 }
