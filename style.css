@@ -3008,3 +3008,227 @@ button:hover > .gj-arrow {
     display: flex !important;
   }
 }
+
+/* Stage 1 design contract. Explicit opt-in on /, /tools/ and SEM only.
+   Keep legacy root tokens untouched. Recipes below adapt existing markup;
+   editorial layouts and the approved section rhythm remain independent. */
+body.ds-pilot {
+  --ds-rail: 1160px;
+  --ds-work-rail: 880px;
+  --ds-gutter: 28px;
+  --ds-space-1: .5rem;
+  --ds-space-2: 1rem;
+  --ds-space-3: 1.5rem;
+  --ds-space-4: 2rem;
+  --ds-space-5: 3rem;
+  --ds-reading: var(--paper);
+  --ds-working: #fff;
+  --ds-inset: var(--cream);
+  --ds-orientation: var(--navy-d);
+  --ds-text: var(--ink);
+  --ds-secondary: var(--text-ink-secondary);
+  --ds-rule: var(--border-light-strong);
+  --ds-emphasis: var(--gold-d);
+  --ds-action: var(--gold-l);
+  --ds-radius: var(--radius-sm);
+  --ds-display: var(--disp);
+  --ds-ui: var(--sans);
+  --ds-editorial: var(--serif);
+  --ds-meta: var(--mono);
+  --ds-meta-size: .72rem;
+}
+
+/* Screen-only refinements preserve the existing print/export presentation
+   and allow the existing forced-colour rules to keep owning that mode. */
+@media screen and (forced-colors: none) {
+  body.ds-pilot :is(.wrap, .gj-container) {
+    max-width: var(--ds-rail);
+    padding-inline: var(--ds-gutter);
+  }
+  body.ds-pilot .ds-rail-work { max-width: var(--ds-work-rail); }
+  body.ds-pilot :is(.eyebrow, .gj-eyebrow) {
+    font-family: var(--ds-meta);
+    font-size: var(--ds-meta-size);
+    line-height: 1.5;
+    letter-spacing: .14em;
+  }
+
+  /* One action geometry; surface context supplies secondary colours. */
+  body.ds-pilot main :is(.btn, .gj-btn-gold, .gj-btn-obsidian,
+      .gj-btn-paper-outline, .gj-btn-dark-outline) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ds-space-1);
+    min-height: 48px;
+    max-width: 100%;
+    padding: .85rem 1.35rem;
+    border-radius: var(--ds-radius);
+    font: 600 .8rem/1.5 var(--ds-ui);
+    letter-spacing: .08em;
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: none;
+    transform: none;
+  }
+  body.ds-pilot main :is(.btn-solid, .gj-btn-gold) {
+    color: var(--navy-x);
+    background: var(--ds-action);
+    /* Legacy tool recipe declares an important border; match it locally. */
+    border: 1px solid var(--ds-emphasis) !important;
+  }
+  body.ds-pilot main :is(.btn-solid, .gj-btn-gold):is(:hover, :focus-visible) {
+    color: var(--navy-x);
+    background: var(--gold-bright);
+    box-shadow: none;
+    transform: none;
+  }
+  body.ds-pilot main :is(.btn-solid, .gj-btn-gold)::before,
+  body.ds-pilot main :is(.btn-solid, .gj-btn-gold)::after { content: none; }
+  body.ds-pilot main :is(.btn-ghost, .gj-btn-paper-outline, .gj-btn-obsidian) {
+    background: var(--ds-working);
+    color: var(--navy);
+    border: 1px solid var(--ds-rule);
+  }
+  body.ds-pilot main :is(.btn-ghost, .gj-btn-paper-outline, .gj-btn-obsidian):is(:hover, :focus-visible) {
+    background: var(--ds-inset);
+    color: var(--navy);
+    border-color: var(--navy);
+    box-shadow: none;
+    transform: none;
+  }
+  body.ds-pilot main .gj-btn-dark-outline {
+    background: transparent;
+    color: var(--text-ivory);
+    border: 1px solid var(--gold-border-strong);
+  }
+  body.ds-pilot main .gj-btn-dark-outline:hover {
+    background: var(--ds-orientation);
+    color: var(--gold-bright);
+    border-color: var(--ds-action);
+  }
+  body.ds-pilot main :is(.btn, .gj-btn-gold, .gj-btn-obsidian,
+      .gj-btn-paper-outline, .gj-btn-dark-outline):active { box-shadow: inset 0 0 0 2px currentColor; }
+  body.ds-pilot main :is(button, input, select):disabled {
+    opacity: .6;
+    cursor: not-allowed;
+  }
+  /* When the mobile finder is visible, give it the only filled hero action. */
+  @media (max-width: 640px) {
+    body.ds-pilot .gj-hero-tool-finder:not([hidden]) + .gj-hero-ctas > .gj-btn-gold {
+      background: transparent;
+      color: var(--text-ivory);
+      border-color: var(--gold-border-strong) !important;
+    }
+    body.ds-pilot .gj-hero-tool-finder:not([hidden]) + .gj-hero-ctas > .gj-btn-gold:is(:hover, :focus-visible) {
+      background: var(--ds-orientation);
+      color: var(--gold-bright);
+      border-color: var(--ds-action) !important;
+    }
+    body.ds-pilot .gj-hero-tool-finder button.gj-btn-gold {
+      padding-inline: .7rem;
+    }
+  }
+  @media (max-width: 360px) {
+    body.ds-pilot .gj-hero-tool-finder > div { grid-template-columns: minmax(0, 1fr); }
+  }
+  /* Two-tone focus works on paper controls nested within a navy panel. */
+  body.ds-pilot main :is(a, button, input, select, summary):focus-visible {
+    outline: 3px solid var(--navy);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px var(--ds-action);
+  }
+  body.ds-pilot main :is(.gj-tab-btn, .filter-bar__btn) { min-height: 44px; }
+  body.ds-pilot main :is(.gj-search-input, .filter-bar__input) { min-height: 48px; }
+
+  /* Directory entries stay cards; explanatory reading blocks stay ruled. */
+  body.ds-pilot .gj-tool-card,
+  body.ds-pilot:has(.tool-nav) .tool-group .card {
+    padding: var(--ds-space-3);
+    border-radius: var(--ds-radius);
+    box-shadow: none;
+  }
+  body.ds-pilot .gj-tool-card:hover,
+  body.ds-pilot:has(.tool-nav) .tool-group .card:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: var(--ds-emphasis);
+  }
+  body.ds-pilot :is(.gj-badge-cat, .gj-badge-src),
+  body.ds-pilot:has(.tool-nav) .tool-group .card .num {
+    font: 500 var(--ds-meta-size)/1.5 var(--ds-meta);
+    letter-spacing: .06em;
+  }
+  body.ds-pilot .gj-instrument-card {
+    background: var(--ds-orientation);
+    border: 1px solid var(--gold-border-strong);
+    box-shadow: none;
+  }
+  body.ds-pilot .gj-instrument-card::before { background: var(--ds-action); box-shadow: none; }
+
+  body.ds-pilot .ds-boundary {
+    margin: 0 0 var(--ds-space-4);
+    padding: var(--ds-space-3);
+    background: var(--ds-inset);
+    border: 0;
+    border-left: 3px solid var(--ds-emphasis);
+    color: var(--ds-secondary);
+  }
+  body.ds-pilot.tool-page main .card {
+    background: var(--ds-working);
+    border-radius: var(--ds-radius);
+    box-shadow: none;
+    gap: var(--ds-space-2);
+  }
+  body.ds-pilot.tool-page main .ds-workspace { padding: var(--ds-space-3); }
+  body.ds-pilot .ds-fields { gap: var(--ds-space-3); }
+  body.ds-pilot.tool-page main section label {
+    font-family: var(--ds-ui);
+    font-size: .9rem !important; /* replaces shared important .78rem */
+    font-weight: 600 !important;
+    letter-spacing: 0;
+  }
+  body.ds-pilot.tool-page main input:user-invalid {
+    border-color: #84201b !important;
+    border-width: 2px !important;
+  }
+  body.ds-pilot .tool-result .stat {
+    border: 0;
+    border-top: 2px solid var(--ds-emphasis);
+    border-radius: 0;
+    padding-inline: 0;
+    background: transparent;
+  }
+  body.ds-pilot.tool-page main .prose .card {
+    border: 0;
+    border-top: 2px solid var(--ds-emphasis);
+    border-radius: 0;
+    padding-inline: 0;
+    background: transparent;
+  }
+  /* script.js decorates every non-output card, including the editorial CTA. */
+  body.ds-pilot .prose .tool-input-surface::before { content: none; }
+  body.ds-pilot .tool-result::before,
+  body.ds-pilot .tool-input-surface::before { font-size: var(--ds-meta-size); letter-spacing: .14em; }
+  body.ds-pilot .prose :is(p, li) { font-family: var(--ds-editorial); }
+
+  @media (max-width: 680px) {
+    body.ds-pilot { --ds-gutter: 20px; }
+    body.ds-pilot .ds-workspace .btn { width: 100%; }
+  }
+}
+
+/* Preserve the removed inline presentation in printed planning records. */
+@media print {
+  body.ds-pilot .ds-boundary {
+    margin: 0 0 2rem;
+    padding: 1.4rem 1.6rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--gold);
+  }
+  body.ds-pilot .ds-workspace,
+  body.ds-pilot .ds-fields { gap: 1.1rem; }
+}
