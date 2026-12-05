@@ -1055,6 +1055,23 @@
       });
     }
 
+    var heroFinder = document.getElementById("gj-hero-tool-finder");
+    var heroQuery = document.getElementById("gj-hero-tool-query");
+    var toolkitHeading = document.getElementById("toolkit-heading");
+    var allToolsTab = tabButtons.find(function (btn) { return btn.dataset.filter === "all"; });
+
+    if (heroFinder && heroQuery && searchInput && toolkitHeading && allToolsTab) {
+      heroFinder.addEventListener("submit", function (event) {
+        event.preventDefault();
+        // Reuse the same local matcher; a previous category must not hide results.
+        searchInput.value = heroQuery.value.trim();
+        activateTab(allToolsTab, false);
+        toolkitHeading.focus({ preventScroll: true });
+        toolkitHeading.scrollIntoView({ block: "start" });
+      });
+      heroFinder.hidden = false;
+    }
+
     if (expandBtn) {
       expandBtn.addEventListener("click", function () {
         isExpanded = !isExpanded;

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 const contract = JSON.parse(fs.readFileSync('data/product-front-door.json', 'utf8'));
 const proof = JSON.parse(fs.readFileSync('data/home-proof-system.json', 'utf8'));
 const taxonomy = JSON.parse(fs.readFileSync('data/knowledge-taxonomy.json', 'utf8'));
+const site = JSON.parse(fs.readFileSync('site/data/site.json', 'utf8'));
 const html = fs.readFileSync('_site/index.html', 'utf8');
 const knowledgeHtml = fs.readFileSync('_site/knowledge/index.html', 'utf8');
 
@@ -114,9 +115,9 @@ assert.ok(proofLedger.includes('href="people/#jaskirat-singh"'), 'proof attribut
 assert.ok(proofLedger.includes('href="evidence/#claims"'), 'proof attribution must link to Proof Ledger claims');
 assert.ok(proofLedger.includes('not Gurjas organisational client volume or performance metrics'), 'expanded attribution must separate personal metrics from Gurjas performance');
 
-assert.ok(html.includes('style.css?v=30'), 'homepage must load the shared versioned stylesheet');
+assert.ok(html.includes(`style.css?v=${site.assetVersion}`), 'homepage must load the shared versioned stylesheet');
 assert.ok(html.includes('assets/site-nav-compact.css?v=1'), 'homepage must load the shared compact route-utility stylesheet');
-assert.ok(html.includes('script.js?v=30'), 'homepage must load the shared progressive enhancement script');
+assert.ok(html.includes(`script.js?v=${site.assetVersion}`), 'homepage must load the shared progressive enhancement script');
 assert.ok(!html.includes('assets/capability-metrics.css?v=1'), 'generated homepage must not load the superseded capability-card stylesheet');
 
 for (const claim of contract.prohibitedClaims) {

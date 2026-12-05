@@ -4,6 +4,7 @@ import process from "node:process";
 
 const root = process.cwd();
 const output = path.join(root, "_site", "index.html");
+const site = JSON.parse(fs.readFileSync(path.join(root, "site/data/site.json"), "utf8"));
 const html = fs.readFileSync(output, "utf8");
 
 let failures = 0;
@@ -84,7 +85,7 @@ for (const pattern of prohibitedClaims) {
 }
 
 check(
-  html.includes('style.css?v=30'),
+  html.includes(`style.css?v=${site.assetVersion}`),
   "the generated homepage loads the unified governed stylesheet"
 );
 

@@ -1505,6 +1505,46 @@ button:hover > .gj-arrow {
   margin-bottom: 2.35rem;
 }
 
+/* Keep the full console in one place, with a quick entry point on small screens. */
+.gj-hero-tool-finder {
+  display: none;
+  margin-bottom: 1.15rem;
+}
+
+.gj-hero-tool-finder label {
+  display: block;
+  margin-bottom: .4rem;
+  color: var(--text-ivory);
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.gj-hero-tool-finder > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .5rem;
+}
+
+.gj-hero-tool-finder input {
+  min-width: 0;
+  min-height: 44px;
+  padding: .5rem .65rem;
+  border: 1px solid #8293ac;
+  border-radius: 6px;
+  background: #071b37;
+  color: #fff;
+  font: inherit;
+}
+
+.gj-hero-tool-finder input::placeholder { color: #b6c3d4; }
+.gj-hero-tool-finder .gj-btn-gold { min-height: 44px; padding: .5rem .7rem; }
+.gj-hero-tool-finder :focus-visible {
+  outline: 2px solid var(--gold-bright, #d9b968);
+  outline-offset: 3px;
+}
+
+#toolkit-heading { scroll-margin-top: 6rem; }
+
 .gj-verified-bar {
   display: flex;
   flex-wrap: wrap;
@@ -1602,6 +1642,19 @@ button:hover > .gj-arrow {
   line-height: 1.55;
   color: var(--text-dark-secondary);
   margin-bottom: 1.35rem;
+}
+
+/* The global navy link colour is intended for light backgrounds. */
+.gj-instrument-desc a {
+  color: var(--gold-bright, #d9b968);
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+
+.gj-instrument-desc a:hover { color: var(--text-ivory, #fff); }
+.gj-instrument-desc a:focus-visible {
+  outline: 2px solid var(--gold-bright, #d9b968);
+  outline-offset: 3px;
 }
 
 .gj-precheck-box {
@@ -2830,6 +2883,8 @@ button:hover > .gj-arrow {
 }
 
 @media (max-width: 640px) {
+  .gj-hero-tool-finder:not([hidden]) { display: block; }
+
   .gj-verified-label {
     flex-basis: 100%;
   }

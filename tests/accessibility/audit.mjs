@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { chromium } from "playwright";
@@ -83,6 +84,44 @@ async function auditDynamicStates(page, axeSource, route, viewport) {
   const results = [];
 
   if (route === "/") {
+    const doiLink = page.locator(".gj-instrument-desc a");
+    const [colour, decoration] = await doiLink.evaluate((link) => {
+      const style = getComputedStyle(link);
+      return [style.color, style.textDecorationLine];
+    });
+    const luminance = (rgb) => rgb.map((v) => {
+      const s = v / 255;
+      return s <= .04045 ? s / 12.92 : ((s + .055) / 1.055) ** 2.4;
+    }).reduce((total, v, i) => total + v * [.2126, .7152, .0722][i], 0);
+    const foreground = luminance(colour.match(/\d+/g).slice(0, 3).map(Number));
+    // Conservative lighter navy bound for the dark gradient. Axe can leave
+    // contrast over a background image unresolved instead of failing.
+    const background = luminance([22, 56, 92]);
+    assert.ok((foreground + .05) / (background + .05) >= 4.5, "Home DOI link needs readable contrast on navy");
+    assert.match(decoration, /underline/, "Home DOI link needs a non-colour affordance");
+
+    const finder = page.getByRole("search", { name: "Quick tool finder" });
+    if (viewport.name === "mobile") {
+      const field = finder.getByRole("searchbox", { name: "Find a research tool" });
+      const box = await field.boundingBox();
+      assert.ok(box && box.y + box.height <= viewport.height, "Mobile quick finder must be visible in the first viewport");
+      const address = page.url();
+      await field.fill("PRISMA");
+      await field.press("Enter");
+      const prisma = page.locator('.gj-tool-card[href="tools/prisma-flow-builder/"]');
+      await prisma.waitFor({ state: "visible" });
+      assert.equal(await page.locator(".gj-tool-card:not(.is-hidden)").count(), 1);
+      assert.equal(await page.evaluate(() => document.activeElement.id), "toolkit-heading");
+      assert.equal(page.url(), address, "Tool-finder queries must remain local");
+      results.push(await runAxe(page, axeSource, route, viewport, "quick-tool-search-results"));
+      const consoleSearch = page.locator("#gj-tool-search");
+      await consoleSearch.press("Escape");
+      assert.equal(await consoleSearch.inputValue(), "");
+      await page.evaluate(() => window.scrollTo(0, 0));
+    } else {
+      assert.equal(await finder.count(), 0, "Desktop should not display two competing search controls");
+    }
+
     const guide = page.locator("[data-site-guide]");
     if (!(await guide.isVisible()) && viewport.name === "mobile") {
       const menu = page.locator(".nav-btn");
