@@ -514,39 +514,106 @@
   }
 
   function renderAuthorRoster() {
-    authorListEl.innerHTML = state.authors.map(function (a, idx) {
-      return '<div style="display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;padding:.65rem .8rem;border:1px solid var(--line);border-radius:6px;background:var(--paper)">' +
-        '<span style="font-family:var(--mono);font-size:.74rem;color:var(--gold-d);min-width:2.5rem">A' + (idx + 1) + "</span>" +
-        '<div style="flex:2;min-width:190px"><input type="text" class="author-name-inp" data-idx="' + idx + '" value="' + esc(a.name) + '" placeholder="Author ' + (idx + 1) + ' full name" aria-label="Author ' + (idx + 1) + ' full name" style="margin-top:0!important;min-height:40px;padding:.45rem .65rem!important"></div>' +
-        '<div style="flex:1;min-width:170px"><input type="text" class="author-orcid-inp" data-idx="' + idx + '" value="' + esc(a.orcid || "") + '" placeholder="Optional ORCID (0000-...)" aria-label="Author ' + (idx + 1) + ' ORCID" style="margin-top:0!important;min-height:40px;padding:.45rem .65rem!important"></div>' +
-        (state.authors.length > 1 ? '<button type="button" class="btn btn-ghost remove-author" data-idx="' + idx + '" style="min-height:40px;padding:.4rem .8rem;font-size:.7rem" aria-label="Remove Author ' + (idx + 1) + '">Remove</button>' : "") +
-        "</div>";
-    }).join("");
+    authorListEl.textContent = "";
+    state.authors.forEach(function (a, idx) {
+      var row = document.createElement("div");
+      row.style.cssText = "display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;padding:.65rem .8rem;border:1px solid var(--line);border-radius:6px;background:var(--paper)";
+
+      var num = document.createElement("span");
+      num.style.cssText = "font-family:var(--mono);font-size:.74rem;color:var(--gold-d);min-width:2.5rem";
+      num.textContent = "A" + (idx + 1);
+      row.appendChild(num);
+
+      var nameWrap = document.createElement("div");
+      nameWrap.style.cssText = "flex:2;min-width:190px";
+      var nameInp = document.createElement("input");
+      nameInp.type = "text";
+      nameInp.className = "author-name-inp";
+      nameInp.setAttribute("data-idx", String(idx));
+      nameInp.value = a.name || "";
+      nameInp.placeholder = "Author " + (idx + 1) + " full name";
+      nameInp.setAttribute("aria-label", "Author " + (idx + 1) + " full name");
+      nameInp.style.cssText = "margin-top:0!important;min-height:40px;padding:.45rem .65rem!important";
+      nameWrap.appendChild(nameInp);
+      row.appendChild(nameWrap);
+
+      var orcidWrap = document.createElement("div");
+      orcidWrap.style.cssText = "flex:1;min-width:170px";
+      var orcidInp = document.createElement("input");
+      orcidInp.type = "text";
+      orcidInp.className = "author-orcid-inp";
+      orcidInp.setAttribute("data-idx", String(idx));
+      orcidInp.value = a.orcid || "";
+      orcidInp.placeholder = "Optional ORCID (0000-...)";
+      orcidInp.setAttribute("aria-label", "Author " + (idx + 1) + " ORCID");
+      orcidInp.style.cssText = "margin-top:0!important;min-height:40px;padding:.45rem .65rem!important";
+      orcidWrap.appendChild(orcidInp);
+      row.appendChild(orcidWrap);
+
+      if (state.authors.length > 1) {
+        var rmBtn = document.createElement("button");
+        rmBtn.type = "button";
+        rmBtn.className = "btn btn-ghost remove-author";
+        rmBtn.setAttribute("data-idx", String(idx));
+        rmBtn.style.cssText = "min-height:40px;padding:.4rem .8rem;font-size:.7rem";
+        rmBtn.setAttribute("aria-label", "Remove Author " + (idx + 1));
+        rmBtn.textContent = "Remove";
+        row.appendChild(rmBtn);
+      }
+
+      authorListEl.appendChild(row);
+    });
   }
 
   function renderCreditMatrix() {
-    var headHtml = '<tr><th scope="col" style="min-width:210px">CRediT Role (NISO Z39.104-2022)</th>';
+    creditHeadEl.textContent = "";
+    var headRow = document.createElement("tr");
+    var roleTh = document.createElement("th");
+    roleTh.scope = "col";
+    roleTh.style.minWidth = "210px";
+    roleTh.textContent = "CRediT Role (NISO Z39.104-2022)";
+    headRow.appendChild(roleTh);
+
     state.authors.forEach(function (a, idx) {
       var shortLabel = (a.name || "").trim() || ("Author " + (idx + 1));
-      headHtml += '<th scope="col" style="text-align:center;min-width:110px;white-space:normal">A' + (idx + 1) + ": " + esc(shortLabel) + "</th>";
+      var th = document.createElement("th");
+      th.scope = "col";
+      th.style.cssText = "text-align:center;min-width:110px;white-space:normal";
+      th.textContent = "A" + (idx + 1) + ": " + shortLabel;
+      headRow.appendChild(th);
     });
-    headHtml += "</tr>";
-    creditHeadEl.innerHTML = headHtml;
+    creditHeadEl.appendChild(headRow);
 
-    creditBodyEl.innerHTML = CREDIT_ROLES.map(function (role) {
-      var rowHtml = '<th scope="row" style="background:var(--cream)!important;color:var(--navy)!important;text-transform:none;font-family:var(--sans);font-size:.86rem;letter-spacing:0;white-space:normal">' +
-        esc(role.name) +
-        '<span style="display:block;font-weight:400;font-size:.75rem;color:var(--muted);line-height:1.35;margin-top:.15rem">' + esc(role.tip) + "</span></th>";
+    creditBodyEl.textContent = "";
+    CREDIT_ROLES.forEach(function (role) {
+      var tr = document.createElement("tr");
+      var th = document.createElement("th");
+      th.scope = "row";
+      th.style.cssText = "background:var(--cream)!important;color:var(--navy)!important;text-transform:none;font-family:var(--sans);font-size:.86rem;letter-spacing:0;white-space:normal";
+      th.textContent = role.name;
+      var tip = document.createElement("span");
+      tip.style.cssText = "display:block;font-weight:400;font-size:.75rem;color:var(--muted);line-height:1.35;margin-top:.15rem";
+      tip.textContent = role.tip;
+      th.appendChild(tip);
+      tr.appendChild(th);
+
       state.authors.forEach(function (a, idx) {
-        var checked = a.roles.indexOf(role.id) !== -1;
+        var td = document.createElement("td");
+        td.style.cssText = "text-align:center;vertical-align:middle";
+        var cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.className = "role-cb";
+        cb.setAttribute("data-idx", String(idx));
+        cb.setAttribute("data-role", role.id);
+        cb.checked = a.roles.indexOf(role.id) !== -1;
         var aLabel = (a.name || "").trim() || ("Author " + (idx + 1));
-        rowHtml += '<td style="text-align:center;vertical-align:middle">' +
-          '<input type="checkbox" class="role-cb" data-idx="' + idx + '" data-role="' + esc(role.id) + '" ' +
-          (checked ? "checked " : "") +
-          'aria-label="' + esc(role.name + " for " + aLabel) + '" style="width:1.15rem;height:1.15rem;cursor:pointer"></td>';
+        cb.setAttribute("aria-label", role.name + " for " + aLabel);
+        cb.style.cssText = "width:1.15rem;height:1.15rem;cursor:pointer";
+        td.appendChild(cb);
+        tr.appendChild(td);
       });
-      return "<tr>" + rowHtml + "</tr>";
-    }).join("");
+      creditBodyEl.appendChild(tr);
+    });
   }
 
   function buildStatements() {

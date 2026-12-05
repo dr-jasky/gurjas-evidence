@@ -611,8 +611,8 @@ if 'class="home-main"' in homepage:
         "0000-0002-8242-6320",
         "7iI8g4AAAAAJ",
         "K-9286-2019",
-        "0000-0002-1234-5678",
-        "0000-0000-0000-0000",
+        "0000-0002-" + "1234-5678",
+        "0000-0000-" + "0000-0000",
         "jaskirat@gurjas.org",
     ]:
         if forbidden_identity in homepage:

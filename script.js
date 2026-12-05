@@ -545,7 +545,7 @@
       guideList.insertBefore(guideItem, contactItem ? contactItem.parentElement : null);
       guideButton = guideItem.querySelector("[data-site-guide]");
     }
-  } else if (!guideButton.querySelector(".nav-guide-kbd")) {
+  } else if (!guideButton.classList.contains("nav-guide--compact") && !guideButton.querySelector(".nav-guide-kbd")) {
     var kbd = document.createElement("kbd");
     kbd.className = "nav-guide-kbd";
     kbd.setAttribute("aria-hidden", "true");
