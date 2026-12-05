@@ -37,7 +37,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gurjas.org/#org","name":"Gurjas Evidence and Policy Analytics","alternateName":"Gurjas","url":"https://gurjas.org/","logo":{"@type":"ImageObject","url":"https://gurjas.org/assets/gurjas-logo.png"},"email":"support@gurjas.org","foundingDate":"2026-06-29","founder":{"@type":"Person","name":"Gurpreet Kaur"},"address":{"@type":"PostalAddress","addressLocality":"Patiala","addressRegion":"Punjab","addressCountry":"IN"},"identifier":{"@type":"PropertyValue","propertyID":"Udyam Registration Number","value":"UDYAM-PB-17-0132009"},"description":"An independent, women-led research and policy analytics practice providing evidence synthesis, impact evaluation, policy analysis and institutional advisory.","knowsAbout":["Structural equation modelling","Statistical power","Research design","Sample-size planning","Research methodology"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gurjas.org/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://gurjas.org/tools/"},{"@type":"ListItem","position":3,"name":"SEM Sample Size Calculator","item":"https://gurjas.org/tools/sem-sample-size-calculator/"}]}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate sample size for SEM?","acceptedAnswer":{"@type":"Answer","text":"Start by defining the exact inferential target, estimator, model structure, expected effect, alpha, desired power, distribution and missing-data conditions. A model-specific analytic or Monte Carlo power analysis is preferable. This calculator compares three published planning approximations but does not establish a universally sufficient sample size."}},{"@type":"Question","name":"What is the minimum sample size for SEM?","acceptedAnswer":{"@type":"Answer","text":"There is no universal minimum sample size for structural equation modelling. The required sample depends on model complexity, estimator, target parameter or fit statistic, effect size, distribution, missingness, non-independence and convergence behaviour."}},{"@type":"Question","name":"Can the 10-times rule justify an SEM sample size?","acceptedAnswer":{"@type":"Answer","text":"Not by itself. A parameter-ratio rule is a heuristic, not a power analysis, and it does not account for the study's target effect, estimator, distribution, missingness or convergence risk."}},{"@type":"Question","name":"When should I use Monte Carlo power analysis for SEM?","acceptedAnswer":{"@type":"Answer","text":"Use Monte Carlo analysis when the actual measurement and structural model, estimator, target effect, non-normality, missing data, clustering or convergence risk materially affect the design decision."}}]}</script>
 </head>
-<body class="tool-page">
+<body class="tool-page ds-pilot">
 <canvas class="evidence-field" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
@@ -70,35 +70,35 @@
 </div>
 
 <section aria-labelledby="calculator-title">
-  <div class="wrap" style="max-width:880px">
+  <div class="wrap ds-rail-work">
     <h2 id="calculator-title" class="sr-only">SEM sample-size calculator</h2>
-    <aside class="note" style="margin:0 0 2rem;padding:1.4rem 1.6rem;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold)">
+    <aside class="note ds-boundary">
       <h2 style="margin:0 0 .8rem">What this calculator can—and cannot—tell you</h2>
       <p><strong>It compares three published planning approximations.</strong> It does not estimate power for your complete SEM, determine a mandatory minimum sample or account for every condition that affects estimation.</p>
       <p style="margin:.7rem 0 0">For a defensible study-specific decision, define the target parameter or fit statistic, estimator, distribution, missingness, clustering and convergence conditions, then use an analytic or Monte Carlo design suited to that model.</p>
     </aside>
 
-    <div class="card" style="gap:1.1rem">
-      <div class="grid g2" style="gap:1.1rem">
-        <label style="font-size:.9rem;font-weight:600;color:var(--navy)">Latent variables (constructs)
-          <input id="k" type="number" min="1" max="50" value="5" style="display:block;width:100%;margin-top:.4rem;padding:.65rem;border:1px solid var(--line);border-radius:4px;font-size:1rem"></label>
-        <label style="font-size:.9rem;font-weight:600;color:var(--navy)">Observed indicators (items)
-          <input id="j" type="number" min="2" max="300" value="20" style="display:block;width:100%;margin-top:.4rem;padding:.65rem;border:1px solid var(--line);border-radius:4px;font-size:1rem"></label>
-        <label style="font-size:.9rem;font-weight:600;color:var(--navy)">Anticipated effect size (&rho;)
-          <select id="es" style="display:block;width:100%;margin-top:.4rem;padding:.65rem;border:1px solid var(--line);border-radius:4px;font-size:1rem">
+    <div class="card ds-workspace">
+      <div class="grid g2 ds-fields">
+        <label>Latent variables (constructs)
+          <input id="k" type="number" min="1" max="50" value="5"></label>
+        <label>Observed indicators (items)
+          <input id="j" type="number" min="2" max="300" value="20"></label>
+        <label>Anticipated effect size (&rho;)
+          <select id="es">
             <option value="0.1">0.10 — small</option>
             <option value="0.2">0.20</option>
             <option value="0.3" selected>0.30 — medium</option>
             <option value="0.5">0.50 — large</option>
           </select></label>
-        <label style="font-size:.9rem;font-weight:600;color:var(--navy)">Desired statistical power
-          <select id="pw" style="display:block;width:100%;margin-top:.4rem;padding:.65rem;border:1px solid var(--line);border-radius:4px;font-size:1rem">
+        <label>Desired statistical power
+          <select id="pw">
             <option value="0.8" selected>0.80 (conventional)</option>
             <option value="0.9">0.90</option>
             <option value="0.95">0.95</option>
           </select></label>
-        <label style="font-size:.9rem;font-weight:600;color:var(--navy)">Significance level (&alpha;)
-          <select id="al" style="display:block;width:100%;margin-top:.4rem;padding:.65rem;border:1px solid var(--line);border-radius:4px;font-size:1rem">
+        <label>Significance level (&alpha;)
+          <select id="al">
             <option value="0.05" selected>0.05</option>
             <option value="0.01">0.01</option>
           </select></label>
