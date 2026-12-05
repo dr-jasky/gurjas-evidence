@@ -421,10 +421,13 @@ document.getElementById("verdictbtn").addEventListener("click",function(){
 });
 document.getElementById("share").addEventListener("click",function(){
   var u=location.origin+location.pathname+"#q="+encodeURIComponent(document.getElementById("jn").value.trim());
+  var status=document.getElementById("shared");
+  var unavailable=function(){status.textContent="Clipboard unavailable. Copy the journal name manually instead.";};
+  if(!navigator.clipboard){unavailable();return;}
   navigator.clipboard.writeText(u).then(function(){
-    document.getElementById("shared").textContent="Link copied.";
-    setTimeout(function(){document.getElementById("shared").textContent="";},2000);
-  });
+    status.textContent="Link copied. It prefills the journal name without running a lookup.";
+    setTimeout(function(){status.textContent="";},4000);
+  },unavailable);
 });
 document.getElementById("copy-embed").addEventListener("click",function(){
   var status=document.getElementById("embed-copy-status");
@@ -436,8 +439,12 @@ document.getElementById("copy-embed").addEventListener("click",function(){
   },function(){status.textContent="Copy was blocked by the browser; select the text above and copy it manually.";});
 });
 (function restore(){
-  var m=location.hash.match(/#q=(.+)/);
-  if(m){document.getElementById("jn").value=decodeURIComponent(m[1]);search();}
+  var m=location.hash.match(/^#q=(.+)$/);
+  if(!m)return;
+  try{
+    // A link only prefills the field. A visitor must explicitly start a lookup.
+    document.getElementById("jn").value=decodeURIComponent(m[1]).trim();
+  }catch(e){ /* Ignore malformed links; the input remains usable. */ }
 })();
 })();
 </script>

@@ -1,0 +1,81 @@
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+
+const base = new URL(process.env.CANDIDATE_URL || "http://127.0.0.1:8000/");
+const route = (path) => new URL(path, base).href;
+const browser = await chromium.launch({ headless: true });
+
+async function visit(page, path) {
+  const response = await page.goto(route(path), { waitUntil: "load" });
+  assert.equal(response?.status(), 200, `${path} must load`);
+  await page.evaluate(() => document.fonts.ready);
+}
+
+try {
+  const context = await browser.newContext({ viewport: { width: 320, height: 568 }, reducedMotion: "reduce" });
+  let lookups = 0;
+  await context.route("**/*", (request) => {
+    const host = new URL(request.request().url());
+    if (host.origin === base.origin) return request.continue();
+    if (host.hostname === "api.openalex.org") {
+      lookups += 1;
+      return request.fulfill({ json: { results: [] } });
+    }
+    return request.abort();
+  });
+  const page = await context.newPage();
+  for (const path of ["advisory/", "contact/", "governance/", "people/"]) {
+    await visit(page, path);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    assert.ok(overflow <= 1, `${path} overflows by ${overflow}px at 320px`);
+  }
+  await page.setViewportSize({ width: 650, height: 300 });
+  await visit(page, "");
+  const decline = page.locator('[data-consent="denied"]');
+  if (await decline.isVisible()) await decline.click();
+  const menu = page.getByRole("button", { name: "Open primary navigation" });
+  await menu.click();
+  const nav = page.getByRole("navigation", { name: "Primary", exact: true });
+  const menuSize = await nav.evaluate((element) => ({ bottom: element.getBoundingClientRect().bottom, height: innerHeight, overflow: getComputedStyle(element).overflowY }));
+  assert.ok(menuSize.bottom <= menuSize.height + 1 && menuSize.overflow === "auto", "Short-viewport menu must be vertically scrollable and remain on-screen");
+  await page.keyboard.press("Escape");
+  assert.equal(await menu.getAttribute("aria-expanded"), "false");
+  assert.ok(await menu.evaluate((element) => document.activeElement === element), "Escape restores focus to the menu button");
+
+  const checker = "tools/predatory-journal-checker/";
+  for (const suffix of ["#q=Malformed%2", "#q=Journal%20Fixture"]) {
+    const errors = [];
+    const record = (error) => errors.push(error.message);
+    page.on("pageerror", record);
+    await page.goto("about:blank"); // Each shared link must be tested as a fresh visit.
+    await visit(page, checker + suffix);
+    assert.deepEqual(errors, [], "Shared-link parsing must not cause browser errors");
+    page.off("pageerror", record);
+    assert.equal(lookups, 0, "Opening a shared link must not contact OpenAlex");
+  }
+  assert.equal(await page.locator("#jn").inputValue(), "Journal Fixture");
+  const lookup = page.waitForRequest("https://api.openalex.org/sources?**");
+  await page.locator("#go").click();
+  await lookup;
+  assert.equal(lookups, 1, "Search is still available after explicit action");
+  await context.close();
+
+  const noScript = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 320, height: 568 } });
+  const staticPage = await noScript.newPage();
+  await visit(staticPage, "people/");
+  const staticNav = staticPage.getByRole("navigation", { name: "Primary", exact: true });
+  assert.equal(await staticNav.getByRole("link").count(), 6, "Six primary destinations are visible without JavaScript");
+  await staticNav.getByRole("link", { name: "Tools", exact: true }).click();
+  assert.equal(staticPage.url(), route("tools/"));
+  await staticPage.getByRole("link", { name: "Browse the tools" }).click();
+  assert.equal(staticPage.url(), route("tools/#tool-list-title"));
+  const privacy = staticPage.locator(".tool-hub-privacy");
+  await privacy.locator("summary").click();
+  assert.match(await privacy.locator("p").innerText(), /only when you press their action button/);
+
+  await noScript.close();
+} finally {
+  await browser.close();
+}
+
+console.log("Release usability passed: narrow routes, short mobile menu, no-JavaScript navigation, and explicit journal lookup.");
