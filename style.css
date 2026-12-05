@@ -3012,7 +3012,7 @@ button:hover > .gj-arrow {
 /* Stage 1 design contract. Explicit opt-in on /, /tools/ and SEM only.
    Keep legacy root tokens untouched. Recipes below adapt existing markup;
    editorial layouts and the approved section rhythm remain independent. */
-body.ds-pilot {
+body:is(.ds-pilot, .ds-editorial) {
   --ds-rail: 1160px;
   --ds-work-rail: 880px;
   --ds-gutter: 28px;
@@ -3215,7 +3215,7 @@ body.ds-pilot {
   body.ds-pilot .prose :is(p, li) { font-family: var(--ds-editorial); }
 
   @media (max-width: 680px) {
-    body.ds-pilot { --ds-gutter: 20px; }
+    body:is(.ds-pilot, .ds-editorial) { --ds-gutter: 20px; }
     body.ds-pilot .ds-workspace .btn { width: 100%; }
   }
 }
@@ -3231,4 +3231,69 @@ body.ds-pilot {
   }
   body.ds-pilot .ds-workspace,
   body.ds-pilot .ds-fields { gap: 1.1rem; }
+}
+
+/* Institutional and editorial landing pages share the pilot's visual tokens,
+   not its homepage and calculator layouts. Keep articles out of this batch. */
+@media screen and (forced-colors: none) {
+  body.ds-editorial main .wrap { padding-inline: var(--ds-gutter); }
+  body.ds-editorial main :is(.hero, .library-hero) .lede {
+    font-family: var(--ds-ui);
+    font-size: clamp(1rem, .95rem + .25vw, 1.125rem);
+    font-style: normal;
+    line-height: 1.65;
+  }
+  body.ds-editorial main .eyebrow {
+    font: 500 var(--ds-meta-size)/1.5 var(--ds-meta);
+    letter-spacing: .14em;
+  }
+  /* Service offers remain editorial rows, not boxed cards. */
+  body.ds-editorial main .priority-offer-card { border-radius: 0; box-shadow: none; }
+  body.ds-editorial main :is(.person, .form-card, .reach-card, .library-card, .card) {
+    border-radius: var(--ds-radius);
+    box-shadow: none;
+  }
+  body.ds-editorial main :is(.person, .form-card, .reach-card, .library-card) {
+    border-color: var(--ds-rule);
+    padding: var(--ds-space-3);
+  }
+  body.ds-editorial main :is(.person, .form-card) {
+    background: var(--ds-working);
+    border-top-color: var(--ds-emphasis);
+  }
+  body.ds-editorial main .reach-card { background: var(--ds-inset); }
+  body.ds-editorial main :is(.person, .library-card, .card):hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  body.ds-editorial main :is(.btn, .library-cta) {
+    min-height: 48px;
+    border-radius: var(--ds-radius);
+    font-family: var(--ds-ui);
+    box-shadow: none;
+  }
+  body.ds-editorial main .btn-solid {
+    color: var(--navy-x);
+    background: var(--ds-action);
+    border: 1px solid var(--ds-emphasis);
+  }
+  body.ds-editorial main .btn-solid:hover {
+    color: var(--navy-x);
+    background: var(--gold-bright);
+  }
+  body.ds-editorial main :is(.gj-tab-btn, .library-filter-btn, .filter-bar__btn) {
+    min-height: 44px;
+  }
+  body.ds-editorial main :is(.filter-bar__input, .field input, .field select) {
+    min-height: 48px;
+    min-width: 0;
+    border-radius: var(--ds-radius);
+  }
+  body.ds-editorial main .form-row > .field { min-width: 0; }
+  body.ds-editorial main :is(a, button, input, select, textarea, summary):focus-visible {
+    outline: 3px solid var(--navy);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px var(--ds-action);
+  }
 }
