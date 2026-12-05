@@ -32,12 +32,30 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap" media="print" onload="this.media=&#39;all&#39;">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap"></noscript>
-<link rel="preload" as="style" href="../../style.css?v=24">
-<link rel="stylesheet" href="../../style.css?v=24">
+<link rel="preload" as="style" href="../../style.css?v=30">
+<link rel="stylesheet" href="../../style.css?v=30">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gurjas.org/#org","name":"Gurjas Evidence and Policy Analytics","url":"https://gurjas.org/"},{"@type":"SoftwareApplication","name":"Research Readiness Triage","url":"https://gurjas.org/tools/research-readiness-triage/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","softwareVersion":"1.1","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@id":"https://gurjas.org/#org"},"description":"A browser-local, unweighted evidence-control inventory that produces a gap register and next-control plan without a readiness score or automatic verdict."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gurjas.org/"},{"@type":"ListItem","position":2,"name":"Research Tools","item":"https://gurjas.org/tools/"},{"@type":"ListItem","position":3,"name":"Research Readiness Triage","item":"https://gurjas.org/tools/research-readiness-triage/"}]}]}</script>
 </head>
 <body class="tool-page">
-<header class="site-head"><nav aria-label="Primary"><a href="../../">Gurjas</a></nav></header>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../../" aria-label="Gurjas Evidence and Policy Analytics — home">
+      <img src="../../assets/gurjas-mark.png" alt="" width="44" height="44">
+      <span class="brand-t">Gurjas<em>Evidence &amp; Policy Analytics</em></span>
+    </a>
+    <button class="nav-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="site-nav" aria-label="Primary">
+      <ul><li><a href="../../about/">About</a></li><li><a href="../../services/">Services</a></li><li><a href="../../tools/" aria-current="page">Tools</a></li><li><a href="../../knowledge/">Library</a></li><li><a href="../../insights/">Insights</a></li><li><a href="../../contact/" class="nav-cta">Contact</a></li></ul>
+      <div class="nav-trust">
+        <span class="nav-trust-h">Verified externally</span>
+        <a href="https://orcid.org/0000-0003-0337-7885" rel="noopener">ORCID ↗</a>
+        <a href="https://scholar.google.com/citations?user=d8Kd4ywAAAAJ" rel="noopener">Google Scholar ↗</a>
+        <a href="https://researchid.co/jasky786" rel="noopener">ResearchID ↗</a>
+        <a href="https://www.webofscience.com/wos/author/record/IQW-3142-2023" rel="noopener">Web of Science ↗</a>
+      </div>
+    </nav>
+  </div>
+</header>
 <main id="main">
 <div class="hero">
   <div class="wrap">
@@ -127,8 +145,8 @@
         <span class="triage-options"><label><input type="radio" name="limits" value="evidenced"> Evidenced</label> <label><input type="radio" name="limits" value="partial"> Partial</label> <label><input type="radio" name="limits" value="missing"> Not yet</label> <label><input type="radio" name="limits" value="na"> Not applicable</label></span>
       </fieldset>
 
-      <button class="btn btn-solid" type="submit" style="border:0;cursor:pointer;align-self:flex-start;margin-top:1rem">Build my gap register</button>
-      <p id="triage-status" role="status" aria-live="polite" style="margin:.8rem 0 0;color:var(--muted)"></p>
+      <button class="btn btn-solid" type="submit" style="align-self:flex-start;margin-top:1rem">Build my gap register</button>
+      <p id="triage-status" class="tool-copy-status" role="status" aria-live="polite" style="margin:.6rem 0 0"></p>
     </form>
 
     <section id="triage-output" class="tool-result" hidden data-tool-result aria-labelledby="result-title" style="margin-top:1.5rem">
@@ -148,12 +166,12 @@
           <a id="route-link" href="../../tools/">Open the recommended route →</a>
         </div>
         <p class="note" style="margin-top:1rem"><strong>No score is shown.</strong> An item marked “evidenced” is your self-report, not validation. A missing ethics, authority or access control can remain decisive even when every other item exists.</p>
-        <div class="cta-row">
-          <button id="copy-plan" class="btn btn-solid" type="button" style="border:0;cursor:pointer">Copy triage record</button>
-          <button id="export-plan" class="btn btn-ghost" type="button" style="cursor:pointer">Download audit record (.md + .json)</button>
-          <button id="print-plan" class="btn btn-ghost" type="button" style="cursor:pointer">Print / save as PDF</button>
+        <div class="tool-actions">
+          <button id="copy-plan" class="btn btn-solid" type="button">Copy triage record</button>
+          <button id="export-plan" class="btn btn-ghost" type="button">Download audit record (.md + .json)</button>
+          <button id="print-plan" class="btn btn-ghost" type="button">Print / save as PDF</button>
         </div>
-        <p id="copy-status" role="status" aria-live="polite" style="margin:.6rem 0 0;color:var(--muted)"></p>
+        <p id="copy-status" class="tool-copy-status" role="status" aria-live="polite"></p>
         <p class="note" style="margin-top:.6rem">The downloaded record includes a SHA-256 integrity hash so a copy can be checked against the original later.</p>
       </div>
     </section>
@@ -251,7 +269,32 @@ document.getElementById("export-plan").addEventListener("click",function(){
 })();
 </script>
 </main>
-<footer class="site-foot"><p><a href="../../privacy/">Privacy</a></p></footer>
-<script src="../../script.js?v=24" defer></script>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img src="../../assets/gurjas-mark.png" alt="" width="34" height="34" loading="lazy">
+      <p><strong>Gurjas Evidence and Policy Analytics</strong><br>Evidence-led decisions for institutions, policy and impact.</p>
+      <p class="foot-meta">Registered Micro Enterprise · UDYAM-PB-17-0132009<br>Patiala, Punjab, India · Serving India, Canada &amp; global clients (remote)</p>
+      <p class="foot-meta"><a href="tel:+919877295825" style="color:inherit">+91 98772 95825</a> · <a href="https://wa.me/919877295825" rel="noopener" style="color:inherit">WhatsApp</a> · <a href="mailto:support@gurjas.org" style="color:inherit">support@gurjas.org</a></p>
+    </div>
+    <nav aria-label="Footer — practice"><h2 class="foot-h">Practice</h2><ul>
+      <li><a href="../../about/">About</a></li><li><a href="../../services/">Services</a></li>
+      <li><a href="../../methods/">Methodology</a></li><li><a href="../../research/">Research</a></li>
+      <li><a href="../../publications/">Publications</a></li><li><a href="../../tools/">Research Tools</a></li></ul></nav>
+    <nav aria-label="Footer — organisation"><h2 class="foot-h">Organisation</h2><ul>
+      <li><a href="../../people/">People</a></li>
+      <li><a href="../../resources/">Resource Centre</a></li><li><a href="../../contact/">Contact</a></li></ul></nav>
+    <nav aria-label="Footer — governance"><h2 class="foot-h">Governance</h2><ul>
+      <li><a href="../../governance/">Ethics &amp; Governance</a></li>
+      <li><a href="../../ethics-charter/">Ethics Charter</a></li>
+      <li><a href="../../faq/">FAQ</a></li>
+      <li><a href="../../privacy/">Privacy Policy</a></li><li><a href="../../terms/">Terms of Use</a></li></ul></nav>
+  </div>
+  <div class="wrap foot-base">
+    <p>© <span id="yr">2026</span> Gurjas Evidence and Policy Analytics. All rights reserved. Original content, research and tools; text and code may not be copied or reproduced without permission.</p>
+    <p>Our claims are built to be checked. Citations, review record and metrics link to independent third-party sources — <a href="https://orcid.org/0000-0003-0337-7885" rel="noopener">ORCID</a>, <a href="https://scholar.google.com/citations?user=d8Kd4ywAAAAJ" rel="noopener">Google Scholar</a>, <a href="https://researchid.co/jasky786" rel="noopener">ResearchID</a> and <a href="https://www.webofscience.com/wos/author/record/IQW-3142-2023" rel="noopener">Web of Science</a> — that only the named author can hold.</p>
+  </div>
+</footer>
+<script src="../../script.js?v=30" defer></script>
 </body>
 </html>

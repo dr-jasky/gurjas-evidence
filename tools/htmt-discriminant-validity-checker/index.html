@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Non-essential analytics load only after explicit consent through script.js. -->
+<title>HTMT &amp; Fornell–Larcker Checker | Discriminant Validity | Gurjas</title>
+<meta name="description" content="Verify Fornell–Larcker criterion (sqrt AVE vs inter-construct correlations) and Heterotrait-Monotrait (HTMT) ratios at 0.85 or 0.90 thresholds locally in your browser.">
+<link rel="canonical" href="https://gurjas.org/tools/htmt-discriminant-validity-checker/">
+<meta name="author" content="Gurjas Evidence and Policy Analytics">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#041226">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gurjas Evidence and Policy Analytics">
+<meta property="og:title" content="HTMT &amp; Fornell–Larcker Discriminant Validity Checker | Gurjas">
+<meta property="og:description" content="Browser-local matrix verification for Fornell–Larcker (sqrt AVE vs correlations) and HTMT ratios (0.85 strict / 0.90 liberal), with CSV/TSV paste, indicator-matrix mode and APA export.">
+<meta property="og:url" content="https://gurjas.org/tools/htmt-discriminant-validity-checker/">
+<meta property="og:image" content="https://gurjas.org/assets/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HTMT &amp; Fornell–Larcker Discriminant Validity Checker | Gurjas">
+<meta name="twitter:description" content="Verify Fornell–Larcker and HTMT discriminant validity matrices locally in your browser with APA export.">
+<meta name="twitter:image" content="https://gurjas.org/assets/og-preview.png">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap" media="print" onload="this.media=&#39;all&#39;">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap"></noscript>
+<link rel="preload" as="style" href="../../style.css?v=30">
+<link rel="stylesheet" href="../../style.css?v=30">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gurjas.org/#org","name":"Gurjas Evidence and Policy Analytics","alternateName":"Gurjas","url":"https://gurjas.org/","logo":{"@type":"ImageObject","url":"https://gurjas.org/assets/gurjas-logo.png"},"email":"support@gurjas.org","foundingDate":"2026-06-29","founder":{"@type":"Person","name":"Gurpreet Kaur"},"address":{"@type":"PostalAddress","addressLocality":"Patiala","addressRegion":"Punjab","addressCountry":"IN"},"identifier":{"@type":"PropertyValue","propertyID":"Udyam Registration Number","value":"UDYAM-PB-17-0132009"},"description":"An independent, women-led research and policy analytics practice providing evidence synthesis, impact evaluation, policy analysis and institutional advisory.","knowsAbout":["Discriminant validity","HTMT criterion","Fornell-Larcker criterion","Confirmatory factor analysis","PLS-SEM","Measurement validation"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gurjas.org/"},{"@type":"ListItem","position":2,"name":"Research Tools","item":"https://gurjas.org/tools/"},{"@type":"ListItem","position":3,"name":"HTMT & Fornell–Larcker Checker","item":"https://gurjas.org/tools/htmt-discriminant-validity-checker/"}]},{"@type":"SoftwareApplication","name":"HTMT & Fornell–Larcker Discriminant Validity Checker","url":"https://gurjas.org/tools/htmt-discriminant-validity-checker/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","softwareVersion":"1.0","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@id":"https://gurjas.org/#org"},"description":"A browser-local arithmetic verification tool for Fornell–Larcker (sqrt AVE vs inter-construct correlations) and Heterotrait-Monotrait (HTMT) discriminant validity matrices at 0.85 or 0.90 thresholds."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the Fornell–Larcker criterion and how does it test discriminant validity?","acceptedAnswer":{"@type":"Answer","text":"Under Fornell and Larcker (1981), each latent construct's square root of Average Variance Extracted (sqrt AVE) should exceed its bivariate correlation |r| with every other construct in the model. Equivalently, AVE must exceed the squared correlation r^2 between any construct pair."}},{"@type":"Question","name":"When should I use the 0.85 versus 0.90 HTMT threshold?","acceptedAnswer":{"@type":"Answer","text":"Use HTMT < 0.85 as the conservative standard recommended by Henseler, Ringle, and Sarstedt (2015) and Kline (2011) when constructs are conceptually distinct. The more liberal 0.90 threshold (Gold et al., 2001) is occasionally cited for closely related psychological or behavioural constructs, but values between 0.85 and 0.90 still warrant scrutiny of cross-loadings and item overlap."}},{"@type":"Question","name":"Does this checker run HTMT bootstrap confidence intervals (HTMT_inference)?","acceptedAnswer":{"@type":"Answer","text":"No. This browser tool checks arithmetic matrix thresholds from user-entered AVEs, correlations, HTMT pair values or an indicator correlation matrix. Computing bootstrapped HTMT_inference confidence intervals (to test H0: HTMT >= 1) requires raw observation-level data in CFA or PLS-SEM software."}},{"@type":"Question","name":"What if Fornell–Larcker passes while HTMT flags a construct pair?","acceptedAnswer":{"@type":"Answer","text":"Simulation evidence (Henseler et al., 2015) shows Fornell–Larcker often misses discriminant-validity problems in variance-based SEM when loadings are moderate. When HTMT flags a pair, inspect indicator cross-loadings, check for ambiguously worded or redundant items, and verify whether two factors represent empirically distinguishable concepts before modifying or merging constructs."}}]}</script>
+</head>
+<body class="tool-page">
+<canvas class="evidence-field" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../../" aria-label="Gurjas Evidence and Policy Analytics — home">
+      <img src="../../assets/gurjas-mark.png" alt="" width="44" height="44">
+      <span class="brand-t">Gurjas<em>Evidence &amp; Policy Analytics</em></span>
+    </a>
+    <button class="nav-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="site-nav" aria-label="Primary">
+      <ul><li><a href="../../about/">About</a></li><li><a href="../../services/">Services</a></li><li><a href="../../tools/" aria-current="page">Tools</a></li><li><a href="../../knowledge/">Library</a></li><li><a href="../../insights/">Insights</a></li><li><a href="../../contact/" class="nav-cta">Contact</a></li></ul>
+      <div class="nav-trust">
+        <span class="nav-trust-h">Verified externally</span>
+        <a href="https://orcid.org/0000-0003-0337-7885" rel="noopener">ORCID ↗</a>
+        <a href="https://scholar.google.com/citations?user=d8Kd4ywAAAAJ" rel="noopener">Google Scholar ↗</a>
+        <a href="https://researchid.co/jasky786" rel="noopener">ResearchID ↗</a>
+        <a href="https://www.webofscience.com/wos/author/record/IQW-3142-2023" rel="noopener">Web of Science ↗</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Free Measurement Tool · Browser-Local</span>
+    <h1>HTMT &amp; Fornell–Larcker discriminant validity checker</h1>
+    <p class="lede">Verify √AVE against inter-construct correlations, check Heterotrait–Monotrait (HTMT) ratios at strict (0.85) or liberal (0.90) thresholds, compute HTMT directly from an indicator correlation matrix, and export an APA-formatted matrix.</p>
+  </div>
+</div>
+
+<section aria-labelledby="checker-title">
+  <div class="wrap" style="max-width:1040px">
+    <h2 id="checker-title" class="sr-only">Discriminant validity checker</h2>
+    <aside class="note" style="margin:0 0 2rem;padding:1.4rem 1.6rem;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold)">
+      <h2 style="margin:0 0 .8rem">What this tool can—and cannot—tell you</h2>
+      <p><strong>It performs arithmetic discriminant-validity verification on user-entered values.</strong> It checks whether every construct’s √AVE strictly exceeds its correlations with other constructs (Fornell–Larcker), evaluates entered or indicator-derived HTMT ratios against your selected 0.85 or 0.90 cut-off, and formats a publication-ready reporting table locally in your browser.</p>
+      <p style="margin:.7rem 0 0"><strong>Boundary:</strong> Arithmetic matrix verification on user-entered values—it does not compute bootstrap confidence intervals for HTMT (<em>HTMT<sub>inference</sub></em>), estimate factor models or inspect item cross-loadings. Need CR, AVE and alpha from item loadings first? Start with the <a href="../reliability-validity-kit/">Reliability &amp; Convergent Validity Calculator</a>.</p>
+    </aside>
+
+    <div class="card tool-input-surface" style="gap:1.25rem">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem">
+        <div>
+          <h3 style="margin:0">Step 1 · Threshold, constructs &amp; symmetric correlations</h3>
+          <p style="margin:.35rem 0 0;font-size:.92rem;color:var(--muted)">Edit construct names, AVEs and off-diagonal correlations (changes mirror symmetrically), or import a CSV/TSV table below.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:.5rem">
+          <button type="button" id="preset-boundary" class="btn btn-ghost" style="min-height:38px;padding:.45rem .9rem;font-size:.7rem">Sample: HTMT boundary (0.867)</button>
+          <button type="button" id="preset-pass" class="btn btn-ghost" style="min-height:38px;padding:.45rem .9rem;font-size:.7rem">Sample: clean pass</button>
+          <button type="button" id="preset-flfail" class="btn btn-ghost" style="min-height:38px;padding:.45rem .9rem;font-size:.7rem">Sample: FL violation</button>
+        </div>
+      </div>
+
+      <div class="grid g2" style="gap:1rem">
+        <label for="htmt-thresh">HTMT threshold criterion
+          <select id="htmt-thresh">
+            <option value="0.85" selected>0.85 — Strict (Henseler et al., 2015; Kline, 2011)</option>
+            <option value="0.90">0.90 — Liberal (Gold et al., 2001)</option>
+          </select>
+        </label>
+        <label for="htmt-mode">HTMT evaluation source
+          <select id="htmt-mode">
+            <option value="pair" selected>Construct-pair HTMT ratios (edit matrix directly)</option>
+            <option value="indicator">Indicator-level correlation matrix (compute HTMT)</option>
+            <option value="none">Fornell–Larcker only (skip HTMT check)</option>
+          </select>
+        </label>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;padding-top:.4rem">
+        <strong style="font-size:.92rem;color:var(--navy)">Construct AVEs &amp; symmetric inter-construct correlation grid (<span id="construct-count">4</span> constructs)</strong>
+        <div style="display:flex;flex-wrap:wrap;gap:.5rem">
+          <button type="button" id="add-construct" class="btn btn-ghost" style="min-height:38px;padding:.4rem .85rem;font-size:.7rem">+ Add construct</button>
+          <button type="button" id="remove-construct" class="btn btn-ghost" style="min-height:38px;padding:.4rem .85rem;font-size:.7rem">− Remove last</button>
+        </div>
+      </div>
+
+      <div class="tool-matrix-scroll">
+        <table class="tool-matrix" id="corr-input-table" aria-label="Construct names, AVE values, and symmetric inter-construct correlations">
+          <thead id="corr-input-head"></thead>
+          <tbody id="corr-input-body"></tbody>
+        </table>
+      </div>
+
+      <details id="csv-paste-box" style="border:1px solid var(--line);border-radius:var(--radius-sm);padding:.95rem 1.1rem;background:var(--paper)">
+        <summary style="cursor:pointer;font-weight:600;color:var(--navy);font-size:.95rem">Or paste CSV / TSV table (Construct, AVE, correlations)</summary>
+        <p style="margin:.6rem 0 .5rem;font-size:.88rem;color:var(--muted)">Paste a table where row 1 is the header and each following row gives <code>Construct, AVE, r1, r2, ...</code> (comma or tab separated). Blank upper-triangle cells are mirrored automatically from the lower triangle.</p>
+        <label for="csv-input" class="sr-only">CSV or TSV construct correlation table</label>
+        <textarea id="csv-input" rows="5" placeholder="Construct,AVE,PU,PEOU,TR,BI&#10;PU,0.71,1.00,0.72,0.51,0.63&#10;PEOU,0.66,0.72,1.00,0.48,0.58&#10;TR,0.73,0.51,0.48,1.00,0.59&#10;BI,0.76,0.63,0.58,0.59,1.00"></textarea>
+        <div style="display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:.75rem">
+          <button type="button" id="apply-csv" class="btn btn-ghost" style="min-height:40px;padding:.5rem 1rem;font-size:.75rem">Load CSV / TSV into grid</button>
+          <span id="csv-status" class="tool-copy-status" aria-live="polite"></span>
+        </div>
+      </details>
+
+      <div id="htmt-pair-panel" style="padding-top:.35rem">
+        <strong style="display:block;margin-bottom:.6rem;font-size:.92rem;color:var(--navy)">Construct-pair HTMT ratios (upper triangle)</strong>
+        <div class="tool-matrix-scroll">
+          <table class="tool-matrix" id="htmt-input-table" aria-label="Construct-pair HTMT ratio inputs">
+            <thead id="htmt-input-head"></thead>
+            <tbody id="htmt-input-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="htmt-indicator-panel" hidden style="border:1px solid var(--line);border-radius:var(--radius-sm);padding:1rem 1.15rem;background:var(--paper)">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.65rem;margin-bottom:.65rem">
+          <strong style="font-size:.95rem;color:var(--navy)">Compute HTMT from indicator-level correlation matrix</strong>
+          <button type="button" id="load-sample-ind" class="btn btn-ghost" style="min-height:36px;padding:.35rem .8rem;font-size:.7rem">Load 12-item sample matrix</button>
+        </div>
+        <p style="margin:0 0 .75rem;font-size:.88rem;color:var(--muted)">Specify how indicators map to each construct (each construct needs at least 2 indicators), then paste the full symmetric indicator correlation matrix (CSV or TSV). Uses Henseler et al. (2015) arithmetic means of |r| across monotrait and heterotrait pairs.</p>
+        <label for="ind-counts">Indicators per construct (comma-separated, matching your constructs above in order)
+          <input id="ind-counts" type="text" value="3,3,3,3" placeholder="e.g. 3,3,3,3">
+        </label>
+        <label for="ind-matrix" style="display:block;margin-top:.85rem">Indicator correlation matrix (optional header row + N×N numeric rows, comma/tab/space separated)
+          <textarea id="ind-matrix" rows="8"></textarea>
+        </label>
+        <div style="display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:.75rem">
+          <button type="button" id="compute-ind-htmt" class="btn btn-ghost" style="min-height:40px;padding:.5rem 1rem;font-size:.75rem">Compute HTMT from indicator matrix</button>
+          <span id="ind-status" aria-live="polite" style="font-size:.85rem;color:var(--muted)"></span>
+        </div>
+      </div>
+
+      <p id="input-error" class="note" role="alert" hidden style="margin:0;border-left-color:#9b1c1c;background:#fff5f5;color:#7f1d1d"></p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:.85rem;align-items:center">
+        <button id="calc" type="button" class="btn btn-solid">Evaluate discriminant validity</button>
+        <span id="live-status" aria-live="polite" style="font-size:.86rem;color:var(--muted)"></span>
+      </div>
+    </div>
+
+    <div id="out" class="tool-result" data-tool-result>
+      <div id="status-banner" class="card tool-status-badge" style="padding:1.1rem 1.4rem;border-top-width:3px">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem">
+          <div>
+            <span id="status-kicker" style="display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase">Verification status</span>
+            <strong id="status-headline" style="font-family:var(--disp);font-size:1.35rem">—</strong>
+          </div>
+          <span id="status-chip" class="tool-badge">—</span>
+        </div>
+        <p id="status-detail" style="margin:.4rem 0 0;font-size:.94rem;line-height:1.55"></p>
+      </div>
+
+      <div class="grid g3" style="margin-top:1.35rem;gap:1rem">
+        <div class="stat"><b id="kpi-fl">—</b><span>Fornell–Larcker pairs checked (<span id="kpi-fl-meta">—</span>)</span></div>
+        <div class="stat"><b id="kpi-htmt">—</b><span>HTMT threshold check (<span id="kpi-htmt-meta">—</span>)</span></div>
+        <div class="stat"><b id="kpi-margins">—</b><span>Max |r| vs Min √AVE (<span id="kpi-max-htmt">Max HTMT —</span>)</span></div>
+      </div>
+
+      <p id="ind-warning" class="note" hidden style="margin-top:1.25rem;border-left-color:var(--gold-d);background:#fffdf6"></p>
+
+      <h3 style="margin:2.2rem 0 .65rem">Combined discriminant-validity reporting matrix</h3>
+      <p style="margin:0 0 1rem;font-size:.92rem;color:var(--muted)">Diagonal cells (bold) show <strong>√AVE</strong>. Below the diagonal shows bivariate correlations <strong>r<sub>ij</sub></strong> (Fornell–Larcker). Above the diagonal shows <strong>HTMT<sub>ij</sub></strong> ratios when enabled.</p>
+      <div class="tool-matrix-scroll" style="border-top:3px solid var(--gold)">
+        <table class="tool-matrix" aria-label="Combined Fornell-Larcker and HTMT discriminant validity matrix">
+          <thead id="out-matrix-head"></thead>
+          <tbody id="out-matrix-body"></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:2.2rem 0 .65rem">Pairwise diagnostic register</h3>
+      <div class="table-scroll" style="border-top:3px solid var(--navy)">
+        <table aria-label="Pairwise discriminant validity checks for every construct pair">
+          <thead>
+            <tr>
+              <th scope="col">Construct pair</th>
+              <th scope="col">|r|</th>
+              <th scope="col">Min √AVE</th>
+              <th scope="col">Fornell–Larcker status</th>
+              <th scope="col">HTMT</th>
+              <th scope="col">HTMT status</th>
+            </tr>
+          </thead>
+          <tbody id="pair-diag-body"></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:2.2rem 0 .8rem">APA-style diagnostic summary &amp; copyable matrix</h3>
+      <div class="card">
+        <p id="para" style="margin:0;font-family:var(--serif);font-size:1.02rem;line-height:1.8;color:var(--ink)"></p>
+        <pre id="apa-tsv"></pre>
+      </div>
+
+      <div class="tool-actions">
+        <button id="copy" type="button" class="btn btn-solid">Copy APA summary + table</button>
+        <button id="export-audit" type="button" class="btn btn-ghost">Export Dossier (.md + .json)</button>
+        <button id="dl-csv" type="button" class="btn btn-ghost">Download CSV</button>
+        <button id="dl-json" type="button" class="btn btn-ghost">Download JSON</button>
+        <button id="print-dossier" type="button" class="btn btn-ghost" onclick="window.print()">Print dossier</button>
+      </div>
+      <p id="copy-status" class="tool-copy-status" aria-live="polite"></p>
+
+      <h3 style="margin:2rem 0 .65rem">References (APA 7)</h3>
+      <ul id="refs" style="list-style:none;padding:0;margin:0;font-size:.92rem;line-height:1.85;color:var(--muted)">
+        <li>Fornell, C., &amp; Larcker, D. F. (1981). Evaluating structural equation models with unobservable variables and measurement error. <em>Journal of Marketing Research, 18</em>(1), 39–50.</li>
+        <li>Gold, A. H., Malhotra, A., &amp; Segars, A. H. (2001). Knowledge management: An organizational capabilities perspective. <em>Journal of Management Information Systems, 18</em>(1), 185–214.</li>
+        <li>Henseler, J., Ringle, C. M., &amp; Sarstedt, M. (2015). A new criterion for assessing discriminant validity in variance-based structural equation modeling. <em>Journal of the Academy of Marketing Science, 43</em>(1), 115–135.</li>
+        <li>Kline, R. B. (2011). <em>Principles and practice of structural equation modeling</em> (3rd ed.). Guilford Press.</li>
+        <li>Roemer, E., Schuberth, F., &amp; Henseler, J. (2021). HTMT2–an improved criterion for assessing discriminant validity in structural equation modeling. <em>Industrial Management &amp; Data Systems, 121</em>(12), 2637–2650.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band-cream" aria-labelledby="guide-title">
+  <div class="wrap" style="max-width:1040px">
+    <div class="section-h">
+      <span class="eyebrow">Methodological Reference &amp; FAQ</span>
+      <h2 id="guide-title">Interpreting Fornell–Larcker and HTMT accurately</h2>
+      <p class="lede">Discriminant validity establishes that each latent construct captures phenomena distinct from other constructs in the same measurement model.</p>
+    </div>
+
+    <div class="prose">
+      <h3>Two complementary checks</h3>
+      <p><strong>Fornell–Larcker (1981):</strong> Requires the square root of each construct’s Average Variance Extracted (√AVE<sub>i</sub>) to exceed its correlation |r<sub>ij</sub>| with every other construct—equivalently, each construct must share more variance with its own indicators (AVE<sub>i</sub>) than with any other construct (r<sub>ij</sub><sup>2</sup>).</p>
+      <p><strong>Heterotrait–Monotrait ratio (HTMT):</strong> Compares the mean correlation across indicators measuring different constructs (heterotrait–heteromethod) to the geometric mean of average correlations among indicators measuring the same construct (monotrait–heteromethod). Values above 0.85 (or 0.90 under a liberal standard) indicate weak empirical differentiation.</p>
+    </div>
+
+    <div style="margin-top:2rem">
+      <details class="faq">
+        <summary>What is the Fornell–Larcker criterion and how does it test discriminant validity?</summary>
+        <p>Under Fornell and Larcker (1981), each latent construct's square root of Average Variance Extracted (sqrt AVE) should exceed its bivariate correlation |r| with every other construct in the model. Equivalently, AVE must exceed the squared correlation r<sup>2</sup> between any construct pair.</p>
+      </details>
+      <details class="faq">
+        <summary>When should I use the 0.85 versus 0.90 HTMT threshold?</summary>
+        <p>Use HTMT &lt; 0.85 as the conservative standard recommended by Henseler, Ringle, and Sarstedt (2015) and Kline (2011) when constructs are conceptually distinct. The more liberal 0.90 threshold (Gold et al., 2001) is occasionally cited for closely related psychological or behavioural constructs, but values between 0.85 and 0.90 still warrant scrutiny of cross-loadings and item overlap.</p>
+      </details>
+      <details class="faq">
+        <summary>Does this checker run HTMT bootstrap confidence intervals (HTMT_inference)?</summary>
+        <p>No. This browser tool checks arithmetic matrix thresholds from user-entered AVEs, correlations, HTMT pair values or an indicator correlation matrix. Computing bootstrapped HTMT<sub>inference</sub> confidence intervals (to test H<sub>0</sub>: HTMT &ge; 1) requires raw observation-level data in CFA or PLS-SEM software.</p>
+      </details>
+      <details class="faq">
+        <summary>What if Fornell–Larcker passes while HTMT flags a construct pair?</summary>
+        <p>Simulation evidence (Henseler et al., 2015) shows Fornell–Larcker often misses discriminant-validity problems in variance-based SEM when loadings are moderate. When HTMT flags a pair, inspect indicator cross-loadings, check for ambiguously worded or redundant items, and verify whether two factors represent empirically distinguishable concepts before modifying or merging constructs.</p>
+      </details>
+    </div>
+
+    <div class="card card-feature" style="margin-top:2.4rem">
+      <h3 style="margin:0">Preparing a CFA, PLS-SEM or multi-construct scale validation study?</h3>
+      <p style="margin:0">Explore our <a href="../sem-sample-size-calculator/">SEM Sample Size Calculator</a> for a priori model bounds or request an independent measurement-model and methodological audit before journal submission.</p>
+      <div class="cta-row" style="margin-top:1rem">
+        <a class="btn btn-solid" href="../../services/research-methods/">See research methods support →</a>
+        <a class="btn btn-ghost" href="../../contact/?service=research-methods">Request a measurement review</a>
+      </div>
+    </div>
+
+    <p class="note" style="margin-top:1.75rem"><strong>Method version 1.0 · reviewed 28 November 2026.</strong> All matrix calculations run locally in your browser without sending research data to Gurjas. This tool verifies user-entered summary matrices; it does not estimate latent measurement models, indicator cross-loadings or bootstrap HTMT<sub>inference</sub> confidence intervals.</p>
+  </div>
+</section>
+
+<script src="../../assets/tool-export.js?v=30" defer></script>
+<script>
+(function () {
+  "use strict";
+
+  var MAX_CONSTRUCTS = 10;
+  var MIN_CONSTRUCTS = 2;
+
+  var PRESETS = {
+    boundary: {
+      names: ["PU", "PEOU", "TR", "BI"],
+      aves: [0.710, 0.660, 0.730, 0.760],
+      corr: [
+        [1.000, 0.720, 0.510, 0.630],
+        [0.720, 1.000, 0.480, 0.580],
+        [0.510, 0.480, 1.000, 0.590],
+        [0.630, 0.580, 0.590, 1.000]
+      ],
+      htmt: {
+        "0-1": 0.867,
+        "0-2": 0.618,
+        "0-3": 0.734,
+        "1-2": 0.589,
+        "1-3": 0.692,
+        "2-3": 0.684
+      }
+    },
+    pass: {
+      names: ["PU", "PEOU", "TR", "BI"],
+      aves: [0.740, 0.690, 0.750, 0.780],
+      corr: [
+        [1.000, 0.580, 0.490, 0.610],
+        [0.580, 1.000, 0.430, 0.540],
+        [0.490, 0.430, 1.000, 0.550],
+        [0.610, 0.540, 0.550, 1.000]
+      ],
+      htmt: {
+        "0-1": 0.698,
+        "0-2": 0.584,
+        "0-3": 0.712,
+        "1-2": 0.516,
+        "1-3": 0.635,
+        "2-3": 0.642
+      }
+    },
+    flfail: {
+      names: ["SAT", "LOY", "VAL", "EXP"],
+      aves: [0.540, 0.580, 0.660, 0.700],
+      corr: [
+        [1.000, 0.790, 0.620, 0.510],
+        [0.790, 1.000, 0.590, 0.470],
+        [0.620, 0.590, 1.000, 0.530],
+        [0.510, 0.470, 0.530, 1.000]
+      ],
+      htmt: {
+        "0-1": 0.924,
+        "0-2": 0.741,
+        "0-3": 0.612,
+        "1-2": 0.698,
+        "1-3": 0.566,
+        "2-3": 0.634
+      }
+    }
+  };
+
+  var SAMPLE_INDICATOR_MATRIX = [
+    "PU1,PU2,PU3,PEOU1,PEOU2,PEOU3,TR1,TR2,TR3,BI1,BI2,BI3",
+    "1.00,0.62,0.58,0.52,0.50,0.49,0.40,0.38,0.39,0.48,0.46,0.47",
+    "0.62,1.00,0.64,0.53,0.54,0.51,0.37,0.39,0.41,0.45,0.49,0.46",
+    "0.58,0.64,1.00,0.50,0.52,0.54,0.38,0.40,0.37,0.46,0.44,0.48",
+    "0.52,0.53,0.50,1.00,0.60,0.55,0.36,0.35,0.37,0.43,0.41,0.42",
+    "0.50,0.54,0.52,0.60,1.00,0.59,0.37,0.36,0.34,0.42,0.44,0.43",
+    "0.49,0.51,0.54,0.55,0.59,1.00,0.35,0.34,0.36,0.41,0.42,0.45",
+    "0.40,0.37,0.38,0.36,0.37,0.35,1.00,0.65,0.63,0.44,0.42,0.43",
+    "0.38,0.39,0.40,0.35,0.36,0.34,0.65,1.00,0.61,0.45,0.43,0.41",
+    "0.39,0.41,0.37,0.37,0.34,0.36,0.63,0.61,1.00,0.42,0.44,0.43",
+    "0.48,0.45,0.46,0.43,0.42,0.41,0.44,0.45,0.42,1.00,0.68,0.64",
+    "0.46,0.49,0.44,0.41,0.44,0.42,0.42,0.43,0.44,0.68,1.00,0.66",
+    "0.47,0.46,0.48,0.42,0.43,0.45,0.43,0.41,0.43,0.64,0.66,1.00"
+  ].join("\n");
+
+  var state = {
+    names: PRESETS.boundary.names.slice(),
+    aves: PRESETS.boundary.aves.slice(),
+    corr: PRESETS.boundary.corr.map(function (r) { return r.slice(); }),
+    htmt: Object.assign({}, PRESETS.boundary.htmt)
+  };
+
+  var threshEl = document.getElementById("htmt-thresh");
+  var modeEl = document.getElementById("htmt-mode");
+  var errEl = document.getElementById("input-error");
+  var indWarnEl = document.getElementById("ind-warning");
+  var liveEl = document.getElementById("live-status");
+
+  var latestReportText = "";
+  var latestTsv = "";
+  var latestExportJson = null;
+
+  var REFERENCES = [
+    "Fornell, C., & Larcker, D. F. (1981). Evaluating structural equation models with unobservable variables and measurement error. Journal of Marketing Research, 18(1), 39–50.",
+    "Gold, A. H., Malhotra, A., & Segars, A. H. (2001). Knowledge management: An organizational capabilities perspective. Journal of Management Information Systems, 18(1), 185–214.",
+    "Henseler, J., Ringle, C. M., & Sarstedt, M. (2015). A new criterion for assessing discriminant validity in variance-based structural equation modeling. Journal of the Academy of Marketing Science, 43(1), 115–135.",
+    "Kline, R. B. (2011). Principles and practice of structural equation modeling (3rd ed.). Guilford Press.",
+    "Roemer, E., Schuberth, F., & Henseler, J. (2021). HTMT2–an improved criterion for assessing discriminant validity in structural equation modeling. Industrial Management & Data Systems, 121(12), 2637–2650."
+  ];
+
+  function pairKey(i, j) {
+    return i < j ? i + "-" + j : j + "-" + i;
+  }
+
+  function cloneInputNumber(val, min, max, step, ariaLabel) {
+    var inp = document.createElement("input");
+    inp.type = "number";
+    inp.min = String(min);
+    inp.max = String(max);
+    inp.step = String(step);
+    inp.value = Number.isFinite(val) ? String(val) : "";
+    inp.setAttribute("aria-label", ariaLabel);
+    inp.style.minWidth = "5.4rem";
+    return inp;
+  }
+
+  function rebuildInputTables() {
+    var n = state.names.length;
+    document.getElementById("construct-count").textContent = String(n);
+    document.getElementById("add-construct").disabled = n >= MAX_CONSTRUCTS;
+    document.getElementById("remove-construct").disabled = n <= MIN_CONSTRUCTS;
+
+    // 1. Construct / AVE / Correlation Matrix
+    var head = document.getElementById("corr-input-head");
+    var body = document.getElementById("corr-input-body");
+    head.textContent = "";
+    body.textContent = "";
+
+    var hRow = document.createElement("tr");
+    ["Construct", "AVE (√AVE)"].forEach(function (label) {
+      var th = document.createElement("th");
+      th.scope = "col";
+      th.textContent = label;
+      hRow.appendChild(th);
+    });
+    for (var j = 0; j < n; j++) {
+      var cth = document.createElement("th");
+      cth.scope = "col";
+      cth.dataset.colLabel = String(j);
+      cth.textContent = state.names[j];
+      hRow.appendChild(cth);
+    }
+    head.appendChild(hRow);
+
+    for (var i = 0; i < n; i++) {
+      (function (rowIdx) {
+        var tr = document.createElement("tr");
+
+        // Name cell
+        var tdName = document.createElement("td");
+        var nameInput = document.createElement("input");
+        nameInput.type = "text";
+        nameInput.value = state.names[rowIdx];
+        nameInput.maxLength = 32;
+        nameInput.setAttribute("aria-label", "Construct " + (rowIdx + 1) + " name");
+        nameInput.style.minWidth = "6.5rem";
+        nameInput.style.marginTop = "0";
+        nameInput.style.padding = ".45rem .55rem";
+        nameInput.style.minHeight = "40px";
+        nameInput.addEventListener("input", function () {
+          var v = nameInput.value.trim() || ("C" + (rowIdx + 1));
+          state.names[rowIdx] = v;
+          updateHeaderLabels();
+          evaluate();
+        });
+        tdName.appendChild(nameInput);
+        tr.appendChild(tdName);
+
+        // AVE cell + live sqrt(AVE) readout
+        var tdAve = document.createElement("td");
+        var aveInput = cloneInputNumber(state.aves[rowIdx], 0.001, 1, 0.001, state.names[rowIdx] + " AVE");
+        var sqrtBadge = document.createElement("span");
+        sqrtBadge.dataset.sqrtFor = String(rowIdx);
+        sqrtBadge.style.display = "block";
+        sqrtBadge.style.marginTop = ".25rem";
+        sqrtBadge.style.fontFamily = "var(--mono)";
+        sqrtBadge.style.fontSize = ".72rem";
+        sqrtBadge.style.color = "var(--muted)";
+        var s = state.aves[rowIdx] > 0 && state.aves[rowIdx] <= 1 ? Math.sqrt(state.aves[rowIdx]).toFixed(3) : "—";
+        sqrtBadge.textContent = "√AVE = " + s;
+        aveInput.addEventListener("input", function () {
+          state.aves[rowIdx] = parseFloat(aveInput.value);
+          var valid = Number.isFinite(state.aves[rowIdx]) && state.aves[rowIdx] > 0 && state.aves[rowIdx] <= 1;
+          sqrtBadge.textContent = "√AVE = " + (valid ? Math.sqrt(state.aves[rowIdx]).toFixed(3) : "—");
+          evaluate();
+        });
+        tdAve.appendChild(aveInput);
+        tdAve.appendChild(sqrtBadge);
+        tr.appendChild(tdAve);
+
+        // Symmetric correlation cells
+        for (var colIdx = 0; colIdx < n; colIdx++) {
+          (function (cIdx) {
+            var td = document.createElement("td");
+            if (rowIdx === cIdx) {
+              var diag = document.createElement("span");
+              diag.textContent = "1.000";
+              diag.style.display = "inline-block";
+              diag.style.fontFamily = "var(--mono)";
+              diag.style.fontWeight = "700";
+              diag.style.color = "var(--navy)";
+              td.style.background = "#faf8f2";
+              td.appendChild(diag);
+            } else {
+              var corrInp = cloneInputNumber(state.corr[rowIdx][cIdx], -1, 1, 0.001, "Correlation " + state.names[rowIdx] + " and " + state.names[cIdx]);
+              corrInp.dataset.corrRow = String(rowIdx);
+              corrInp.dataset.corrCol = String(cIdx);
+              corrInp.addEventListener("input", function () {
+                var val = parseFloat(corrInp.value);
+                state.corr[rowIdx][cIdx] = val;
+                state.corr[cIdx][rowIdx] = val;
+                var mirror = body.querySelector('input[data-corr-row="' + cIdx + '"][data-corr-col="' + rowIdx + '"]');
+                if (mirror && mirror.value !== corrInp.value) {
+                  mirror.value = corrInp.value;
+                }
+                evaluate();
+              });
+              td.appendChild(corrInp);
+            }
+            tr.appendChild(td);
+          })(colIdx);
+        }
+
+        body.appendChild(tr);
+      })(i);
+    }
+
+    // 2. HTMT pair input grid
+    var hHead = document.getElementById("htmt-input-head");
+    var hBody = document.getElementById("htmt-input-body");
+    hHead.textContent = "";
+    hBody.textContent = "";
+
+    var hhRow = document.createElement("tr");
+    var corner = document.createElement("th");
+    corner.scope = "col";
+    corner.textContent = "Construct";
+    hhRow.appendChild(corner);
+    for (var j2 = 0; j2 < n; j2++) {
+      var th2 = document.createElement("th");
+      th2.scope = "col";
+      th2.dataset.htmtColLabel = String(j2);
+      th2.textContent = state.names[j2];
+      hhRow.appendChild(th2);
+    }
+    hHead.appendChild(hhRow);
+
+    for (var i2 = 0; i2 < n; i2++) {
+      (function (rIdx) {
+        var tr2 = document.createElement("tr");
+        var thRow = document.createElement("th");
+        thRow.scope = "row";
+        thRow.dataset.htmtRowLabel = String(rIdx);
+        thRow.textContent = state.names[rIdx];
+        thRow.style.textAlign = "left";
+        tr2.appendChild(thRow);
+
+        for (var c2 = 0; c2 < n; c2++) {
+          (function (cIdx) {
+            var td2 = document.createElement("td");
+            if (rIdx >= cIdx) {
+              td2.textContent = "—";
+              td2.style.color = "var(--muted)";
+              td2.style.textAlign = "center";
+            } else {
+              var k = pairKey(rIdx, cIdx);
+              var curVal = Object.prototype.hasOwnProperty.call(state.htmt, k) ? state.htmt[k] : 0.65;
+              state.htmt[k] = curVal;
+              var hInp = cloneInputNumber(curVal, 0, 2, 0.001, "HTMT ratio " + state.names[rIdx] + " and " + state.names[cIdx]);
+              hInp.dataset.htmtPair = k;
+              hInp.addEventListener("input", function () {
+                state.htmt[k] = parseFloat(hInp.value);
+                evaluate();
+              });
+              td2.appendChild(hInp);
+            }
+            tr2.appendChild(td2);
+          })(c2);
+        }
+        hBody.appendChild(tr2);
+      })(i2);
+    }
+  }
+
+  function updateHeaderLabels() {
+    state.names.forEach(function (nm, idx) {
+      var c1 = document.querySelector('#corr-input-head th[data-col-label="' + idx + '"]');
+      if (c1) c1.textContent = nm;
+      var c2 = document.querySelector('#htmt-input-head th[data-htmt-col-label="' + idx + '"]');
+      if (c2) c2.textContent = nm;
+      var r2 = document.querySelector('#htmt-input-body th[data-htmt-row-label="' + idx + '"]');
+      if (r2) r2.textContent = nm;
+    });
+  }
+
+  function syncModePanels() {
+    var mode = modeEl.value;
+    document.getElementById("htmt-pair-panel").hidden = mode === "none";
+    document.getElementById("htmt-indicator-panel").hidden = mode !== "indicator";
+    evaluate();
+  }
+
+  function evaluate() {
+    var n = state.names.length;
+    var thresh = parseFloat(threshEl.value);
+    var mode = modeEl.value;
+    var checkHtmt = mode !== "none";
+
+    var problems = [];
+    for (var i = 0; i < n; i++) {
+      if (!Number.isFinite(state.aves[i]) || state.aves[i] <= 0 || state.aves[i] > 1) {
+        problems.push(state.names[i] + " AVE must be in (0, 1].");
+      }
+      for (var j = i + 1; j < n; j++) {
+        var r = state.corr[i][j];
+        if (!Number.isFinite(r) || r < -1 || r > 1) {
+          problems.push("Correlation (" + state.names[i] + " × " + state.names[j] + ") must be between -1 and 1.");
+        }
+        if (checkHtmt) {
+          var h = state.htmt[pairKey(i, j)];
+          if (!Number.isFinite(h) || h < 0 || h > 2) {
+            problems.push("HTMT ratio (" + state.names[i] + " × " + state.names[j] + ") must be a non-negative number (typically 0 to 1.5).");
+          }
+        }
+      }
+    }
+
+    if (problems.length) {
+      errEl.textContent = problems.join(" ");
+      errEl.hidden = false;
+      liveEl.textContent = "Resolve input errors above.";
+      return;
+    }
+    errEl.hidden = true;
+
+    var sqrtAves = state.aves.map(function (a) { return Math.sqrt(a); });
+    var totalPairs = (n * (n - 1)) / 2;
+    var flFails = 0;
+    var htmtFails = 0;
+    var maxAbsR = 0;
+    var minSqrtAve = Math.min.apply(null, sqrtAves);
+    var maxHtmt = 0;
+
+    var pairs = [];
+    for (var i = 0; i < n; i++) {
+      for (var j = i + 1; j < n; j++) {
+        var rVal = state.corr[i][j];
+        var absR = Math.abs(rVal);
+        if (absR > maxAbsR) maxAbsR = absR;
+        var minPairSqrt = Math.min(sqrtAves[i], sqrtAves[j]);
+        var flPass = minPairSqrt > absR;
+        if (!flPass) flFails += 1;
+
+        var hVal = checkHtmt ? state.htmt[pairKey(i, j)] : null;
+        var htmtPass = checkHtmt ? hVal <= thresh : true;
+        if (checkHtmt) {
+          if (hVal > maxHtmt) maxHtmt = hVal;
+          if (!htmtPass) htmtFails += 1;
+        }
+
+        pairs.push({
+          i: i,
+          j: j,
+          a: state.names[i],
+          b: state.names[j],
+          r: rVal,
+          absR: absR,
+          minSqrtAve: minPairSqrt,
+          margin: minPairSqrt - absR,
+          flPass: flPass,
+          htmt: hVal,
+          htmtPass: htmtPass
+        });
+      }
+    }
+
+    // Status Banner
+    var totalFlaggedPairs = pairs.filter(function (p) { return !p.flPass || (checkHtmt && !p.htmtPass); }).length;
+    var banner = document.getElementById("status-banner");
+    var chip = document.getElementById("status-chip");
+    var headline = document.getElementById("status-headline");
+    var detail = document.getElementById("status-detail");
+
+    if (totalFlaggedPairs === 0) {
+      banner.style.borderTopColor = "#14532d";
+      banner.style.background = "#f1f8f4";
+      chip.className = "tool-badge tool-badge--pass";
+      chip.textContent = "PASS";
+      headline.style.color = "#14532d";
+      headline.textContent = "All pairs within threshold";
+      detail.textContent = checkHtmt
+        ? "All " + totalPairs + " construct pairs satisfy Fornell–Larcker (|r| < √AVE) and HTMT ≤ " + thresh.toFixed(2) + "."
+        : "All " + totalPairs + " construct pairs satisfy Fornell–Larcker (|r| < √AVE); HTMT evaluation skipped.";
+    } else {
+      banner.style.borderTopColor = "#9b1c1c";
+      banner.style.background = "#fff5f5";
+      chip.className = "tool-badge tool-badge--flag";
+      chip.textContent = "FLAGGED";
+      headline.style.color = "#7f1d1d";
+      headline.textContent = "Boundary flag: " + totalFlaggedPairs + (totalFlaggedPairs === 1 ? " pair exceeds" : " pairs exceed") + " threshold";
+      detail.textContent = flFails + " Fornell–Larcker violation(s) and " + (checkHtmt ? htmtFails + " HTMT ratio(s) > " + thresh.toFixed(2) : "HTMT skipped") + ". Review flagged pairs below before finalizing measurement interpretation.";
+    }
+
+    // KPIs
+    document.getElementById("kpi-fl").textContent = (totalPairs - flFails) + " / " + totalPairs;
+    document.getElementById("kpi-fl-meta").textContent = flFails === 0 ? "All pairs satisfy √AVE > |r|" : flFails + " pair(s) violate Fornell–Larcker";
+
+    if (checkHtmt) {
+      document.getElementById("kpi-htmt").textContent = (totalPairs - htmtFails) + " / " + totalPairs;
+      document.getElementById("kpi-htmt-meta").textContent = htmtFails === 0 ? "All ratios ≤ " + thresh.toFixed(2) : htmtFails + " ratio(s) > " + thresh.toFixed(2);
+    } else {
+      document.getElementById("kpi-htmt").textContent = "Skipped";
+      document.getElementById("kpi-htmt-meta").textContent = "Fornell–Larcker only";
+    }
+
+    document.getElementById("kpi-margins").textContent = maxAbsR.toFixed(3) + " / " + minSqrtAve.toFixed(3);
+    document.getElementById("kpi-max-htmt").textContent = checkHtmt ? "Max HTMT = " + maxHtmt.toFixed(3) : "HTMT disabled";
+
+    // Combined Output Matrix
+    var outHead = document.getElementById("out-matrix-head");
+    var outBody = document.getElementById("out-matrix-body");
+    outHead.textContent = "";
+    outBody.textContent = "";
+
+    var ohRow = document.createElement("tr");
+    ["Construct", "AVE"].concat(state.names).forEach(function (lbl) {
+      var th = document.createElement("th");
+      th.scope = "col";
+      th.textContent = lbl;
+      ohRow.appendChild(th);
+    });
+    outHead.appendChild(ohRow);
+
+    var tsvLines = [["Construct", "AVE"].concat(state.names).join("\t")];
+    for (var i = 0; i < n; i++) {
+      var tr = document.createElement("tr");
+      var th = document.createElement("th");
+      th.scope = "row";
+      th.style.textAlign = "left";
+      th.textContent = state.names[i];
+      tr.appendChild(th);
+
+      var tdAve = document.createElement("td");
+      tdAve.textContent = state.aves[i].toFixed(3);
+      tr.appendChild(tdAve);
+
+      var tsvRow = [state.names[i], state.aves[i].toFixed(3)];
+      for (var j = 0; j < n; j++) {
+        var td = document.createElement("td");
+        if (i === j) {
+          var bold = document.createElement("strong");
+          bold.textContent = sqrtAves[i].toFixed(3);
+          td.appendChild(bold);
+          td.style.background = "#f4edd9";
+          tsvRow.push("[" + sqrtAves[i].toFixed(3) + "]");
+        } else if (i > j) {
+          // Lower triangle: correlation (Fornell-Larcker)
+          var r = state.corr[i][j];
+          var flOk = Math.min(sqrtAves[i], sqrtAves[j]) > Math.abs(r);
+          td.textContent = r.toFixed(3) + (flOk ? "" : " [FL FLAG]");
+          if (!flOk) {
+            td.style.background = "#fde8e8";
+            td.style.color = "#7f1d1d";
+            td.style.fontWeight = "700";
+          }
+          tsvRow.push(r.toFixed(3) + (flOk ? "" : "*"));
+        } else {
+          // Upper triangle: HTMT
+          if (!checkHtmt) {
+            td.textContent = "—";
+            td.style.color = "var(--muted)";
+            tsvRow.push("—");
+          } else {
+            var h = state.htmt[pairKey(i, j)];
+            var hOk = h <= thresh;
+            td.textContent = h.toFixed(3) + (hOk ? "" : " [>" + thresh.toFixed(2) + "]");
+            if (!hOk) {
+              td.style.background = "#fde8e8";
+              td.style.color = "#7f1d1d";
+              td.style.fontWeight = "700";
+            }
+            tsvRow.push(h.toFixed(3) + (hOk ? "" : "!"));
+          }
+        }
+        tr.appendChild(td);
+      }
+      outBody.appendChild(tr);
+      tsvLines.push(tsvRow.join("\t"));
+    }
+
+    // Pairwise diagnostic register
+    var pBody = document.getElementById("pair-diag-body");
+    pBody.textContent = "";
+    pairs.forEach(function (p) {
+      var tr = document.createElement("tr");
+      var cells = [
+        p.a + " × " + p.b,
+        p.absR.toFixed(3),
+        p.minSqrtAve.toFixed(3),
+        p.flPass ? "Pass (margin +" + p.margin.toFixed(3) + ")" : "FL FLAG (deficit " + p.margin.toFixed(3) + ")",
+        checkHtmt ? p.htmt.toFixed(3) : "—",
+        !checkHtmt ? "Skipped" : (p.htmtPass ? "Within ≤ " + thresh.toFixed(2) : "EXCEEDS > " + thresh.toFixed(2))
+      ];
+      cells.forEach(function (txt, idx) {
+        var td = document.createElement("td");
+        td.textContent = txt;
+        if ((idx === 3 && !p.flPass) || (idx === 5 && checkHtmt && !p.htmtPass)) {
+          td.style.color = "#7f1d1d";
+          td.style.fontWeight = "700";
+          td.style.background = "#fff5f5";
+        }
+        tr.appendChild(td);
+      });
+      pBody.appendChild(tr);
+    });
+
+    // APA Paragraph & TSV block
+    var flClause = flFails === 0
+      ? "Under the Fornell–Larcker (1981) criterion, the square root of each construct's AVE (" + minSqrtAve.toFixed(3) + " to " + Math.max.apply(null, sqrtAves).toFixed(3) + ") exceeded all inter-construct correlations (max |r| = " + maxAbsR.toFixed(3) + ")."
+      : "Under the Fornell–Larcker (1981) criterion, " + flFails + " construct pair(s) failed discriminant validity because bivariate |r| met or exceeded min(√AVE) (max |r| = " + maxAbsR.toFixed(3) + ", min √AVE = " + minSqrtAve.toFixed(3) + ").";
+
+    var htmtClause = "";
+    if (checkHtmt) {
+      htmtClause = htmtFails === 0
+        ? " Heterotrait–monotrait (HTMT) ratios ranged up to " + maxHtmt.toFixed(3) + ", remaining below the " + thresh.toFixed(2) + " threshold (" + (thresh <= 0.85 ? "Henseler et al., 2015; Kline, 2011" : "Gold et al., 2001") + ")."
+        : " In contrast, " + htmtFails + " construct pair(s) exceeded the " + thresh.toFixed(2) + " HTMT cut-off (max HTMT = " + maxHtmt.toFixed(3) + "), signaling potential empirical overlap requiring item-level cross-loading and theoretical review.";
+    } else {
+      htmtClause = " HTMT ratios were not evaluated in this run.";
+    }
+
+    var paraText = "Discriminant validity across " + n + " latent constructs (" + state.names.join(", ") + ") was audited from entered AVE and correlation matrices. " + flClause + htmtClause + " Note that arithmetic matrix verification does not compute bootstrapped HTMT_inference confidence intervals.";
+    document.getElementById("para").textContent = paraText;
+
+    latestTsv = tsvLines.join("\n") + "\n\nNote. Diagonal values in brackets = √AVE; lower triangle = bivariate r (* denotes Fornell–Larcker flag); upper triangle = HTMT (! denotes > " + thresh.toFixed(2) + ").";
+    document.getElementById("apa-tsv").textContent = latestTsv;
+
+    latestReportText = paraText + "\n\nDiscriminant Validity Matrix (TSV)\n" + latestTsv + "\n\nReferences\n" + REFERENCES.join("\n") + "\n\nGenerated locally with the Gurjas HTMT & Fornell–Larcker Checker (method v1.0), https://gurjas.org/tools/htmt-discriminant-validity-checker/";
+
+    latestExportJson = {
+      tool: "htmt-discriminant-validity-checker",
+      methodVersion: "1.0",
+      generatedAt: new Date().toISOString(),
+      threshold: thresh,
+      htmtMode: mode,
+      constructs: state.names.map(function (nm, idx) {
+        return { name: nm, ave: state.aves[idx], sqrtAve: Number(sqrtAves[idx].toFixed(6)) };
+      }),
+      correlationMatrix: state.corr,
+      pairs: pairs,
+      summary: {
+        totalPairs: totalPairs,
+        fornellLarckerViolations: flFails,
+        htmtViolations: checkHtmt ? htmtFails : null,
+        maxAbsCorrelation: Number(maxAbsR.toFixed(6)),
+        minSqrtAve: Number(minSqrtAve.toFixed(6)),
+        maxHtmt: checkHtmt ? Number(maxHtmt.toFixed(6)) : null,
+        status: totalFlaggedPairs === 0 ? "all_within_threshold" : "boundary_flag"
+      },
+      apaSummary: paraText
+    };
+
+    liveEl.textContent = totalFlaggedPairs === 0
+      ? "All " + totalPairs + " pairs pass."
+      : totalFlaggedPairs + " pair(s) flagged.";
+  }
+
+  function applyPreset(presetKey) {
+    var src = PRESETS[presetKey];
+    state.names = src.names.slice();
+    state.aves = src.aves.slice();
+    state.corr = src.corr.map(function (r) { return r.slice(); });
+    state.htmt = Object.assign({}, src.htmt);
+    indWarnEl.hidden = true;
+    rebuildInputTables();
+    evaluate();
+  }
+
+  document.getElementById("preset-boundary").addEventListener("click", function () { applyPreset("boundary"); });
+  document.getElementById("preset-pass").addEventListener("click", function () { applyPreset("pass"); });
+  document.getElementById("preset-flfail").addEventListener("click", function () { applyPreset("flfail"); });
+
+  document.getElementById("add-construct").addEventListener("click", function () {
+    if (state.names.length >= MAX_CONSTRUCTS) return;
+    var idx = state.names.length;
+    state.names.push("C" + (idx + 1));
+    state.aves.push(0.65);
+    state.corr.forEach(function (row) { row.push(0.45); });
+    var newRow = [];
+    for (var j = 0; j < idx; j++) newRow.push(0.45);
+    newRow.push(1.0);
+    state.corr.push(newRow);
+    for (var j2 = 0; j2 < idx; j2++) {
+      state.htmt[pairKey(j2, idx)] = 0.62;
+    }
+    rebuildInputTables();
+    evaluate();
+  });
+
+  document.getElementById("remove-construct").addEventListener("click", function () {
+    if (state.names.length <= MIN_CONSTRUCTS) return;
+    var lastIdx = state.names.length - 1;
+    state.names.pop();
+    state.aves.pop();
+    state.corr.pop();
+    state.corr.forEach(function (row) { row.pop(); });
+    Object.keys(state.htmt).forEach(function (k) {
+      if (k.indexOf(String(lastIdx)) !== -1) delete state.htmt[k];
+    });
+    rebuildInputTables();
+    evaluate();
+  });
+
+  document.getElementById("apply-csv").addEventListener("click", function () {
+    var statusEl = document.getElementById("csv-status");
+    var raw = document.getElementById("csv-input").value.trim();
+    if (!raw) {
+      statusEl.textContent = "Paste CSV or TSV lines first.";
+      return;
+    }
+    var lines = raw.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    if (lines.length < 3) {
+      statusEl.textContent = "Include 1 header row plus at least 2 construct rows.";
+      return;
+    }
+    function splitCols(line) {
+      return line.indexOf("\t") !== -1 ? line.split("\t") : line.split(",");
+    }
+    var rows = lines.slice(1).map(splitCols);
+    var n = rows.length;
+    if (n < MIN_CONSTRUCTS || n > MAX_CONSTRUCTS) {
+      statusEl.textContent = "Supports between 2 and 10 constructs (found " + n + ").";
+      return;
+    }
+    var newNames = [];
+    var newAves = [];
+    var newCorr = Array.from({ length: n }, function (_, i) {
+      return Array.from({ length: n }, function (__, j) { return i === j ? 1 : NaN; });
+    });
+
+    for (var i = 0; i < n; i++) {
+      var cols = rows[i].map(function (s) { return s.trim(); });
+      if (cols.length < 2 + n && cols.length < 2 + i + 1) {
+        statusEl.textContent = "Row " + (i + 2) + " has too few columns (expected Construct, AVE, and correlations).";
+        return;
+      }
+      var name = cols[0] || ("C" + (i + 1));
+      var ave = parseFloat(cols[1]);
+      if (!Number.isFinite(ave) || ave <= 0 || ave > 1) {
+        statusEl.textContent = "Invalid AVE on row " + (i + 2) + " (" + name + "). Must be between 0.001 and 1.";
+        return;
+      }
+      newNames.push(name);
+      newAves.push(ave);
+      for (var j = 0; j < n; j++) {
+        if (i === j) continue;
+        var cellStr = j + 2 < cols.length ? cols[j + 2] : "";
+        if (cellStr !== "") {
+          var v = parseFloat(cellStr);
+          if (!Number.isFinite(v) || v < -1 || v > 1) {
+            statusEl.textContent = "Invalid correlation at (" + name + ", col " + (j + 1) + ").";
+            return;
+          }
+          newCorr[i][j] = v;
+        }
+      }
+    }
+    // Symmetrize from lower triangle or whichever half is populated
+    for (var r = 0; r < n; r++) {
+      for (var c = r + 1; c < n; c++) {
+        var vLow = newCorr[c][r];
+        var vHigh = newCorr[r][c];
+        var resolved = Number.isFinite(vLow) ? vLow : vHigh;
+        if (!Number.isFinite(resolved)) {
+          statusEl.textContent = "Missing correlation for pair (" + newNames[r] + ", " + newNames[c] + ").";
+          return;
+        }
+        newCorr[r][c] = resolved;
+        newCorr[c][r] = resolved;
+      }
+    }
+    state.names = newNames;
+    state.aves = newAves;
+    state.corr = newCorr;
+    for (var r2 = 0; r2 < n; r2++) {
+      for (var c2 = r2 + 1; c2 < n; c2++) {
+        var pk = pairKey(r2, c2);
+        if (!Object.prototype.hasOwnProperty.call(state.htmt, pk)) state.htmt[pk] = 0.65;
+      }
+    }
+    rebuildInputTables();
+    evaluate();
+    statusEl.textContent = "Loaded " + n + " constructs and symmetric correlations.";
+  });
+
+  document.getElementById("load-sample-ind").addEventListener("click", function () {
+    document.getElementById("ind-counts").value = "3,3,3,3";
+    document.getElementById("ind-matrix").value = SAMPLE_INDICATOR_MATRIX;
+    document.getElementById("ind-status").textContent = "Loaded 12-item sample matrix. Click Compute HTMT.";
+  });
+
+  document.getElementById("compute-ind-htmt").addEventListener("click", function () {
+    var statusEl = document.getElementById("ind-status");
+    var countsRaw = document.getElementById("ind-counts").value.split(",").map(function (s) { return parseInt(s.trim(), 10); });
+    var n = state.names.length;
+    if (countsRaw.length !== n || countsRaw.some(function (k) { return !Number.isFinite(k) || k < 2; })) {
+      statusEl.textContent = "Enter " + n + " comma-separated integers (each ≥ 2 indicators per construct).";
+      return;
+    }
+    var totalItems = countsRaw.reduce(function (a, b) { return a + b; }, 0);
+    var matLines = document.getElementById("ind-matrix").value.trim().split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    if (!matLines.length) {
+      statusEl.textContent = "Paste an indicator correlation matrix first (or load the 12-item sample).";
+      return;
+    }
+    function splitRow(l) {
+      if (l.indexOf("\t") !== -1) return l.split("\t").map(function (x) { return x.trim(); });
+      if (l.indexOf(",") !== -1) return l.split(",").map(function (x) { return x.trim(); });
+      return l.split(/\s+/);
+    }
+    var firstTokens = splitRow(matLines[0]);
+    var startIdx = firstTokens.some(function (t) { return !Number.isFinite(Number(t)); }) ? 1 : 0;
+    var numRows = matLines.slice(startIdx).map(function (l) { return splitRow(l).filter(Boolean); });
+    if (numRows.length !== totalItems) {
+      statusEl.textContent = "Expected " + totalItems + " indicator rows (sum of counts), found " + numRows.length + ".";
+      return;
+    }
+
+    var mat = [];
+    for (var i = 0; i < totalItems; i++) {
+      var row = numRows[i];
+      // Support optional leading row label token
+      if (row.length === totalItems + 1 && !Number.isFinite(Number(row[0]))) {
+        row = row.slice(1);
+      }
+      if (row.length !== totalItems) {
+        statusEl.textContent = "Indicator row " + (i + 1) + " must have " + totalItems + " numeric entries.";
+        return;
+      }
+      var nums = row.map(Number);
+      if (nums.some(function (v) { return !Number.isFinite(v) || v < -1 || v > 1; })) {
+        statusEl.textContent = "Indicator row " + (i + 1) + " contains values outside [-1, 1].";
+        return;
+      }
+      mat.push(nums);
+    }
+
+    // Group item indices per construct
+    var groups = [];
+    var cursor = 0;
+    countsRaw.forEach(function (cnt) {
+      var idxList = [];
+      for (var k = 0; k < cnt; k++) idxList.push(cursor++);
+      groups.push(idxList);
+    });
+
+    // Compute monotrait mean correlations (Henseler et al., 2015)
+    var monoMeans = [];
+    var negIntraConstructs = [];
+    groups.forEach(function (items, gIdx) {
+      var sum = 0;
+      var cnt = 0;
+      var hadNeg = false;
+      for (var a = 0; a < items.length; a++) {
+        for (var b = a + 1; b < items.length; b++) {
+          var v = mat[items[a]][items[b]];
+          if (v <= 0) hadNeg = true;
+          sum += Math.abs(v);
+          cnt += 1;
+        }
+      }
+      if (hadNeg) negIntraConstructs.push(state.names[gIdx]);
+      monoMeans.push(sum / cnt);
+    });
+
+    if (monoMeans.some(function (m) { return !Number.isFinite(m) || m <= 0; })) {
+      statusEl.textContent = "At least one construct has zero average monotrait correlation; check item matrix.";
+      return;
+    }
+
+    for (var g1 = 0; g1 < n; g1++) {
+      for (var g2 = g1 + 1; g2 < n; g2++) {
+        var hSum = 0;
+        var hCnt = 0;
+        groups[g1].forEach(function (i1) {
+          groups[g2].forEach(function (i2) {
+            hSum += Math.abs(mat[i1][i2]);
+            hCnt += 1;
+          });
+        });
+        var htmtVal = (hSum / hCnt) / Math.sqrt(monoMeans[g1] * monoMeans[g2]);
+        state.htmt[pairKey(g1, g2)] = Number(htmtVal.toFixed(3));
+      }
+    }
+
+    if (negIntraConstructs.length) {
+      indWarnEl.textContent = "Reverse-coding warning: Non-positive intra-construct correlation(s) detected in " + negIntraConstructs.join(", ") + ". Verify all indicators are aligned in the same direction before reporting HTMT.";
+      indWarnEl.hidden = false;
+    } else {
+      indWarnEl.hidden = true;
+    }
+
+    rebuildInputTables();
+    evaluate();
+    statusEl.textContent = "Computed " + ((n * (n - 1)) / 2) + " HTMT ratios from " + totalItems + " indicators.";
+  });
+
+  threshEl.addEventListener("change", evaluate);
+  modeEl.addEventListener("change", syncModePanels);
+
+  document.getElementById("calc").addEventListener("click", function () {
+    evaluate();
+    if (errEl.hidden) {
+      document.getElementById("out").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  });
+
+  function setStatus(msg) {
+    document.getElementById("copy-status").textContent = msg;
+  }
+
+  document.getElementById("copy").addEventListener("click", function () {
+    if (!latestReportText) return;
+    if (!navigator.clipboard) {
+      setStatus("Clipboard API unavailable here; use Download CSV/JSON or Print dossier.");
+      return;
+    }
+    navigator.clipboard.writeText(latestReportText).then(function () {
+      setStatus("APA discriminant-validity summary and table copied.");
+    }, function () {
+      setStatus("Clipboard blocked by browser; use Download CSV/JSON or Print dossier.");
+    });
+  });
+
+  function downloadFile(filename, mime, content) {
+    var blob = new Blob([content], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  document.getElementById("export-audit").addEventListener("click", function () {
+    if (!latestExportJson) return;
+    if (!window.GurjasExport) {
+      setStatus("Audit export script unavailable; use Copy or Download CSV/JSON.");
+      return;
+    }
+    window.GurjasExport.download({
+      toolId: "htmt-discriminant-validity-checker",
+      toolName: "HTMT & Fornell–Larcker Discriminant Validity Checker",
+      methodVersion: "1.0",
+      inputs: {
+        threshold: latestExportJson.threshold,
+        htmtMode: latestExportJson.htmtMode,
+        constructs: latestExportJson.constructs,
+        correlationMatrix: latestExportJson.correlationMatrix
+      },
+      results: latestExportJson.summary,
+      limitations: [
+        "Performs arithmetic matrix verification on user-entered AVE, correlation and HTMT values only.",
+        "Does not compute bootstrapped HTMT_inference confidence intervals, latent measurement models or indicator cross-loadings."
+      ],
+      decisionBoundary: "Arithmetic discriminant-validity matrix audit; does not compute bootstrap confidence intervals or re-estimate the measurement model."
+    }).then(function () {
+      setStatus("Dossier downloaded (.md and .json).");
+    }, function () {
+      setStatus("Download blocked in this browser.");
+    });
+  });
+
+  document.getElementById("dl-json").addEventListener("click", function () {
+    if (!latestExportJson) return;
+    downloadFile("htmt-discriminant-validity.json", "application/json;charset=utf-8", JSON.stringify(latestExportJson, null, 2));
+    setStatus("Downloaded htmt-discriminant-validity.json.");
+  });
+
+  document.getElementById("dl-csv").addEventListener("click", function () {
+    if (!latestExportJson) return;
+    var lines = ["Pair,|r|,Min_sqrt_AVE,Margin,Fornell_Larcker_Status,HTMT,HTMT_Threshold,HTMT_Status"];
+    latestExportJson.pairs.forEach(function (p) {
+      lines.push([
+        '"' + p.a.replace(/"/g, '""') + " × " + p.b.replace(/"/g, '""') + '"',
+        p.absR.toFixed(4),
+        p.minSqrtAve.toFixed(4),
+        p.margin.toFixed(4),
+        p.flPass ? "Pass" : "Flag",
+        p.htmt !== null ? p.htmt.toFixed(4) : "N/A",
+        latestExportJson.htmtMode === "none" ? "N/A" : latestExportJson.threshold.toFixed(2),
+        latestExportJson.htmtMode === "none" ? "Skipped" : (p.htmtPass ? "Pass" : "Flag")
+      ].join(","));
+    });
+    downloadFile("htmt-discriminant-validity.csv", "text/csv;charset=utf-8", lines.join("\n"));
+    setStatus("Downloaded htmt-discriminant-validity.csv.");
+  });
+
+  document.getElementById("ind-matrix").value = SAMPLE_INDICATOR_MATRIX;
+  rebuildInputTables();
+  evaluate();
+})();
+</script>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img src="../../assets/gurjas-mark.png" alt="" width="34" height="34" loading="lazy">
+      <p><strong>Gurjas Evidence and Policy Analytics</strong><br>Evidence-led decisions for institutions, policy and impact.</p>
+      <p class="foot-meta">Registered Micro Enterprise · UDYAM-PB-17-0132009<br>Patiala, Punjab, India · Serving India, Canada &amp; global clients (remote)</p>
+      <p class="foot-meta"><a href="tel:+919877295825" style="color:inherit">+91 98772 95825</a> · <a href="https://wa.me/919877295825" rel="noopener" style="color:inherit">WhatsApp</a> · <a href="mailto:support@gurjas.org" style="color:inherit">support@gurjas.org</a></p>
+    </div>
+    <nav aria-label="Footer — practice"><h2 class="foot-h">Practice</h2><ul>
+      <li><a href="../../about/">About</a></li><li><a href="../../services/">Services</a></li>
+      <li><a href="../../methods/">Methodology</a></li><li><a href="../../research/">Research</a></li>
+      <li><a href="../../publications/">Publications</a></li><li><a href="../../tools/">Research Tools</a></li></ul></nav>
+    <nav aria-label="Footer — organisation"><h2 class="foot-h">Organisation</h2><ul>
+      <li><a href="../../people/">People</a></li>
+      <li><a href="../../resources/">Resource Centre</a></li><li><a href="../../contact/">Contact</a></li></ul></nav>
+    <nav aria-label="Footer — governance"><h2 class="foot-h">Governance</h2><ul>
+      <li><a href="../../governance/">Ethics &amp; Governance</a></li>
+      <li><a href="../../ethics-charter/">Ethics Charter</a></li>
+      <li><a href="../../faq/">FAQ</a></li>
+      <li><a href="../../privacy/">Privacy Policy</a></li><li><a href="../../terms/">Terms of Use</a></li></ul></nav>
+  </div>
+  <div class="wrap foot-base">
+    <p>© <span id="yr">2026</span> Gurjas Evidence and Policy Analytics. All rights reserved. Original content, research and tools; text and code may not be copied or reproduced without permission.</p>
+    <p>Our claims are built to be checked. Citations, review record and metrics link to independent third-party sources — <a href="https://orcid.org/0000-0003-0337-7885" rel="noopener">ORCID</a>, <a href="https://scholar.google.com/citations?user=d8Kd4ywAAAAJ" rel="noopener">Google Scholar</a>, <a href="https://researchid.co/jasky786" rel="noopener">ResearchID</a> and <a href="https://www.webofscience.com/wos/author/record/IQW-3142-2023" rel="noopener">Web of Science</a> — that only the named author can hold.</p>
+  </div>
+</footer>
+<script src="../../script.js?v=30" defer></script>
+</body>
+</html>

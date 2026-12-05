@@ -28,7 +28,7 @@ const routes = [
     name: "phd-shortcut-longest-route",
     path: "/insights/phd-shortcut-longest-route/",
   },
-  { name: "advisory-board", path: "/advisory/" },
+  { name: "advisory-governance", path: "/advisory/" },
   { name: "people", path: "/people/" },
   { name: "founder-led-experience", path: "/experience/" },
   { name: "publications", path: "/publications/" },

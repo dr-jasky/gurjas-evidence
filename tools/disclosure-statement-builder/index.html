@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Non-essential analytics load only after explicit consent through script.js. -->
+<title>CRediT, AI &amp; COI Disclosure Generator | Submission Statements | Gurjas</title>
+<meta name="description" content="Draft journal-ready CRediT author contribution statements (14 NISO roles), generative AI usage disclosures, grant acknowledgements, conflict-of-interest declarations, and data availability notes locally in your browser.">
+<link rel="canonical" href="https://gurjas.org/tools/disclosure-statement-builder/">
+<meta name="author" content="Gurjas Evidence and Policy Analytics">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#041226">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gurjas Evidence and Policy Analytics">
+<meta property="og:title" content="CRediT, AI &amp; COI Disclosure Generator | Gurjas">
+<meta property="og:description" content="Browser-local manuscript disclosure builder across the 14 NISO CRediT roles, AI assistance, funding, COI, and open data statements.">
+<meta property="og:url" content="https://gurjas.org/tools/disclosure-statement-builder/">
+<meta property="og:image" content="https://gurjas.org/assets/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CRediT, AI &amp; COI Disclosure Generator | Gurjas">
+<meta name="twitter:description" content="100% browser-local disclosure builder for NISO CRediT roles, AI transparency, funding, competing interests, and data availability.">
+<meta name="twitter:image" content="https://gurjas.org/assets/og-preview.png">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap" media="print" onload="this.media=&#39;all&#39;">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap"></noscript>
+<link rel="preload" as="style" href="../../style.css?v=30">
+<link rel="stylesheet" href="../../style.css?v=30">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gurjas.org/#org","name":"Gurjas Evidence and Policy Analytics","alternateName":"Gurjas","url":"https://gurjas.org/","logo":{"@type":"ImageObject","url":"https://gurjas.org/assets/gurjas-logo.png"},"email":"support@gurjas.org","foundingDate":"2026-06-29","founder":{"@type":"Person","name":"Gurpreet Kaur"},"address":{"@type":"PostalAddress","addressLocality":"Patiala","addressRegion":"Punjab","addressCountry":"IN"},"identifier":{"@type":"PropertyValue","propertyID":"Udyam Registration Number","value":"UDYAM-PB-17-0132009"},"description":"An independent, women-led research and policy analytics practice providing evidence synthesis, impact evaluation, policy analysis and institutional advisory.","knowsAbout":["CRediT author contributions","Publication ethics","AI disclosure","Research integrity","Open data statements"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gurjas.org/"},{"@type":"ListItem","position":2,"name":"Research Tools","item":"https://gurjas.org/tools/"},{"@type":"ListItem","position":3,"name":"CRediT, AI & COI Disclosure Generator","item":"https://gurjas.org/tools/disclosure-statement-builder/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are the 14 NISO/CASRAI CRediT contributor roles?","acceptedAnswer":{"@type":"Answer","text":"The ANSI/NISO Z39.104-2022 CRediT taxonomy defines 14 standard roles: Conceptualization, Data curation, Formal analysis, Funding acquisition, Investigation, Methodology, Project administration, Resources, Software, Supervision, Validation, Visualization, Writing – original draft, and Writing – review & editing."}},{"@type":"Question","name":"How should generative AI and language tools be disclosed?","acceptedAnswer":{"@type":"Answer","text":"Disclose the tool name, version, and exact scope (for example grammar copyediting or code refactoring) while explicitly stating human verification of arguments, statistics, citations, and conclusions. Never list an AI system as an author, and always verify each target journal's specific disclosure policy."}},{"@type":"Question","name":"What should be declared when no grant funded the study?","acceptedAnswer":{"@type":"Answer","text":"State clearly that the research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors, rather than omitting the funding section altogether—most submission systems and checklists expect an explicit declaration."}},{"@type":"Question","name":"Are any manuscript details, author names, or disclosures sent to Gurjas?","acceptedAnswer":{"@type":"Answer","text":"No. Every CRediT role mapping, statement draft, self-check flag, and .txt, .json, or Markdown download runs strictly in your browser with zero outbound requests."}}]}</script>
+</head>
+<body class="tool-page">
+<canvas class="evidence-field" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../../" aria-label="Gurjas Evidence and Policy Analytics — home">
+      <img src="../../assets/gurjas-mark.png" alt="" width="44" height="44">
+      <span class="brand-t">Gurjas<em>Evidence &amp; Policy Analytics</em></span>
+    </a>
+    <button class="nav-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open primary navigation">Menu</button>
+    <nav id="nav" class="site-nav" aria-label="Primary">
+      <ul><li><a href="../../about/">About</a></li><li><a href="../../services/">Services</a></li><li><a href="../../tools/" aria-current="page">Tools</a></li><li><a href="../../knowledge/">Library</a></li><li><a href="../../insights/">Insights</a></li><li><a href="../../contact/" class="nav-cta">Contact</a></li></ul>
+      <div class="nav-trust">
+        <span class="nav-trust-h">Verified externally</span>
+        <a href="https://orcid.org/0000-0003-0337-7885" rel="noopener">ORCID ↗</a>
+        <a href="https://scholar.google.com/citations?user=d8Kd4ywAAAAJ" rel="noopener">Google Scholar ↗</a>
+        <a href="https://researchid.co/jasky786" rel="noopener">ResearchID ↗</a>
+        <a href="https://www.webofscience.com/wos/author/record/IQW-3142-2023" rel="noopener">Web of Science ↗</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CRediT, AI & COI Disclosure Generator","url":"https://gurjas.org/tools/disclosure-statement-builder/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","softwareVersion":"1.0","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@id":"https://gurjas.org/#org"},"description":"Browser-local submission disclosure generator for the 14 NISO/CASRAI CRediT roles, generative AI assistance disclosures, funding and role-of-funder acknowledgements, competing interest statements, and data availability declarations."}</script>
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Free Research Integrity Tool · 100% Browser-Local</span>
+    <h1>CRediT, AI &amp; COI Disclosure Generator</h1>
+    <p class="lede">Assemble transparent manuscript submission disclosures across the 14 NISO/CASRAI CRediT contributor roles, generative AI usage, funding acknowledgements, competing interests, and data availability—with immediate self-checks and copyable exports.</p>
+  </div>
+</div>
+
+<section aria-labelledby="disclosure-workspace-title">
+  <div class="wrap" style="max-width:1040px">
+    <h2 id="disclosure-workspace-title" class="sr-only">Disclosure generator workspace</h2>
+    <aside class="note" style="margin:0 0 2rem;padding:1.4rem 1.6rem;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold)">
+      <h2 style="margin:0 0 .75rem">What this tool can—and cannot—tell you</h2>
+      <p><strong>It formats structured author-declaration drafts locally in your browser.</strong> Zero manuscript titles, author names, grant identifiers, or conflict disclosures leave your browser or reach Gurjas servers.</p>
+      <p style="margin:.65rem 0 0"><strong>Boundary:</strong> Drafting aid only—authors remain solely responsible for disclosing truthfully and must verify each target journal's exact author-guidelines wording, mandatory AI-disclosure placement (title page vs. methods vs. submission form), and institutional COI policy. Review our <a href="../../governance/#ai">AI usage &amp; transparency statement</a> or inspect a target venue in the <a href="../predatory-journal-checker/">Journal Evidence Checker</a>.</p>
+    </aside>
+
+    <div class="card tool-input-surface" style="gap:1.35rem">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:.8rem">
+        <div>
+          <h3 style="margin:0">Configure contributors &amp; submission declarations</h3>
+          <p style="margin:.35rem 0 0;font-size:.92rem;color:var(--muted)">Statements update live as you select roles and declarations. Load an illustrative template or enter your manuscript team below.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:.5rem">
+          <button type="button" class="btn btn-ghost preset-btn" data-preset="empirical" style="min-height:38px;padding:.45rem .85rem;font-size:.7rem">3-Author Empirical (No AI)</button>
+          <button type="button" class="btn btn-ghost preset-btn" data-preset="edited-open" style="min-height:38px;padding:.45rem .85rem;font-size:.7rem">Language-Edited + Zenodo Data</button>
+          <button type="button" class="btn btn-ghost preset-btn" data-preset="funded-single" style="min-height:38px;padding:.45rem .85rem;font-size:.7rem">Funded Study (COI Declared)</button>
+        </div>
+      </div>
+
+      <!-- Context -->
+      <div class="grid g3" style="gap:.9rem">
+        <label style="grid-column:1/-1">Working manuscript title (optional, local export header only)
+          <input id="ms-title" type="text" value="Digital Public Infrastructure and Household Financial Resilience: Evidence from Multi-State Survey Data" placeholder="Optional working title for your submission pack header">
+        </label>
+        <label>CRediT formatting structure
+          <select id="credit-layout">
+            <option value="by-author" selected>Group by Author (Author: Role 1, Role 2)</option>
+            <option value="by-role">Group by Role (Role: Author 1, Author 2)</option>
+          </select>
+        </label>
+        <label>Author name format in statements
+          <select id="name-format">
+            <option value="full" selected>Full names as entered</option>
+            <option value="initials">Initials (e.g. A. K. Verma → A. K. V. / Name initials)</option>
+          </select>
+        </label>
+        <label>Include ORCID links in CRediT output
+          <select id="include-orcid">
+            <option value="no" selected>Names / initials only</option>
+            <option value="yes">Append ORCID when supplied</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- Block A: Authors & CRediT -->
+      <div style="border-top:1px solid var(--line);padding-top:1.15rem">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.75rem;margin-bottom:.75rem">
+          <div>
+            <span class="eyebrow" style="margin-bottom:.25rem">Block A · NISO/CASRAI CRediT Taxonomy (14 Roles)</span>
+            <h4 style="margin:0;font-size:1.05rem;color:var(--navy)">1. Author Roster &amp; Contributor Roles</h4>
+          </div>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <button type="button" id="add-author" class="btn btn-ghost" style="min-height:38px;padding:.4rem .85rem;font-size:.72rem">+ Add author</button>
+            <button type="button" id="clear-roles" class="btn btn-ghost" style="min-height:38px;padding:.4rem .85rem;font-size:.72rem">Clear all role ticks</button>
+          </div>
+        </div>
+
+        <div id="author-list" style="display:grid;gap:.65rem;margin-bottom:1rem"></div>
+
+        <div class="tool-matrix-scroll">
+          <table class="tool-matrix">
+            <thead id="credit-head"></thead>
+            <tbody id="credit-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Block B: Generative AI -->
+      <div style="border-top:1px solid var(--line);padding-top:1.15rem">
+        <span class="eyebrow" style="margin-bottom:.25rem">Block B · Transparent Instrument Use (aligned with Gurjas AI Standard)</span>
+        <h4 style="margin:0 0 .75rem;font-size:1.05rem;color:var(--navy)">2. Generative AI &amp; Tool Assistance</h4>
+        <div class="grid g2" style="gap:.9rem">
+          <label>AI assistance level during manuscript preparation
+            <select id="ai-mode">
+              <option value="none">No generative AI or AI-assisted tools used</option>
+              <option value="language" selected>Language editing, grammar &amp; readability only</option>
+              <option value="code">Code drafting, syntax debugging &amp; formatting support</option>
+              <option value="screening">Literature scanning, translation or structural assistance</option>
+            </select>
+          </label>
+          <label>Tool name(s) &amp; version (when AI used)
+            <input id="ai-tools" type="text" value="Copyediting assistant (grammar &amp; clarity check only)" placeholder="e.g. Grammarly Desktop v14; Python / R lint assistant">
+          </label>
+          <div style="grid-column:1/-1">
+            <label for="ai-scope">Exact scope &amp; manuscript sections affected
+              <input id="ai-scope" type="text" value="Sentence-level grammar and clarity proofreading in the Introduction and Discussion sections after full manuscript drafting." placeholder="Specify sections or scripts; leave blank if no AI was used">
+            </label>
+          </div>
+        </div>
+        <div id="ai-verify-wrap" style="margin-top:.75rem">
+          <label style="display:flex;align-items:flex-start;gap:.55rem;cursor:pointer;font-size:.86rem!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important">
+            <input id="ai-verified" type="checkbox" checked style="margin-top:.2rem">
+            <span>All authors confirm they reviewed and verified all outputs, interpretations, statistics, citations, and factual accuracy, and accept full responsibility for the content of the publication.</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Block C: Funding -->
+      <div style="border-top:1px solid var(--line);padding-top:1.15rem">
+        <span class="eyebrow" style="margin-bottom:.25rem">Block C · Sponsorship &amp; Independence</span>
+        <h4 style="margin:0 0 .75rem;font-size:1.05rem;color:var(--navy)">3. Funding &amp; Grant Acknowledgement</h4>
+        <div class="grid g2" style="gap:.9rem">
+          <label>Funding status
+            <select id="funding-mode">
+              <option value="none" selected>No specific grant or external funding received</option>
+              <option value="funded">Supported by named grant(s) or institutional funding</option>
+            </select>
+          </label>
+          <label>Funder &amp; grant identifier(s) (if funded)
+            <input id="funding-details" type="text" placeholder="e.g. Indian Council of Social Science Research (Grant No. ...)" disabled>
+          </label>
+          <div style="grid-column:1/-1">
+            <label for="funder-role">Role of funder statement (if funded)
+              <input id="funder-role" type="text" value="The funder had no role in study design, data collection and analysis, decision to publish, or preparation of the manuscript." placeholder="Describe funder involvement or confirm editorial independence" disabled>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Block D: COI, Ethics & Data Availability -->
+      <div style="border-top:1px solid var(--line);padding-top:1.15rem">
+        <span class="eyebrow" style="margin-bottom:.25rem">Block D · Competing Interests, Ethics &amp; Reproducibility</span>
+        <h4 style="margin:0 0 .75rem;font-size:1.05rem;color:var(--navy)">4. Conflict of Interest, Ethics &amp; Data Availability</h4>
+        <div class="grid g2" style="gap:.9rem">
+          <label>Competing / conflict of interest declaration
+            <select id="coi-mode">
+              <option value="none" selected>No competing interests declared by any author</option>
+              <option value="declared">Declare specific financial or non-financial interests</option>
+            </select>
+          </label>
+          <label>Competing interest details (when declared)
+            <input id="coi-details" type="text" placeholder="Specify author initials, organisation, and nature of interest" disabled>
+          </label>
+          <label>Ethics approval / human participants note
+            <select id="ethics-mode">
+              <option value="secondary" selected>Secondary / public aggregate data (no human-subject intervention)</option>
+              <option value="approved">Approved by Institutional Ethics Committee / IRB</option>
+              <option value="omit">Omit separate ethics statement</option>
+            </select>
+          </label>
+          <label>Ethics committee name &amp; protocol ID (if IRB approved)
+            <input id="ethics-details" type="text" placeholder="e.g. Institutional Ethics Committee, Ref. IEC/2026/014" disabled>
+          </label>
+          <label>Data &amp; replication code availability
+            <select id="data-mode">
+              <option value="public-repo" selected>Deposited in open public repository (DOI / URL)</option>
+              <option value="published">Included in the article and supplementary files</option>
+              <option value="upon-request">Available upon reasonable request (with reason)</option>
+              <option value="restricted">Restricted third-party / licensed access</option>
+            </select>
+          </label>
+          <label>Repository / DOI / Access detail
+            <input id="data-details" type="text" value="Zenodo repository (https://doi.org/10.5281/zenodo.XXXXXXX, CC BY 4.0)" placeholder="e.g. Zenodo DOI URL or custodian access procedure">
+          </label>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:.75rem;align-items:center">
+        <button type="button" id="generate-pack" class="btn btn-solid">Generate &amp; verify disclosure pack</button>
+        <button type="button" id="reset-all" class="btn btn-ghost">Reset to default scaffold</button>
+      </div>
+    </div>
+
+    <div id="out" data-tool-result>
+      <div class="grid g3" style="margin-bottom:1.5rem">
+        <div class="stat"><b id="kpi-authors">—</b><span id="kpi-authors-note">Contributors &amp; role assignments</span></div>
+        <div class="stat"><b id="kpi-ai">—</b><span id="kpi-ai-note">Generative AI disclosure mode</span></div>
+        <div class="stat"><b id="kpi-checks">—</b><span id="kpi-checks-note">Submission self-check status</span></div>
+      </div>
+
+      <div class="card" style="margin-bottom:1.5rem">
+        <div>
+          <span class="eyebrow" style="margin-bottom:.35rem">Automated consistency &amp; completeness prompts</span>
+          <h3 style="margin:0">Pre-Submission Self-Check</h3>
+        </div>
+        <ul id="selfcheck-list" style="list-style:none;padding:0;margin:0;display:grid;gap:.7rem"></ul>
+      </div>
+
+      <div class="card" style="gap:1.15rem">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.75rem">
+          <div>
+            <span class="eyebrow" style="margin-bottom:.35rem">Individual &amp; combined manuscript statements</span>
+            <h3 style="margin:0">Journal-Ready Disclosure Statements</h3>
+          </div>
+          <span id="copy-status" class="tool-copy-status" role="status" aria-live="polite"></span>
+        </div>
+
+        <article style="padding:1rem 1.15rem;border:1px solid var(--line);border-left:3px solid var(--navy);border-radius:6px;background:var(--paper)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.45rem">
+            <strong style="font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--navy)">1. CRediT Author Contribution Statement</strong>
+            <button type="button" class="btn btn-ghost copy-part" data-part="credit" style="min-height:34px;padding:.35rem .8rem;font-size:.68rem">Copy CRediT</button>
+          </div>
+          <p id="out-credit" style="margin:0;font-size:.96rem;line-height:1.68;overflow-wrap:anywhere"></p>
+        </article>
+
+        <article style="padding:1rem 1.15rem;border:1px solid var(--line);border-left:3px solid var(--navy);border-radius:6px;background:var(--paper)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.45rem">
+            <strong style="font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--navy)">2. Generative AI &amp; Tool Assistance Disclosure</strong>
+            <button type="button" class="btn btn-ghost copy-part" data-part="ai" style="min-height:34px;padding:.35rem .8rem;font-size:.68rem">Copy AI statement</button>
+          </div>
+          <p id="out-ai" style="margin:0;font-size:.96rem;line-height:1.68;overflow-wrap:anywhere"></p>
+        </article>
+
+        <article style="padding:1rem 1.15rem;border:1px solid var(--line);border-left:3px solid var(--navy);border-radius:6px;background:var(--paper)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.45rem">
+            <strong style="font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--navy)">3. Funding &amp; Role of Funder Acknowledgement</strong>
+            <button type="button" class="btn btn-ghost copy-part" data-part="funding" style="min-height:34px;padding:.35rem .8rem;font-size:.68rem">Copy funding</button>
+          </div>
+          <p id="out-funding" style="margin:0;font-size:.96rem;line-height:1.68;overflow-wrap:anywhere"></p>
+        </article>
+
+        <article style="padding:1rem 1.15rem;border:1px solid var(--line);border-left:3px solid var(--navy);border-radius:6px;background:var(--paper)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.45rem">
+            <strong style="font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--navy)">4. Competing Interests, Ethics &amp; Data Availability</strong>
+            <button type="button" class="btn btn-ghost copy-part" data-part="coi" style="min-height:34px;padding:.35rem .8rem;font-size:.68rem">Copy COI &amp; Data</button>
+          </div>
+          <p id="out-coi" style="margin:0;font-size:.96rem;line-height:1.68;overflow-wrap:anywhere;white-space:pre-line"></p>
+        </article>
+
+        <div style="border-top:1px solid var(--line);padding-top:1rem">
+          <span class="eyebrow" style="margin-bottom:.35rem">Complete Title-Page / Submission Pack</span>
+          <pre id="out-full-pack"></pre>
+        </div>
+
+        <div class="tool-actions">
+          <button type="button" id="copy-pack" class="btn btn-solid">Copy full submission pack</button>
+          <button type="button" id="download-txt" class="btn btn-ghost">Download .txt</button>
+          <button type="button" id="download-json" class="btn btn-ghost">Download .json</button>
+          <button type="button" id="download-audit" class="btn btn-ghost">Download audit record (.md + .json)</button>
+          <button type="button" id="print-pack" class="btn btn-ghost" onclick="window.print()">Print disclosure pack</button>
+        </div>
+        <p id="export-status" role="status" aria-live="polite" style="margin:0;font-size:.85rem;color:var(--muted)"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band-cream" aria-labelledby="disclosure-guide-title">
+  <div class="wrap" style="max-width:1040px">
+    <div class="section-h">
+      <span class="eyebrow">Publication Ethics &amp; Standards</span>
+      <h2 id="disclosure-guide-title">CRediT taxonomy &amp; transparent declaration guide</h2>
+      <p class="lede">Method version 1.0 · reviewed 29 November 2026. Aligned with ANSI/NISO Z39.104-2022 CRediT roles and human-controlled AI disclosure principles.</p>
+    </div>
+
+    <div class="prose">
+      <p>Clear submission disclosures reduce editorial queries and protect institutional integrity audits. Assign every named co-author at least one substantive CRediT role, separate external grant sponsorship from editorial control, state competing financial or advisory relationships plainly, and name any AI language or coding tools strictly alongside the scope of human verification.</p>
+      <p>Notice that journals vary in exact headings and placement: some require a dedicated <em>Declaration of Generative AI and AI-assisted technologies in the writing process</em> immediately before the Reference list, while others collect CRediT roles through structured submission-system checkboxes. Always review the target journal's current <em>Instructions for Authors</em> prior to uploading.</p>
+    </div>
+
+    <div style="margin-top:2rem">
+      <details class="faq">
+        <summary>What are the 14 NISO/CASRAI CRediT contributor roles?</summary>
+        <p>The ANSI/NISO Z39.104-2022 CRediT taxonomy defines 14 standard roles: Conceptualization, Data curation, Formal analysis, Funding acquisition, Investigation, Methodology, Project administration, Resources, Software, Supervision, Validation, Visualization, Writing – original draft, and Writing – review &amp; editing.</p>
+      </details>
+      <details class="faq">
+        <summary>How should generative AI and language tools be disclosed?</summary>
+        <p>Disclose the tool name, version, and exact scope (for example grammar copyediting or code refactoring) while explicitly stating human verification of arguments, statistics, citations, and conclusions. Never list an AI system as an author, and always verify each target journal's specific disclosure policy.</p>
+      </details>
+      <details class="faq">
+        <summary>What should be declared when no grant funded the study?</summary>
+        <p>State clearly that the research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors, rather than omitting the funding section altogether—most submission systems and checklists expect an explicit declaration.</p>
+      </details>
+      <details class="faq">
+        <summary>Are any manuscript details, author names, or disclosures sent to Gurjas?</summary>
+        <p>No. Every CRediT role mapping, statement draft, self-check flag, and <code>.txt</code>, <code>.json</code>, or Markdown download runs strictly in your browser with zero outbound requests.</p>
+      </details>
+    </div>
+
+    <p class="note" style="margin-top:2rem">Before uploading your manuscript, verify journal indexing in the <a href="../predatory-journal-checker/">Journal Evidence Checker</a>, check reference DOIs in the <a href="../reference-integrity-checker/">Reference &amp; DOI Integrity Checker</a>, or <a href="../../contact/">request a pre-submission integrity review</a>.</p>
+  </div>
+</section>
+
+<script src="../../assets/tool-export.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var CREDIT_ROLES = [
+    { id: "conceptualization", name: "Conceptualization", tip: "Ideas; formulation or evolution of overarching research goals and aims" },
+    { id: "data-curation", name: "Data curation", tip: "Management activities to annotate, scrub and maintain research data" },
+    { id: "formal-analysis", name: "Formal analysis", tip: "Application of statistical, mathematical or computational techniques" },
+    { id: "funding-acquisition", name: "Funding acquisition", tip: "Acquisition of the financial support for the project leading to publication" },
+    { id: "investigation", name: "Investigation", tip: "Conducting a research and investigation process, data/evidence collection" },
+    { id: "methodology", name: "Methodology", tip: "Development or design of methodology; creation of models" },
+    { id: "project-administration", name: "Project administration", tip: "Management and coordination responsibility for research planning and execution" },
+    { id: "resources", name: "Resources", tip: "Provision of study materials, instrumentation, computing resources or datasets" },
+    { id: "software", name: "Software", tip: "Programming, software development; designing code and testing algorithms" },
+    { id: "supervision", name: "Supervision", tip: "Oversight and leadership responsibility for research planning and execution" },
+    { id: "validation", name: "Validation", tip: "Verification of overall replication/reproducibility of results and outputs" },
+    { id: "visualization", name: "Visualization", tip: "Preparation, creation and presentation of published data/figures" },
+    { id: "writing-original", name: "Writing \u2013 original draft", tip: "Preparation, creation and presentation of the initial manuscript draft" },
+    { id: "writing-review", name: "Writing \u2013 review & editing", tip: "Critical review, commentary or revision across pre- or post-publication stages" }
+  ];
+
+  var PRESETS = {
+    empirical: {
+      title: "Digital Public Infrastructure and Household Financial Resilience: Evidence from Multi-State Survey Data",
+      authors: [
+        { name: "Ananya Verma", orcid: "0000-0002-1825-0097", roles: ["conceptualization", "methodology", "formal-analysis", "data-curation", "writing-original"] },
+        { name: "Rohan Deshmukh", orcid: "", roles: ["investigation", "validation", "software", "visualization", "writing-review"] },
+        { name: "Kavita Nair", orcid: "", roles: ["supervision", "resources", "project-administration", "writing-review"] }
+      ],
+      aiMode: "none",
+      aiTools: "",
+      aiScope: "",
+      aiVerified: true,
+      fundingMode: "none",
+      fundingDetails: "",
+      funderRole: "The funder had no role in study design, data collection and analysis, decision to publish, or preparation of the manuscript.",
+      coiMode: "none",
+      coiDetails: "",
+      ethicsMode: "secondary",
+      ethicsDetails: "",
+      dataMode: "public-repo",
+      dataDetails: "Zenodo repository (https://doi.org/10.5281/zenodo.XXXXXXX, CC BY 4.0)"
+    },
+    "edited-open": {
+      title: "Methodological Triangulation in Urban Slum Financial Inclusion Surveys",
+      authors: [
+        { name: "Gurpreet Kaur", orcid: "", roles: ["conceptualization", "project-administration", "investigation", "writing-original", "writing-review"] },
+        { name: "Jaskirat Singh", orcid: "0000-0003-0337-7885", roles: ["methodology", "formal-analysis", "validation", "software", "visualization", "writing-review"] }
+      ],
+      aiMode: "language",
+      aiTools: "Grammar & style proofing tool (sentence-level clarity only)",
+      aiScope: "Copyediting grammar and transitions in the Discussion section after substantive drafting was completed.",
+      aiVerified: true,
+      fundingMode: "none",
+      fundingDetails: "",
+      funderRole: "The funder had no role in study design, data collection and analysis, decision to publish, or preparation of the manuscript.",
+      coiMode: "none",
+      coiDetails: "",
+      ethicsMode: "secondary",
+      ethicsDetails: "",
+      dataMode: "public-repo",
+      dataDetails: "Zenodo open deposit (https://doi.org/10.5281/zenodo.20932393, CC BY 4.0)"
+    },
+    "funded-single": {
+      title: "Institutional Accreditation Readiness and Publication Integrity in Higher Education",
+      authors: [
+        { name: "Meera Subramanian", orcid: "", roles: ["conceptualization", "methodology", "funding-acquisition", "investigation", "formal-analysis", "data-curation", "validation", "visualization", "writing-original", "writing-review"] }
+      ],
+      aiMode: "code",
+      aiTools: "R / Python syntax refactoring assistant",
+      aiScope: "Assisted in formatting plotting helper scripts for summary charts; all statistical calculations and data checks were written and audited manually.",
+      aiVerified: true,
+      fundingMode: "funded",
+      fundingDetails: "Indian Council of Social Science Research (Grant No. ICSSR-MRP-2026-XXXX)",
+      funderRole: "The funder had no role in study design, data collection and analysis, decision to publish, or preparation of the manuscript.",
+      coiMode: "declared",
+      coiDetails: "M.S. served as an unpaid guest speaker at an institutional workshop hosted by one participating university in 2025; no financial compensation or editorial influence was involved.",
+      ethicsMode: "approved",
+      ethicsDetails: "Institutional Ethics Committee, Protocol Ref. IEC/2026/018",
+      dataMode: "upon-request",
+      dataDetails: "De-identified institutional audit counts are available from the corresponding author upon reasonable academic request due to confidentiality agreements."
+    }
+  };
+
+  var state = {
+    authors: []
+  };
+
+  var msTitleEl = document.getElementById("ms-title");
+  var creditLayoutEl = document.getElementById("credit-layout");
+  var nameFormatEl = document.getElementById("name-format");
+  var includeOrcidEl = document.getElementById("include-orcid");
+  var authorListEl = document.getElementById("author-list");
+  var creditHeadEl = document.getElementById("credit-head");
+  var creditBodyEl = document.getElementById("credit-body");
+
+  var aiModeEl = document.getElementById("ai-mode");
+  var aiToolsEl = document.getElementById("ai-tools");
+  var aiScopeEl = document.getElementById("ai-scope");
+  var aiVerifiedEl = document.getElementById("ai-verified");
+  var aiVerifyWrapEl = document.getElementById("ai-verify-wrap");
+
+  var fundingModeEl = document.getElementById("funding-mode");
+  var fundingDetailsEl = document.getElementById("funding-details");
+  var funderRoleEl = document.getElementById("funder-role");
+
+  var coiModeEl = document.getElementById("coi-mode");
+  var coiDetailsEl = document.getElementById("coi-details");
+  var ethicsModeEl = document.getElementById("ethics-mode");
+  var ethicsDetailsEl = document.getElementById("ethics-details");
+  var dataModeEl = document.getElementById("data-mode");
+  var dataDetailsEl = document.getElementById("data-details");
+
+  var outEl = document.getElementById("out");
+  var kpiAuthorsEl = document.getElementById("kpi-authors");
+  var kpiAuthorsNoteEl = document.getElementById("kpi-authors-note");
+  var kpiAiEl = document.getElementById("kpi-ai");
+  var kpiAiNoteEl = document.getElementById("kpi-ai-note");
+  var kpiChecksEl = document.getElementById("kpi-checks");
+  var kpiChecksNoteEl = document.getElementById("kpi-checks-note");
+  var selfcheckListEl = document.getElementById("selfcheck-list");
+  var outCreditEl = document.getElementById("out-credit");
+  var outAiEl = document.getElementById("out-ai");
+  var outFundingEl = document.getElementById("out-funding");
+  var outCoiEl = document.getElementById("out-coi");
+  var outFullPackEl = document.getElementById("out-full-pack");
+  var copyStatusEl = document.getElementById("copy-status");
+  var exportStatusEl = document.getElementById("export-status");
+
+  var latestOutput = null;
+
+  function esc(str) {
+    var s = document.createElement("span");
+    s.textContent = str == null ? "" : String(str);
+    return s.innerHTML;
+  }
+
+  function toInitials(fullName) {
+    var parts = String(fullName || "").trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return "Unnamed Author";
+    return parts.map(function (p) { return p.charAt(0).toUpperCase() + "."; }).join(" ");
+  }
+
+  function authorDisplay(a) {
+    var raw = (a.name || "").trim() || "Unnamed Author";
+    var base = nameFormatEl.value === "initials" ? toInitials(raw) : raw;
+    if (includeOrcidEl.value === "yes" && (a.orcid || "").trim()) {
+      return base + " (ORCID: " + a.orcid.trim() + ")";
+    }
+    return base;
+  }
+
+  function syncConditionalInputs() {
+    var aiDisabled = aiModeEl.value === "none";
+    aiToolsEl.disabled = aiDisabled;
+    aiScopeEl.disabled = aiDisabled;
+    aiVerifyWrapEl.style.opacity = aiDisabled ? ".55" : "1";
+
+    var notFunded = fundingModeEl.value === "none";
+    fundingDetailsEl.disabled = notFunded;
+    funderRoleEl.disabled = notFunded;
+
+    coiDetailsEl.disabled = coiModeEl.value === "none";
+    ethicsDetailsEl.disabled = ethicsModeEl.value !== "approved";
+    dataDetailsEl.disabled = dataModeEl.value === "published";
+  }
+
+  function renderAuthorRoster() {
+    authorListEl.innerHTML = state.authors.map(function (a, idx) {
+      return '<div style="display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;padding:.65rem .8rem;border:1px solid var(--line);border-radius:6px;background:var(--paper)">' +
+        '<span style="font-family:var(--mono);font-size:.74rem;color:var(--gold-d);min-width:2.5rem">A' + (idx + 1) + "</span>" +
+        '<div style="flex:2;min-width:190px"><input type="text" class="author-name-inp" data-idx="' + idx + '" value="' + esc(a.name) + '" placeholder="Author ' + (idx + 1) + ' full name" aria-label="Author ' + (idx + 1) + ' full name" style="margin-top:0!important;min-height:40px;padding:.45rem .65rem!important"></div>' +
+        '<div style="flex:1;min-width:170px"><input type="text" class="author-orcid-inp" data-idx="' + idx + '" value="' + esc(a.orcid || "") + '" placeholder="Optional ORCID (0000-...)" aria-label="Author ' + (idx + 1) + ' ORCID" style="margin-top:0!important;min-height:40px;padding:.45rem .65rem!important"></div>' +
+        (state.authors.length > 1 ? '<button type="button" class="btn btn-ghost remove-author" data-idx="' + idx + '" style="min-height:40px;padding:.4rem .8rem;font-size:.7rem" aria-label="Remove Author ' + (idx + 1) + '">Remove</button>' : "") +
+        "</div>";
+    }).join("");
+  }
+
+  function renderCreditMatrix() {
+    var headHtml = '<tr><th scope="col" style="min-width:210px">CRediT Role (NISO Z39.104-2022)</th>';
+    state.authors.forEach(function (a, idx) {
+      var shortLabel = (a.name || "").trim() || ("Author " + (idx + 1));
+      headHtml += '<th scope="col" style="text-align:center;min-width:110px;white-space:normal">A' + (idx + 1) + ": " + esc(shortLabel) + "</th>";
+    });
+    headHtml += "</tr>";
+    creditHeadEl.innerHTML = headHtml;
+
+    creditBodyEl.innerHTML = CREDIT_ROLES.map(function (role) {
+      var rowHtml = '<th scope="row" style="background:var(--cream)!important;color:var(--navy)!important;text-transform:none;font-family:var(--sans);font-size:.86rem;letter-spacing:0;white-space:normal">' +
+        esc(role.name) +
+        '<span style="display:block;font-weight:400;font-size:.75rem;color:var(--muted);line-height:1.35;margin-top:.15rem">' + esc(role.tip) + "</span></th>";
+      state.authors.forEach(function (a, idx) {
+        var checked = a.roles.indexOf(role.id) !== -1;
+        var aLabel = (a.name || "").trim() || ("Author " + (idx + 1));
+        rowHtml += '<td style="text-align:center;vertical-align:middle">' +
+          '<input type="checkbox" class="role-cb" data-idx="' + idx + '" data-role="' + esc(role.id) + '" ' +
+          (checked ? "checked " : "") +
+          'aria-label="' + esc(role.name + " for " + aLabel) + '" style="width:1.15rem;height:1.15rem;cursor:pointer"></td>';
+      });
+      return "<tr>" + rowHtml + "</tr>";
+    }).join("");
+  }
+
+  function buildStatements() {
+    syncConditionalInputs();
+
+    // 1. CRediT statement
+    var creditText = "";
+    var totalAssignments = 0;
+    var unassignedAuthors = [];
+
+    if (creditLayoutEl.value === "by-author") {
+      var authorLines = [];
+      state.authors.forEach(function (a) {
+        var roleNames = CREDIT_ROLES.filter(function (r) { return a.roles.indexOf(r.id) !== -1; }).map(function (r) { return r.name; });
+        totalAssignments += roleNames.length;
+        if (!roleNames.length) {
+          unassignedAuthors.push((a.name || "").trim() || "Unnamed Author");
+        } else {
+          authorLines.push(authorDisplay(a) + ": " + roleNames.join(", ") + ".");
+        }
+      });
+      creditText = authorLines.length ? authorLines.join(" ") : "No CRediT roles have been selected yet.";
+    } else {
+      var roleLines = [];
+      var authorCounts = state.authors.map(function (a) { return a.roles.length; });
+      authorCounts.forEach(function (cnt, idx) {
+        totalAssignments += cnt;
+        if (cnt === 0) unassignedAuthors.push((state.authors[idx].name || "").trim() || ("Author " + (idx + 1)));
+      });
+      CREDIT_ROLES.forEach(function (r) {
+        var assignedNames = state.authors.filter(function (a) { return a.roles.indexOf(r.id) !== -1; }).map(authorDisplay);
+        if (assignedNames.length) {
+          roleLines.push(r.name + ": " + assignedNames.join(", ") + ".");
+        }
+      });
+      creditText = roleLines.length ? roleLines.join(" ") : "No CRediT roles have been selected yet.";
+    }
+
+    // 2. AI Statement
+    var aiMode = aiModeEl.value;
+    var aiTools = aiToolsEl.value.trim();
+    var aiScope = aiScopeEl.value.trim();
+    var aiVerified = aiVerifiedEl.checked;
+    var aiText = "";
+    if (aiMode === "none") {
+      aiText = "The authors declare that no generative artificial-intelligence (AI) or AI-assisted technologies were used in analysing data, generating references, or writing this manuscript.";
+    } else {
+      var modeClause = {
+        language: "for language editing, grammar refinement, and readability checking",
+        code: "as a technical instrument for software syntax debugging and formatting assistance",
+        screening: "for initial literature scanning, translation support, or structural outlining"
+      }[aiMode] || "during preparation of this manuscript";
+      var toolDesc = aiTools ? " (" + aiTools + ")" : "";
+      var scopeClause = aiScope ? " Specifically, tool usage was limited to: " + aiScope.replace(/[.]+$/, "") + "." : "";
+      var verifyClause = aiVerified
+        ? " After using this tool, the human authors independently audited and verified all arguments, statistical analyses, citations, and text, and take full responsibility for the published work."
+        : " [Verification confirmation pending: human authors must verify all outputs, statistics, and citations before submission.]";
+      aiText = "During the preparation of this work, the authors used AI-assisted tooling" + toolDesc + " " + modeClause + "." + scopeClause + " No generative AI system was used to fabricate data, invent citations, or replace independent scholarly judgement." + verifyClause;
+    }
+
+    // 3. Funding Statement
+    var fundingMode = fundingModeEl.value;
+    var fundingDetails = fundingDetailsEl.value.trim();
+    var funderRole = funderRoleEl.value.trim();
+    var fundingText = "";
+    if (fundingMode === "none") {
+      fundingText = "This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.";
+    } else {
+      var grantLine = fundingDetails
+        ? "This work was supported by " + fundingDetails.replace(/[.]+$/, "") + "."
+        : "This work received external research funding [insert funding agency name and grant identifier].";
+      var roleLine = funderRole ? " " + funderRole.replace(/[.]+$/, "") + "." : "";
+      fundingText = grantLine + roleLine;
+    }
+
+    // 4. COI, Ethics & Data
+    var coiMode = coiModeEl.value;
+    var coiDetails = coiDetailsEl.value.trim();
+    var coiLine = coiMode === "none"
+      ? "Competing interests: The authors declare that they have no known competing financial interests or personal relationships that could appear to influence the work reported in this paper."
+      : "Competing interests: " + (coiDetails ? coiDetails.replace(/[.]+$/, "") + "." : "[Insert competing financial, institutional, or advisory interest details].");
+
+    var ethicsLine = "";
+    if (ethicsModeEl.value === "secondary") {
+      ethicsLine = "Ethics approval: This study relies exclusively on publicly available or secondary aggregate sources and did not involve human-participant intervention.";
+    } else if (ethicsModeEl.value === "approved") {
+      var ed = ethicsDetailsEl.value.trim();
+      ethicsLine = "Ethics approval: Ethical clearance was granted by " + (ed ? ed.replace(/[.]+$/, "") + "." : "[insert Ethics Committee / IRB name and protocol number].");
+    }
+
+    var dataLine = "";
+    var dataDetails = dataDetailsEl.value.trim();
+    if (dataModeEl.value === "public-repo") {
+      dataLine = "Data availability: Replication data and analysis materials are deposited at " + (dataDetails ? dataDetails.replace(/[.]+$/, "") + "." : "[insert public repository name, persistent DOI/URL, and licence].");
+    } else if (dataModeEl.value === "published") {
+      dataLine = "Data availability: All relevant data supporting the findings are contained within the manuscript and its supporting files.";
+    } else if (dataModeEl.value === "upon-request") {
+      dataLine = "Data availability: " + (dataDetails ? dataDetails.replace(/[.]+$/, "") + "." : "De-identified data and code are available from the corresponding author upon reasonable request.");
+    } else {
+      dataLine = "Data availability: " + (dataDetails ? dataDetails.replace(/[.]+$/, "") + "." : "The data analysed in this study are subject to third-party access restrictions [specify data custodian and access procedure].");
+    }
+
+    var coiDataCombined = [coiLine, ethicsLine, dataLine].filter(Boolean).join("\n");
+
+    // Self-checks
+    var checks = [];
+    if (unassignedAuthors.length) {
+      checks.push({
+        level: "flag",
+        badge: "Missing CRediT roles",
+        text: "Listed contributor(s) with 0 CRediT roles: " + unassignedAuthors.join(", ") + ". Assign substantive roles or move non-author assistance to Acknowledgements."
+      });
+    } else {
+      checks.push({
+        level: "pass",
+        badge: "CRediT complete",
+        text: "All " + state.authors.length + " listed author" + (state.authors.length === 1 ? "" : "s") + " hold documented CRediT role assignments (" + totalAssignments + " total)."
+      });
+    }
+
+    if (aiMode !== "none") {
+      if (!aiVerified) {
+        checks.push({
+          level: "flag",
+          badge: "Verification required",
+          text: "AI assistance is selected without confirming human author verification of outputs, statistics, and citations."
+        });
+      } else if (!aiTools || !aiScope) {
+        checks.push({
+          level: "warn",
+          badge: "Detail AI scope",
+          text: "Specify both the exact AI tool/version and the manuscript sections assisted before uploading."
+        });
+      } else {
+        checks.push({
+          level: "pass",
+          badge: "AI disclosed",
+          text: "AI tool name, limited scope, and human verification responsibility are explicitly documented."
+        });
+      }
+    } else {
+      checks.push({
+        level: "pass",
+        badge: "AI none declared",
+        text: "Explicit declaration confirms no generative AI tools were used."
+      });
+    }
+
+    if (fundingMode === "funded" && !fundingDetails) {
+      checks.push({
+        level: "warn",
+        badge: "Grant ID needed",
+        text: "Funded status selected, but agency name / grant number field is empty."
+      });
+    } else {
+      checks.push({
+        level: "pass",
+        badge: "Funding stated",
+        text: fundingMode === "none" ? "No-grant statement formatted." : "Named funder and role-of-funder wording prepared."
+      });
+    }
+
+    if ((coiMode === "declared" && !coiDetails) || (dataModeEl.value === "public-repo" && /XXXX/i.test(dataDetails)) || (dataModeEl.value !== "published" && !dataDetails)) {
+      checks.push({
+        level: "warn",
+        badge: "Replace placeholder",
+        text: "Replace placeholder DOIs (e.g. XXXXXXX) or blank COI/repository fields with your exact final submission details."
+      });
+    } else {
+      checks.push({
+        level: "pass",
+        badge: "COI & Data ready",
+        text: "Competing interests and data-availability fields contain specific text."
+      });
+    }
+
+    var warnOrFlagCount = checks.filter(function (c) { return c.level !== "pass"; }).length;
+    var titleHeader = (msTitleEl.value || "").trim();
+    var fullPackParts = [];
+    if (titleHeader) fullPackParts.push("MANUSCRIPT: " + titleHeader);
+    fullPackParts.push(
+      "CRediT AUTHOR CONTRIBUTION STATEMENT\n" + creditText,
+      "GENERATIVE AI & TOOL ASSISTANCE DISCLOSURE\n" + aiText,
+      "FUNDING ACKNOWLEDGEMENT\n" + fundingText,
+      "COMPETING INTERESTS, ETHICS & DATA AVAILABILITY\n" + coiDataCombined
+    );
+    var fullPack = fullPackParts.join("\n\n");
+
+    latestOutput = {
+      title: titleHeader,
+      authors: state.authors,
+      creditText: creditText,
+      aiText: aiText,
+      fundingText: fundingText,
+      coiDataCombined: coiDataCombined,
+      fullPack: fullPack,
+      checks: checks
+    };
+
+    kpiAuthorsEl.textContent = state.authors.length + " / " + totalAssignments;
+    kpiAuthorsNoteEl.textContent = "Authors listed / total CRediT role assignments";
+    kpiAiEl.textContent = aiMode === "none" ? "None declared" : (aiMode === "language" ? "Language edit" : (aiMode === "code" ? "Code/format" : "Workflow assist"));
+    kpiAiNoteEl.textContent = aiMode === "none" ? "Zero AI assistance reported" : (aiVerified ? "Human verification confirmed" : "Verification box unchecked");
+    kpiChecksEl.textContent = warnOrFlagCount === 0 ? "All aligned" : (warnOrFlagCount + " check" + (warnOrFlagCount === 1 ? "" : "s"));
+    kpiChecksNoteEl.textContent = warnOrFlagCount === 0 ? "No missing fields or placeholders detected" : "Review flagged prompts below before uploading";
+
+    selfcheckListEl.innerHTML = checks.map(function (c) {
+      return '<li style="display:flex;flex-wrap:wrap;align-items:baseline;gap:.75rem;padding:.75rem .9rem;border:1px solid var(--line);border-radius:6px;background:var(--paper)">' +
+        '<span class="tool-badge tool-badge--' + esc(c.level) + '">' + esc(c.badge) + "</span>" +
+        '<span style="flex:1;min-width:220px;font-size:.93rem;line-height:1.55">' + esc(c.text) + "</span>" +
+        "</li>";
+    }).join("");
+
+    outCreditEl.textContent = creditText;
+    outAiEl.textContent = aiText;
+    outFundingEl.textContent = fundingText;
+    outCoiEl.textContent = coiDataCombined;
+    outFullPackEl.textContent = fullPack;
+  }
+
+  function applyPreset(key) {
+    var p = PRESETS[key];
+    if (!p) return;
+    msTitleEl.value = p.title;
+    state.authors = p.authors.map(function (a) {
+      return { name: a.name, orcid: a.orcid || "", roles: a.roles.slice() };
+    });
+    aiModeEl.value = p.aiMode;
+    aiToolsEl.value = p.aiTools;
+    aiScopeEl.value = p.aiScope;
+    aiVerifiedEl.checked = !!p.aiVerified;
+    fundingModeEl.value = p.fundingMode;
+    fundingDetailsEl.value = p.fundingDetails;
+    funderRoleEl.value = p.funderRole;
+    coiModeEl.value = p.coiMode;
+    coiDetailsEl.value = p.coiDetails;
+    ethicsModeEl.value = p.ethicsMode;
+    ethicsDetailsEl.value = p.ethicsDetails;
+    dataModeEl.value = p.dataMode;
+    dataDetailsEl.value = p.dataDetails;
+
+    renderAuthorRoster();
+    renderCreditMatrix();
+    buildStatements();
+    exportStatusEl.textContent = "Loaded illustrative preset locally. Edit author names, roles, and IDs before submission.";
+  }
+
+  function copyWithFeedback(text, label) {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+      copyStatusEl.textContent = "Clipboard unavailable; copy directly from the statement block.";
+      return;
+    }
+    navigator.clipboard.writeText(text).then(function () {
+      copyStatusEl.textContent = "Copied " + label + ".";
+      setTimeout(function () { copyStatusEl.textContent = ""; }, 2400);
+    }, function () {
+      copyStatusEl.textContent = "Clipboard permission declined; select and copy manually.";
+    });
+  }
+
+  function downloadFile(filename, mime, content) {
+    var blob = new Blob([content], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  // Event delegation for dynamic author roster and CRediT matrix
+  authorListEl.addEventListener("input", function (e) {
+    var t = e.target;
+    var idx = parseInt(t.getAttribute("data-idx"), 10);
+    if (isNaN(idx) || !state.authors[idx]) return;
+    if (t.classList.contains("author-name-inp")) {
+      state.authors[idx].name = t.value;
+      var ths = creditHeadEl.querySelectorAll("th");
+      if (ths[idx + 1]) {
+        ths[idx + 1].textContent = "A" + (idx + 1) + ": " + (t.value.trim() || ("Author " + (idx + 1)));
+      }
+      buildStatements();
+    } else if (t.classList.contains("author-orcid-inp")) {
+      state.authors[idx].orcid = t.value;
+      buildStatements();
+    }
+  });
+
+  authorListEl.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest(".remove-author") : null;
+    if (!btn || state.authors.length <= 1) return;
+    var idx = parseInt(btn.getAttribute("data-idx"), 10);
+    if (!isNaN(idx)) {
+      state.authors.splice(idx, 1);
+      renderAuthorRoster();
+      renderCreditMatrix();
+      buildStatements();
+    }
+  });
+
+  creditBodyEl.addEventListener("change", function (e) {
+    var cb = e.target;
+    if (!cb.classList.contains("role-cb")) return;
+    var idx = parseInt(cb.getAttribute("data-idx"), 10);
+    var roleId = cb.getAttribute("data-role");
+    var author = state.authors[idx];
+    if (!author || !roleId) return;
+    var pos = author.roles.indexOf(roleId);
+    if (cb.checked && pos === -1) author.roles.push(roleId);
+    if (!cb.checked && pos !== -1) author.roles.splice(pos, 1);
+    buildStatements();
+  });
+
+  document.getElementById("add-author").addEventListener("click", function () {
+    if (state.authors.length >= 12) {
+      exportStatusEl.textContent = "Maximum of 12 authors supported in the visual matrix.";
+      return;
+    }
+    state.authors.push({ name: "Author " + (state.authors.length + 1), orcid: "", roles: ["writing-review"] });
+    renderAuthorRoster();
+    renderCreditMatrix();
+    buildStatements();
+  });
+
+  document.getElementById("clear-roles").addEventListener("click", function () {
+    state.authors.forEach(function (a) { a.roles = []; });
+    renderCreditMatrix();
+    buildStatements();
+  });
+
+  Array.prototype.slice.call(document.querySelectorAll(".preset-btn")).forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      applyPreset(btn.getAttribute("data-preset"));
+    });
+  });
+
+  [
+    msTitleEl, creditLayoutEl, nameFormatEl, includeOrcidEl,
+    aiModeEl, aiToolsEl, aiScopeEl, aiVerifiedEl,
+    fundingModeEl, fundingDetailsEl, funderRoleEl,
+    coiModeEl, coiDetailsEl, ethicsModeEl, ethicsDetailsEl,
+    dataModeEl, dataDetailsEl
+  ].forEach(function (el) {
+    el.addEventListener("input", buildStatements);
+    el.addEventListener("change", buildStatements);
+  });
+
+  document.getElementById("generate-pack").addEventListener("click", function () {
+    buildStatements();
+    outEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  document.getElementById("reset-all").addEventListener("click", function () {
+    applyPreset("empirical");
+  });
+
+  Array.prototype.slice.call(document.querySelectorAll(".copy-part")).forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (!latestOutput) return;
+      var part = btn.getAttribute("data-part");
+      var map = {
+        credit: ["CRediT statement", latestOutput.creditText],
+        ai: ["AI disclosure", latestOutput.aiText],
+        funding: ["Funding statement", latestOutput.fundingText],
+        coi: ["COI & Data statements", latestOutput.coiDataCombined]
+      };
+      if (map[part]) copyWithFeedback(map[part][1], map[part][0]);
+    });
+  });
+
+  document.getElementById("copy-pack").addEventListener("click", function () {
+    if (!latestOutput) return;
+    copyWithFeedback(latestOutput.fullPack, "full submission pack");
+  });
+
+  document.getElementById("download-txt").addEventListener("click", function () {
+    if (!latestOutput) return;
+    downloadFile("submission-disclosures.txt", "text/plain;charset=utf-8", latestOutput.fullPack + "\n");
+    exportStatusEl.textContent = "Downloaded submission-disclosures.txt.";
+  });
+
+  document.getElementById("download-json").addEventListener("click", function () {
+    if (!latestOutput) return;
+    var payload = {
+      toolId: "disclosure-statement-builder",
+      methodVersion: "1.0",
+      generatedAt: new Date().toISOString(),
+      manuscriptTitle: latestOutput.title,
+      authors: latestOutput.authors,
+      statements: {
+        credit: latestOutput.creditText,
+        generativeAi: latestOutput.aiText,
+        funding: latestOutput.fundingText,
+        coiEthicsData: latestOutput.coiDataCombined
+      },
+      selfChecks: latestOutput.checks
+    };
+    downloadFile("submission-disclosures.json", "application/json;charset=utf-8", JSON.stringify(payload, null, 2) + "\n");
+    exportStatusEl.textContent = "Downloaded submission-disclosures.json.";
+  });
+
+  document.getElementById("download-audit").addEventListener("click", function () {
+    if (!latestOutput) return;
+    if (!window.GurjasExport) {
+      exportStatusEl.textContent = "Export helper failed to load; use Download .txt or .json instead.";
+      return;
+    }
+    window.GurjasExport.download({
+      toolId: "disclosure-statement-builder",
+      toolName: "CRediT, AI & COI Disclosure Generator",
+      methodVersion: "1.0",
+      inputs: {
+        manuscriptTitle: latestOutput.title,
+        authorCount: latestOutput.authors.length,
+        creditLayout: creditLayoutEl.value,
+        aiMode: aiModeEl.value,
+        fundingMode: fundingModeEl.value,
+        coiMode: coiModeEl.value,
+        dataMode: dataModeEl.value
+      },
+      results: {
+        statements: {
+          credit: latestOutput.creditText,
+          aiDisclosure: latestOutput.aiText,
+          funding: latestOutput.fundingText,
+          coiEthicsData: latestOutput.coiDataCombined
+        },
+        selfChecks: latestOutput.checks
+      },
+      limitations: [
+        "Drafting aid only; authors must verify each target journal's exact author-guidelines wording and submission-form fields.",
+        "Zero inputs or outputs are verified against external author registries or funding databases."
+      ],
+      decisionBoundary: "Formatting helper only; truthfulness, completeness, and compliance with target journal ethics policies remain the responsibility of the named authors."
+    }).then(function () {
+      exportStatusEl.textContent = "Audit record downloaded (.md and .json).";
+    }, function () {
+      exportStatusEl.textContent = "Browser blocked file download; copy statements directly instead.";
+    });
+  });
+
+  applyPreset("empirical");
+
+  var yr = document.getElementById("yr");
+  if (yr) yr.textContent = new Date().getFullYear();
+})();
+</script>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img src="../../assets/gurjas-mark.png" alt="" width="34" height="34" loading="lazy">
+      <p><strong>Gurjas Evidence and Policy Analytics</strong><br>Evidence-led decisions for institutions, policy and impact.</p>
+      <p class="foot-meta">Registered Micro Enterprise · UDYAM-PB-17-0132009<br>Patiala, Punjab, India · Serving India, Canada &amp; global clients (remote)</p>
+      <p class="foot-meta"><a href="tel:+919877295825" style="color:inherit">+91 98772 95825</a> · <a href="https://wa.me/919877295825" rel="noopener" style="color:inherit">WhatsApp</a> · <a href="mailto:support@gurjas.org" style="color:inherit">support@gurjas.org</a></p>
+    </div>
+    <nav aria-label="Footer — practice"><h2 class="foot-h">Practice</h2><ul>
+      <li><a href="../../about/">About</a></li><li><a href="../../services/">Services</a></li>
+      <li><a href="../../methods/">Methodology</a></li><li><a href="../../research/">Research</a></li>
+      <li><a href="../../publications/">Publications</a></li><li><a href="../../tools/">Research Tools</a></li></ul></nav>
+    <nav aria-label="Footer — organisation"><h2 class="foot-h">Organisation</h2><ul>
+      <li><a href="../../people/">People</a></li>
+      <li><a href="../../resources/">Resource Centre</a></li><li><a href="../../contact/">Contact</a></li></ul></nav>
+    <nav aria-label="Footer — governance"><h2 class="foot-h">Governance</h2><ul>
+      <li><a href="../../governance/">Ethics &amp; Governance</a></li>
+      <li><a href="../../ethics-charter/">Ethics Charter</a></li>
+      <li><a href="../../faq/">FAQ</a></li>
+      <li><a href="../../privacy/">Privacy Policy</a></li><li><a href="../../terms/">Terms of Use</a></li></ul></nav>
+  </div>
+  <div class="wrap foot-base">
+    <p>© <span id="yr">2026</span> Gurjas Evidence and Policy Analytics. All rights reserved. Original content, research and tools; text and code may not be copied or reproduced without permission.</p>
+    <p>Our claims are built to be checked. Citations, review record and metrics link to independent third-party sources — <a href="https://orcid.org/0000-0003-0337-7885" rel="noopener">ORCID</a>, <a href="https://scholar.google.com/citations?user=d8Kd4ywAAAAJ" rel="noopener">Google Scholar</a>, <a href="https://researchid.co/jasky786" rel="noopener">ResearchID</a> and <a href="https://www.webofscience.com/wos/author/record/IQW-3142-2023" rel="noopener">Web of Science</a> — that only the named author can hold.</p>
+  </div>
+</footer>
+<script src="../../script.js?v=11" defer></script>
+</body>
+</html>

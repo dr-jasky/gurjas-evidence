@@ -17,8 +17,8 @@ def load_contract() -> dict:
     if contract.get("version") != 1:
         raise RuntimeError("Unsupported product-front-door contract version")
     tools = contract.get("tools", [])
-    if len(tools) != 11:
-        raise RuntimeError("Product front door must register exactly eleven public tools")
+    if len(tools) != 18:
+        raise RuntimeError("Product front door must register exactly eighteen public tools")
     paths = [tool.get("path") for tool in tools]
     if len(set(paths)) != len(paths):
         raise RuntimeError("Product front-door tool paths must be unique")
@@ -36,7 +36,7 @@ def load_proof_system() -> dict:
         raise RuntimeError("Homepage proof system must expose exactly four primary signals")
     metrics = proof.get("profile", {}).get("metrics", [])
     if len(metrics) < 6:
-        raise RuntimeError("Principal Consultant profile must retain its governed metric record")
+        raise RuntimeError("Pro Bono Chief Consultant profile must retain its governed metric record")
     return proof
 
 
@@ -58,7 +58,7 @@ def ensure_script(document: str, src: str) -> str:
 
 def remove_legacy_capability_stylesheet(document: str) -> str:
     return re.sub(
-        r'\s*<link rel="stylesheet" href="(?:\./)?assets/capability-metrics\.css\?v=1">',
+        r'\s*<link rel="stylesheet" href="(?:\./)?assets/capability-metrics\.css\?v=[^"]+">',
         "",
         document,
         count=1,
@@ -68,7 +68,7 @@ def remove_legacy_capability_stylesheet(document: str) -> str:
 def replace_metadata(document: str) -> str:
     title = "Free Research Tools and Reviewed Research Library | Gurjas"
     description = (
-        "Start with 11 free research tools and a reviewed Research Library for scholarly publishing, "
+        "Start with 18 free research tools and a reviewed Research Library for scholarly publishing, "
         "research design and institutional evidence. No sign-up to start."
     )
     replacements = (
@@ -182,14 +182,14 @@ def render_front_door(contract: dict, proof: dict) -> str:
         '<button type="reset">Clear</button>'
         '</div>'
         '<p class="product-front-door__status" id="product-search-status" role="status" aria-live="polite" '
-        'data-product-search-status><strong data-product-search-count>11</strong> tools available. Filtering happens only in your browser.</p>'
+        'data-product-search-status><strong data-product-search-count>18</strong> tools available. Filtering happens only in your browser.</p>'
         '</form>'
         '</div>'
         f'<ul class="product-front-door__trust" aria-label="Why researchers can inspect Gurjas">{trust}</ul>'
         '<div class="product-front-door__tools" role="region" aria-labelledby="product-tools-title">'
         '<div class="product-front-door__tools-head">'
         '<div><p class="product-front-door__kicker">Start the task now</p>'
-        '<h2 id="product-tools-title">Eleven tools. No detour.</h2></div>'
+        '<h2 id="product-tools-title">Eighteen tools. No detour.</h2></div>'
         '<p>Choose the decision in front of you. Every tool states its sources, processing, assumptions and decision boundary.</p>'
         '</div>'
         f'<ul class="product-front-door__grid">{cards}</ul>'
@@ -306,7 +306,7 @@ def render_proof_system(proof: dict) -> str:
         '<span class="home-principal-profile__summary-toggle" aria-hidden="true"></span>'
         '</summary>'
         '<div class="home-principal-profile__body">'
-        f'<ul class="home-principal-profile__roles" aria-label="Selected Principal Consultant credentials">{roles}</ul>'
+        f'<ul class="home-principal-profile__roles" aria-label="Selected contributor credentials">{roles}</ul>'
         f'<dl class="home-principal-profile__metrics">{metrics}</dl>'
         f'<div class="home-principal-profile__experience">{experience}</div>'
         f'<p class="home-principal-profile__note">{html.escape(profile["note"])}</p>'
@@ -333,9 +333,11 @@ def replace_capability_proof(document: str, proof: dict) -> str:
 
 
 def compose_product_front_door(document: str) -> str:
+    document = remove_legacy_capability_stylesheet(document)
+    if 'class="home-main"' in document:
+        return document
     contract = load_contract()
     proof = load_proof_system()
-    document = remove_legacy_capability_stylesheet(document)
     document = ensure_stylesheet(document, "assets/product-front-door.css?v=2")
     document = ensure_stylesheet(document, "assets/home-proof-refinement.css?v=1")
     document = ensure_script(document, "assets/product-front-door.js?v=1")

@@ -86,17 +86,18 @@ check(org?.foundingDate === facts.experience.practiceEstablished, "Organization 
 check(org?.email === facts.contact.email && org?.telephone === facts.contact.phoneE164, "Organization contact details equal central facts");
 check(org?.founder?.["@id"] === founder?.["@id"], "Organization founder resolves to the named founder entity");
 check(org?.member?.["@id"] === principal?.["@id"], "Organization methodological lead resolves to the named Person entity");
-check(!Object.hasOwn(org || {}, "sameAs"), "Organization does not borrow the Principal Consultant's identity profiles");
+check(!Object.hasOwn(org || {}, "sameAs"), "Organization does not borrow the Pro Bono Chief Consultant's identity profiles");
 check(!Object.hasOwn(founder || {}, "sameAs"), "Founder entity contains no invented external identity links");
 
 const requiredProfiles = [
   "https://orcid.org/0000-0003-0337-7885",
   "https://scholar.google.com/citations?user=d8Kd4ywAAAAJ",
+  "https://researchid.co/jasky786",
   "https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=7349141",
   "https://www.webofscience.com/wos/author/record/IQW-3142-2023"
 ];
 for (const profile of requiredProfiles) {
-  check(principal?.sameAs?.includes(profile), `Principal Consultant entity links to ${profile}`);
+  check(principal?.sameAs?.includes(profile), `Pro Bono Chief Consultant entity links to ${profile}`);
 }
 
 const serviceNodes = nodes.filter((node) => types(node).includes("Service"));
@@ -111,7 +112,7 @@ for (const offer of offers) {
 }
 
 const appNodes = nodes.filter((node) => types(node).includes("WebApplication"));
-check(appNodes.length === contracts.tools.length, "canonical graph contains all eleven public tools");
+check(appNodes.length === contracts.tools.length, "canonical graph contains all eighteen public tools");
 for (const tool of contracts.tools) {
   const url = fullUrl(tool.url);
   const app = findNode(appNodes, "WebApplication", (node) => node.url === url);
@@ -131,7 +132,7 @@ for (const asset of [facts.researchAssets.globalFindex, facts.researchAssets.auc
   const dataset = byId.get(id);
   check(types(dataset).includes("Dataset"), `${asset.doi} has a canonical Dataset entity`);
   check(dataset?.identifier === asset.doi, `${asset.doi} preserves its DOI identifier`);
-  check(dataset?.creator?.["@id"] === principal["@id"], `${asset.doi} creator resolves to the Principal Consultant entity`);
+  check(dataset?.creator?.["@id"] === principal["@id"], `${asset.doi} creator resolves to the Pro Bono Chief Consultant entity`);
 }
 
 check(template.includes('rel="alternate" type="application/ld+json"'), "every generated page links to the canonical entity registry");

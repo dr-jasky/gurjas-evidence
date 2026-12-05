@@ -35,6 +35,7 @@ EXCLUDED_TOP_LEVEL = {
     ".github",
     "_site",
     "_templates",
+    "docs",
     "node_modules",
     "reviews",
     "scripts",

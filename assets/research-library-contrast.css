@@ -4,12 +4,31 @@
 
 body:not(.home):not(.offer) main section.library-hero,
 body:not(.home):not(.offer) main section.library-entry-hero {
+  position: relative;
+  isolation: isolate;
   color: #ffffff;
   background-color: #041226 !important;
   background-image:
-    radial-gradient(circle at 83% 12%, rgba(215, 173, 79, .22), transparent 24rem),
-    linear-gradient(145deg, #041226, #0a2b50) !important;
+    radial-gradient(circle at 14% 24%, rgba(217, 185, 104, .09), transparent 46%),
+    radial-gradient(circle at 86% 78%, rgba(16, 62, 124, .34), transparent 52%),
+    linear-gradient(180deg, #041226 0%, #06264e 55%, #041a37 100%) !important;
   background-size: auto !important;
+  border-bottom: 1px solid rgba(217, 185, 104, .28);
+}
+
+body:not(.home):not(.offer) main section.library-hero::before,
+body:not(.home):not(.offer) main section.library-entry-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: .24;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(199, 210, 224, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(199, 210, 224, .05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 30%, transparent 100%);
 }
 
 .library-hero h1,

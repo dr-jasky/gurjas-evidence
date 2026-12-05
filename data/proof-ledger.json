@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "published": "2026-11-14",
+  "published": "2026-11-24",
   "reviewCadence": "Quarterly for profile metrics; on release for repositories, tools and experience records",
   "statusDefinitions": {
     "external-public-record": "The cited record is publicly accessible on a third-party platform.",
@@ -28,11 +28,11 @@
     },
     {
       "id": "author-profile-metrics",
-      "claim": "Dated owner-supplied snapshots record 204 Google Scholar citations, h-index 8, i10-index 8; 14 public SSRN papers, 6,886 views, 1,300 downloads and top 3.2%; and 63 Web of Science review records covering 56 manuscripts.",
+      "claim": "Dated owner-supplied snapshots record 224 Google Scholar citations, h-index 9, i10-index 9; 14 public SSRN papers, 6,886 views, 1,300 downloads and top 3.2%; and 63 Web of Science review records covering 56 manuscripts.",
       "value": {
-        "citations": 204,
-        "hIndex": 8,
-        "i10Index": 8,
+        "citations": 224,
+        "hIndex": 9,
+        "i10Index": 9,
         "publicPapers": 14,
         "views": 6886,
         "downloads": 1300,
@@ -54,8 +54,8 @@
       "status": "owner-supplied-snapshot",
       "sourceLabel": "Google Scholar, SSRN and Web of Science author-profile snapshots",
       "sourceUrl": "/people/#jaskirat-singh",
-      "verifiedAt": "2026-11-14",
-      "verificationMethod": "Transcribed from authenticated or owner-supplied profile exports and cross-linked from the public principal-consultant profile to Google Scholar, SSRN and Web of Science.",
+      "verifiedAt": "2026-11-24",
+      "verificationMethod": "Transcribed from authenticated or owner-supplied profile exports and cross-linked from the public Pro Bono Chief Consultant profile to Google Scholar, SSRN, ResearchID and Web of Science.",
       "limitations": "Profile metrics change continuously, platform coverage differs and some authenticated totals cannot be reproduced from public pages alone. The dated snapshots\u2014not live APIs\u2014are the source for displayed values."
     },
     {
@@ -75,7 +75,7 @@
       "sourceLabel": "Dr. Jaskirat Singh master academic CV, updated 28 June 2026",
       "sourceUrl": "/people/#jaskirat-singh",
       "verifiedAt": "2026-11-14",
-      "verificationMethod": "Cross-checked the dated CV statements against the public principal-consultant profile, publication record and linked professional profiles where applicable.",
+      "verificationMethod": "Cross-checked the dated CV statements against the public Pro Bono Chief Consultant profile, publication record and linked professional profiles where applicable.",
       "limitations": "The project count is a minimum reported in the owner-supplied CV and does not mean 30 paid clients, 30 completed Ph.D. supervisions or 30 Gurjas engagements. The two field programmes are distinct doctoral and postdoctoral research programmes."
     },
     {
@@ -149,10 +149,10 @@
     },
     {
       "id": "public-tool-inventory",
-      "claim": "Eleven research planning and evidence tools are publicly available without sign-up.",
+      "claim": "Eighteen research planning and evidence tools are publicly available without sign-up.",
       "value": {
-        "publicTools": 11,
-        "production": 9,
+        "publicTools": 18,
+        "production": 16,
         "beta": 1,
         "livingResource": 1
       },
@@ -162,8 +162,8 @@
       "status": "site-register",
       "sourceLabel": "Gurjas tool-contract registry",
       "sourceUrl": "/data/tool-contracts.json",
-      "verifiedAt": "2026-11-14",
-      "verificationMethod": "Matched the contract registry one-to-one against eleven public tool routes: nine production tools, one beta tool and one living resource.",
+      "verifiedAt": "2026-11-29",
+      "verificationMethod": "Matched the contract registry one-to-one against eighteen public tool routes: sixteen production tools, one beta tool and one living resource.",
       "limitations": "Availability is a site inventory, not a claim of fitness for a particular research decision. Beta and living-resource status are preserved rather than presented as production maturity; every tool has its own decision boundary and limitations."
     }
   ]

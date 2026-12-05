@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Non-essential analytics load only after explicit consent through script.js. -->
+<title>DOI Lookup &amp; Citation Formatter | APA 7, Chicago, MLA, Harvard, IEEE &amp; BibTeX | Gurjas</title>
+<meta name="description" content="Resolve a DOI directly against Crossref from your browser or format manual metadata offline into APA 7th, Chicago, MLA 9th, Harvard, IEEE, and BibTeX with update alerts and ISSN verification links.">
+<link rel="canonical" href="https://gurjas.org/tools/doi-citation-formatter/">
+<meta name="author" content="Gurjas Evidence and Policy Analytics">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#041226">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gurjas Evidence and Policy Analytics">
+<meta property="og:title" content="DOI Lookup &amp; Citation Formatter | Gurjas">
+<meta property="og:description" content="Direct browser Crossref DOI lookup plus offline manual citation builder for APA 7th, Chicago, MLA 9th, Harvard, IEEE, and BibTeX.">
+<meta property="og:url" content="https://gurjas.org/tools/doi-citation-formatter/">
+<meta property="og:image" content="https://gurjas.org/assets/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DOI Lookup &amp; Citation Formatter | Gurjas">
+<meta name="twitter:description" content="Look up Crossref DOI metadata directly in your browser and format APA 7th, Chicago, MLA 9th, Harvard, IEEE, and BibTeX citations.">
+<meta name="twitter:image" content="https://gurjas.org/assets/og-preview.png">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap" media="print" onload="this.media=&#39;all&#39;">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap"></noscript>
+<link rel="preload" as="style" href="../../style.css?v=30">
+<link rel="stylesheet" href="../../style.css?v=30">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gurjas.org/#org","name":"Gurjas Evidence and Policy Analytics","alternateName":"Gurjas","url":"https://gurjas.org/","logo":{"@type":"ImageObject","url":"https://gurjas.org/assets/gurjas-logo.png"},"email":"support@gurjas.org","foundingDate":"2026-06-29","founder":{"@type":"Person","name":"Gurpreet Kaur"},"address":{"@type":"PostalAddress","addressLocality":"Patiala","addressRegion":"Punjab","addressCountry":"IN"},"identifier":{"@type":"PropertyValue","propertyID":"Udyam Registration Number","value":"UDYAM-PB-17-0132009"},"description":"An independent, women-led research and policy analytics practice providing evidence synthesis, impact evaluation, policy analysis and institutional advisory.","knowsAbout":["Bibliographic verification","Crossref metadata","Citation formatting","Research integrity","Research methodology"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gurjas.org/"},{"@type":"ListItem","position":2,"name":"Research Tools","item":"https://gurjas.org/tools/"},{"@type":"ListItem","position":3,"name":"DOI Lookup & Citation Formatter","item":"https://gurjas.org/tools/doi-citation-formatter/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What data leaves my browser when I look up a DOI?","acceptedAnswer":{"@type":"Answer","text":"Nothing is sent while you type or when you use Offline / Manual Metadata Entry. When you press Look up DOI, your browser queries https://api.crossref.org/works/ directly for that single DOI. Gurjas does not receive, proxy, or store your DOI lookups."}},{"@type":"Question","name":"Why might a valid DOI return not found in Crossref?","acceptedAnswer":{"@type":"Answer","text":"Datasets, Zenodo deposits, figshare records, and some software or preprints are registered through DataCite, mEDRA, or another DOI registration agency rather than Crossref. A Crossref 404 means the DOI is absent from Crossref's registry; verify it directly at doi.org or DataCite and use Offline / Manual Metadata Entry to format the citation."}},{"@type":"Question","name":"Can I rely on formatted citations without checking publisher metadata?","acceptedAnswer":{"@type":"Answer","text":"No. Citation outputs depend strictly on Crossref-deposited metadata, which can omit issue numbers, retain all-caps titles, or drop non-ASCII diacritics. Always inspect sentence casing, author initials, special characters, journal-specific style quirks, and current publication status before submission."}},{"@type":"Question","name":"What does the Crossref update-to notice mean?","acceptedAnswer":{"@type":"Answer","text":"When Crossref returns an update-to or updated-by record, the publisher or registrar has linked a correction, erratum, expression of concern, or retraction to that DOI. An empty Crossref update array only means no update was recorded in Crossref at lookup time—always inspect the publisher record when preparing citations."}}]}</script>
+</head>
+<body class="tool-page">
+<canvas class="evidence-field" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../../" aria-label="Gurjas Evidence and Policy Analytics — home">
+      <img src="../../assets/gurjas-mark.png" alt="" width="44" height="44">
+      <span class="brand-t">Gurjas<em>Evidence &amp; Policy Analytics</em></span>
+    </a>
+    <button class="nav-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open primary navigation">Menu</button>
+    <nav id="nav" class="site-nav" aria-label="Primary">
+      <ul><li><a href="../../about/">About</a></li><li><a href="../../services/">Services</a></li><li><a href="../../tools/" aria-current="page">Tools</a></li><li><a href="../../knowledge/">Library</a></li><li><a href="../../insights/">Insights</a></li><li><a href="../../contact/" class="nav-cta">Contact</a></li></ul>
+      <div class="nav-trust">
+        <span class="nav-trust-h">Verified externally</span>
+        <a href="https://orcid.org/0000-0003-0337-7885" rel="noopener">ORCID ↗</a>
+        <a href="https://scholar.google.com/citations?user=d8Kd4ywAAAAJ" rel="noopener">Google Scholar ↗</a>
+        <a href="https://researchid.co/jasky786" rel="noopener">ResearchID ↗</a>
+        <a href="https://www.webofscience.com/wos/author/record/IQW-3142-2023" rel="noopener">Web of Science ↗</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DOI Lookup & Citation Formatter","url":"https://gurjas.org/tools/doi-citation-formatter/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","softwareVersion":"1.0","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@id":"https://gurjas.org/#org"},"description":"Queries Crossref directly from the browser for a single DOI (or formats offline manual metadata) into APA 7th, Chicago Author-Date, MLA 9th, Harvard, IEEE, and BibTeX citations, surfacing Crossref update notices and journal ISSN check links."}</script>
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Free Research Tool · Direct Crossref Lookup &amp; Offline Mode</span>
+    <h1>DOI Lookup &amp; Citation Formatter</h1>
+    <p class="lede">Paste any DOI to fetch source-labelled Crossref metadata directly in your browser—or enter fields manually offline—to format citations in APA 7th, Chicago, MLA 9th, Harvard, IEEE, and BibTeX, surface recorded Crossref update notices, and inspect the journal ISSN.</p>
+  </div>
+</div>
+
+<section aria-labelledby="doi-tool-title">
+  <div class="wrap" style="max-width:960px">
+    <h2 id="doi-tool-title" class="sr-only">DOI lookup and citation builder</h2>
+    <aside class="note" style="margin:0 0 2rem;padding:1.4rem 1.6rem;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold)">
+      <h2 style="margin:0 0 .75rem">What this tool can—and cannot—tell you</h2>
+      <p><strong>It formats bibliographic records from Crossref metadata or your own offline entries.</strong> Lookups go straight from your browser to <code>https://api.crossref.org/works/</code>; zero DOI queries are sent to Gurjas. Any recorded Crossref <code>update-to</code> notice (correction, expression of concern, or retraction) is surfaced prominently.</p>
+      <p style="margin:.65rem 0 0"><strong>Boundary:</strong> Outputs depend strictly on Crossref-deposited metadata; verify special characters, sentence casing, institutional style quirks, and latest publication status at the publisher page before submission. Need to audit a full bibliography? Use the <a href="../reference-integrity-checker/">Reference &amp; DOI Integrity Checker</a>.</p>
+    </aside>
+
+    <div class="card tool-input-surface" style="gap:1.15rem">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:.75rem">
+        <div>
+          <h3 style="margin:0">Look up a DOI directly in Crossref</h3>
+          <p style="margin:.35rem 0 0;font-size:.92rem;color:var(--muted)">Accepts bare DOIs (<code>10.xxxx/...</code>), <code>doi:</code> prefixes, or full <code>https://doi.org/...</code> URLs.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:.5rem">
+          <button type="button" class="btn btn-ghost sample-doi" data-doi="10.1016/j.cities.2023.104729" style="min-height:38px;padding:.45rem .85rem;font-size:.7rem">Sample: Cities (2024)</button>
+          <button type="button" class="btn btn-ghost sample-doi" data-doi="10.1108/IJSE-07-2023-0514" style="min-height:38px;padding:.45rem .85rem;font-size:.7rem">Sample: IJSE (2024)</button>
+          <button type="button" id="load-offline-sample" class="btn btn-ghost" style="min-height:38px;padding:.45rem .85rem;font-size:.7rem">Load offline example</button>
+        </div>
+      </div>
+
+      <form id="doi-form" style="display:grid;gap:.85rem">
+        <div style="display:flex;flex-wrap:wrap;gap:.8rem;align-items:flex-end">
+          <div style="flex:1;min-width:240px">
+            <label for="doi-input">DOI or doi.org URL
+              <input id="doi-input" type="text" placeholder="e.g. 10.1016/j.cities.2023.104729 or https://doi.org/10.1108/IJSE-07-2023-0514" autocomplete="off">
+            </label>
+          </div>
+          <button id="lookup-btn" type="submit" class="btn btn-solid">Look up DOI</button>
+        </div>
+      </form>
+
+      <div style="display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:.95rem">
+        <p class="form-note" style="margin:0;flex:1;min-width:220px">Nothing is sent while you type. Only pressing <strong>Look up DOI</strong> triggers one browser-direct GET request to <code>api.crossref.org</code>.</p>
+        <button type="button" id="toggle-manual" class="btn btn-ghost" aria-expanded="false" aria-controls="manual-panel" style="min-height:40px;padding:.5rem 1rem;font-size:.74rem">Offline / Manual Metadata Entry</button>
+      </div>
+
+      <p id="lookup-status" role="status" aria-live="polite" style="margin:0;font-size:.9rem;color:var(--muted)"></p>
+
+      <div id="manual-panel" hidden style="border-top:1px solid var(--line);padding-top:1.15rem;margin-top:.2rem">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem;margin-bottom:.85rem">
+          <h3 style="margin:0;font-size:1.05rem">Offline / Manual Metadata Form</h3>
+          <span style="font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-d)">Zero network requests</span>
+        </div>
+        <div class="grid g2" style="gap:.9rem">
+          <label>Work type
+            <select id="m-type">
+              <option value="journal-article" selected>Journal article (@article)</option>
+              <option value="proceedings-article">Conference paper (@inproceedings)</option>
+              <option value="book-chapter">Book chapter (@incollection)</option>
+              <option value="book">Book / Monograph (@book)</option>
+              <option value="posted-content">Preprint / Working paper (@misc)</option>
+            </select>
+          </label>
+          <label>Publication year
+            <input id="m-year" type="text" placeholder="e.g. 2024" maxlength="12">
+          </label>
+          <div style="grid-column:1/-1">
+            <label for="m-title">Work title
+              <input id="m-title" type="text" placeholder="Full article, chapter, or book title">
+            </label>
+          </div>
+          <div style="grid-column:1/-1">
+            <label for="m-authors">Authors (one per line: <code>Family, Given</code> or <code>Given Family</code>)
+              <textarea id="m-authors" rows="3" placeholder="Singh, Jaskirat&#10;Singh, Manjit"></textarea>
+            </label>
+          </div>
+          <label>Journal / Container / Conference
+            <input id="m-container" type="text" placeholder="e.g. International Journal of Social Economics">
+          </label>
+          <label>Publisher
+            <input id="m-publisher" type="text" placeholder="e.g. Emerald Publishing">
+          </label>
+          <div class="grid g3" style="grid-column:1/-1;gap:.8rem">
+            <label>Volume
+              <input id="m-volume" type="text" placeholder="e.g. 51">
+            </label>
+            <label>Issue / Number
+              <input id="m-issue" type="text" placeholder="e.g. 10">
+            </label>
+            <label>Pages / Article ID
+              <input id="m-pages" type="text" placeholder="e.g. 1314-1335">
+            </label>
+          </div>
+          <label>ISSN (optional — enables journal check link)
+            <input id="m-issn" type="text" placeholder="e.g. 0306-8293">
+          </label>
+          <label>DOI (optional)
+            <input id="m-doi" type="text" placeholder="e.g. 10.1108/IJSE-07-2023-0514">
+          </label>
+        </div>
+        <div class="cta-row" style="margin-top:1.1rem">
+          <button type="button" id="apply-manual" class="btn btn-solid">Format manual metadata</button>
+          <button type="button" id="clear-manual" class="btn btn-ghost">Clear manual fields</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="out" hidden data-tool-result>
+      <div id="update-alert" style="margin-bottom:1.25rem"></div>
+
+      <div class="grid g3" style="margin-bottom:1.4rem">
+        <div class="stat"><b id="kpi-source">—</b><span>Metadata source</span></div>
+        <div class="stat"><b id="kpi-updates">—</b><span>Crossref update notices</span></div>
+        <div class="stat"><b id="kpi-lead">—</b><span>Primary author &amp; year</span></div>
+      </div>
+
+      <div class="card" style="margin-bottom:1.4rem">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.8rem">
+          <div>
+            <span class="eyebrow" style="margin-bottom:.35rem">Source-labelled bibliographic fields</span>
+            <h3 id="rec-heading" style="margin:0">—</h3>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:.55rem">
+            <a id="check-journal-link" class="btn btn-ghost" href="../predatory-journal-checker/" hidden>Check journal ISSN →</a>
+            <button type="button" id="edit-in-manual" class="btn btn-ghost">Edit fields offline</button>
+          </div>
+        </div>
+        <p id="rec-retrieved" style="margin:0;font-size:.86rem;color:var(--muted)"></p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Recorded Source</th></tr>
+            </thead>
+            <tbody id="meta-rows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="gap:1.2rem">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.75rem">
+          <div>
+            <span class="eyebrow" style="margin-bottom:.35rem">Formatted bibliography entries</span>
+            <h3 style="margin:0">Six ready-to-paste citation styles</h3>
+          </div>
+          <span id="copy-status" class="tool-copy-status" role="status" aria-live="polite"></span>
+        </div>
+
+        <article class="cite-block" style="padding:1rem 1.15rem;border:1px solid var(--line);border-left:3px solid var(--navy);border-radius:6px;background:var(--paper)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.45rem">
+            <strong style="font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--navy)">APA 7th Edition</strong>
+            <button type="button" class="btn btn-ghost copy-style" data-style="apa" style="min-height:34px;padding:.35rem .8rem;font-size:.68rem">Copy APA</button>
+          </div>
+          <p id="cit-apa" style="margin:0;font-size:.96rem;line-height:1.68;overflow-wrap:anywhere"></p>
+        </article>
+
+        <article class="cite-block" style="padding:1rem 1.15rem;border:1px solid var(--line);border-left:3px solid var(--navy);border-radius:6px;background:var(--paper)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.45rem">
+            <strong style="font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--navy)">Chicago (Author-Date, 17th ed.)</strong>
+            <button type="button" class="btn btn-ghost copy-style" data-style="chicago" style="min-height:34px;padding:.35rem .8rem;font-size:.68rem">Copy Chicago</button>
+          </div>
+          <p id="cit-chicago" style="margin:0;font-size:.96rem;line-height:1.68;overflow-wrap:anywhere"></p>
+        </article>
+
+        <article class="cite-block" style="padding:1rem 1.15rem;border:1px solid var(--line);border-left:3px solid var(--navy);border-radius:6px;background:var(--paper)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.45rem">
+            <strong style="font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--navy)">MLA 9th Edition</strong>
+            <button type="button" class="btn btn-ghost copy-style" data-style="mla" style="min-height:34px;padding:.35rem .8rem;font-size:.68rem">Copy MLA</button>
+          </div>
+          <p id="cit-mla" style="margin:0;font-size:.96rem;line-height:1.68;overflow-wrap:anywhere"></p>
+        </article>
+
+        <article class="cite-block" style="padding:1rem 1.15rem;border:1px solid var(--line);border-left:3px solid var(--navy);border-radius:6px;background:var(--paper)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.45rem">
+            <strong style="font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--navy)">Harvard</strong>
+            <button type="button" class="btn btn-ghost copy-style" data-style="harvard" style="min-height:34px;padding:.35rem .8rem;font-size:.68rem">Copy Harvard</button>
+          </div>
+          <p id="cit-harvard" style="margin:0;font-size:.96rem;line-height:1.68;overflow-wrap:anywhere"></p>
+        </article>
+
+        <article class="cite-block" style="padding:1rem 1.15rem;border:1px solid var(--line);border-left:3px solid var(--navy);border-radius:6px;background:var(--paper)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.45rem">
+            <strong style="font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--navy)">IEEE</strong>
+            <button type="button" class="btn btn-ghost copy-style" data-style="ieee" style="min-height:34px;padding:.35rem .8rem;font-size:.68rem">Copy IEEE</button>
+          </div>
+          <p id="cit-ieee" style="margin:0;font-size:.96rem;line-height:1.68;overflow-wrap:anywhere"></p>
+        </article>
+
+        <article class="cite-block" style="padding:1rem 1.15rem;border:1px solid var(--line);border-left:3px solid var(--gold-d);border-radius:6px;background:var(--cream)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.55rem">
+            <strong style="font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--navy)">BibTeX (.bib)</strong>
+            <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+              <button type="button" class="btn btn-ghost copy-style" data-style="bibtex" style="min-height:34px;padding:.35rem .8rem;font-size:.68rem">Copy BibTeX</button>
+              <button type="button" id="download-bib" class="btn btn-ghost" style="min-height:34px;padding:.35rem .8rem;font-size:.68rem">Download .bib</button>
+            </div>
+          </div>
+          <pre id="cit-bibtex" style="margin:0"></pre>
+        </article>
+
+        <div class="tool-actions">
+          <button type="button" id="copy-all" class="btn btn-solid">Copy all 6 formats</button>
+          <button type="button" id="export-doi" class="btn btn-ghost">Download audit record (.md + .json)</button>
+          <button type="button" id="print-doi" class="btn btn-ghost" onclick="window.print()">Print citation dossier</button>
+        </div>
+        <p id="export-status" role="status" aria-live="polite" style="margin:0;font-size:.85rem;color:var(--muted)"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band-cream" aria-labelledby="doi-guide-title">
+  <div class="wrap" style="max-width:960px">
+    <div class="section-h">
+      <span class="eyebrow">Documentation &amp; Verification Boundaries</span>
+      <h2 id="doi-guide-title">How Crossref lookups &amp; style formatting work</h2>
+      <p class="lede">Method version 1.0 · reviewed 28 November 2026. Bibliographic precision requires checking both the metadata deposit and your target journal's exact stylesheet.</p>
+    </div>
+
+    <div class="prose">
+      <p>Every citation style relies on upstream metadata registered by the publisher with Crossref (<code>https://api.crossref.org/works/&lt;encodedDoi&gt;</code>) or entered in the offline form. Where a field such as issue number, page span, or electronic-article identifier is absent from the deposit, it is omitted transparently rather than guessed. Always cross-check journal title abbreviations, sentence-case vs. title-case rules (notably APA 7th sentence casing on subtitles), diacritics, and special mathematical symbols directly against the publisher PDF.</p>
+      <p>If a DOI resolves in Crossref with an ISSN, the button above pre-fills the <a href="../predatory-journal-checker/">Journal Evidence Checker</a> (<code>#q=&lt;issn&gt;</code>) so you can verify journal identity, DOAJ registration, and cloned-journal signals before citing or submitting.</p>
+    </div>
+
+    <div style="margin-top:2rem">
+      <details class="faq">
+        <summary>What data leaves my browser when I look up a DOI?</summary>
+        <p>Nothing is sent while you type or when you use Offline / Manual Metadata Entry. When you press <strong>Look up DOI</strong>, your browser queries <code>https://api.crossref.org/works/</code> directly for that single DOI. Gurjas does not receive, proxy, or store your DOI lookups.</p>
+      </details>
+      <details class="faq">
+        <summary>Why might a valid DOI return not found in Crossref?</summary>
+        <p>Datasets, Zenodo deposits, figshare records, and some software or preprints are registered through <a href="https://search.datacite.org/" rel="noopener">DataCite</a>, mEDRA, or another DOI registration agency rather than Crossref. A Crossref 404 means the DOI is absent from Crossref's registry; verify it directly at <a href="https://doi.org/" rel="noopener">doi.org</a> or DataCite and use Offline / Manual Metadata Entry to format the citation.</p>
+      </details>
+      <details class="faq">
+        <summary>Can I rely on formatted citations without checking publisher metadata?</summary>
+        <p>No. Citation outputs depend strictly on Crossref-deposited metadata, which can omit issue numbers, retain all-caps titles, or drop non-ASCII diacritics. Always inspect sentence casing, author initials, special characters, journal-specific style quirks, and current publication status before submission.</p>
+      </details>
+      <details class="faq">
+        <summary>What does the Crossref update-to notice mean?</summary>
+        <p>When Crossref returns an <code>update-to</code> or <code>updated-by</code> record, the publisher or registrar has linked a correction, erratum, expression of concern, or retraction to that DOI. An empty Crossref update array only means no update was recorded in Crossref at lookup time—always inspect the publisher record when preparing citations.</p>
+      </details>
+    </div>
+
+    <p class="note" style="margin-top:2rem">Need to verify an entire manuscript bibliography up to 50 references at once? Switch to the <a href="../reference-integrity-checker/">Reference &amp; DOI Integrity Checker</a> or <a href="../../contact/">request an institutional research-integrity review</a>.</p>
+  </div>
+</section>
+
+<script src="../../assets/tool-export.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var MAILTO = "mailto=support@gurjas.org";
+  var doiForm = document.getElementById("doi-form");
+  var doiInput = document.getElementById("doi-input");
+  var lookupBtn = document.getElementById("lookup-btn");
+  var lookupStatus = document.getElementById("lookup-status");
+  var toggleManualBtn = document.getElementById("toggle-manual");
+  var manualPanel = document.getElementById("manual-panel");
+  var applyManualBtn = document.getElementById("apply-manual");
+  var clearManualBtn = document.getElementById("clear-manual");
+  var loadOfflineSampleBtn = document.getElementById("load-offline-sample");
+  var outEl = document.getElementById("out");
+  var updateAlertEl = document.getElementById("update-alert");
+  var kpiSourceEl = document.getElementById("kpi-source");
+  var kpiUpdatesEl = document.getElementById("kpi-updates");
+  var kpiLeadEl = document.getElementById("kpi-lead");
+  var recHeadingEl = document.getElementById("rec-heading");
+  var recRetrievedEl = document.getElementById("rec-retrieved");
+  var metaRowsEl = document.getElementById("meta-rows");
+  var checkJournalLink = document.getElementById("check-journal-link");
+  var editInManualBtn = document.getElementById("edit-in-manual");
+  var copyStatusEl = document.getElementById("copy-status");
+  var exportStatusEl = document.getElementById("export-status");
+  var downloadBibBtn = document.getElementById("download-bib");
+  var copyAllBtn = document.getElementById("copy-all");
+  var exportDoiBtn = document.getElementById("export-doi");
+
+  var citEls = {
+    apa: document.getElementById("cit-apa"),
+    chicago: document.getElementById("cit-chicago"),
+    mla: document.getElementById("cit-mla"),
+    harvard: document.getElementById("cit-harvard"),
+    ieee: document.getElementById("cit-ieee"),
+    bibtex: document.getElementById("cit-bibtex")
+  };
+
+  var manualFields = {
+    type: document.getElementById("m-type"),
+    year: document.getElementById("m-year"),
+    title: document.getElementById("m-title"),
+    authors: document.getElementById("m-authors"),
+    container: document.getElementById("m-container"),
+    publisher: document.getElementById("m-publisher"),
+    volume: document.getElementById("m-volume"),
+    issue: document.getElementById("m-issue"),
+    pages: document.getElementById("m-pages"),
+    issn: document.getElementById("m-issn"),
+    doi: document.getElementById("m-doi")
+  };
+
+  var currentState = null;
+
+  function esc(str) {
+    var s = document.createElement("span");
+    s.textContent = str == null ? "" : String(str);
+    return s.innerHTML;
+  }
+
+  function decodeBasicEntities(str) {
+    return String(str || "")
+      .replace(/&amp;/g, "&")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;|&apos;/g, "'")
+      .replace(/&ndash;/g, "\u2013")
+      .replace(/&mdash;/g, "\u2014")
+      .replace(/&nbsp;/g, " ")
+      .replace(/&#(\d+);/g, function (_, num) {
+        var code = parseInt(num, 10);
+        return code >= 32 && code <= 0x10ffff ? String.fromCodePoint(code) : "";
+      })
+      .replace(/&#x([0-9a-fA-F]+);/g, function (_, hex) {
+        var code = parseInt(hex, 16);
+        return code >= 32 && code <= 0x10ffff ? String.fromCodePoint(code) : "";
+      });
+  }
+
+  function cleanMetaText(str) {
+    if (!str) return "";
+    var noTags = String(str).replace(/<[^>]+>/g, " ");
+    return decodeBasicEntities(noTags).replace(/\s+/g, " ").trim();
+  }
+
+  function normaliseDoi(raw) {
+    var trimmed = String(raw || "").trim();
+    if (!trimmed) return "";
+    trimmed = trimmed
+      .replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, "")
+      .replace(/^doi:\s*/i, "")
+      .trim();
+    var m = trimmed.match(/10\.\d{4,9}\/[^\s"<>]+/);
+    if (!m) return "";
+    var doi = m[0];
+    while (doi.length && /[.,;)\]]/.test(doi.charAt(doi.length - 1))) {
+      doi = doi.slice(0, -1);
+    }
+    return doi;
+  }
+
+  function parseAuthorsFromManual(raw) {
+    return String(raw || "")
+      .split(/\n+/)
+      .map(function (line) { return line.trim(); })
+      .filter(Boolean)
+      .map(function (line) {
+        if (line.indexOf(",") !== -1) {
+          var parts = line.split(",");
+          return {
+            family: parts[0].trim(),
+            given: parts.slice(1).join(",").trim()
+          };
+        }
+        var tokens = line.split(/\s+/);
+        if (tokens.length === 1) return { literal: tokens[0] };
+        return {
+          family: tokens[tokens.length - 1],
+          given: tokens.slice(0, -1).join(" ")
+        };
+      });
+  }
+
+  function formatInitials(given) {
+    if (!given) return "";
+    return given
+      .split(/[\s]+/)
+      .filter(Boolean)
+      .map(function (part) {
+        if (part.indexOf("-") !== -1) {
+          return part.split("-").filter(Boolean).map(function (sub) {
+            return sub.charAt(0).toUpperCase() + ".";
+          }).join("-");
+        }
+        return part.charAt(0).toUpperCase() + ".";
+      })
+      .join(" ");
+  }
+
+  function formatAuthorApa(a) {
+    if (a.literal) return a.literal;
+    var init = formatInitials(a.given);
+    return init ? a.family + ", " + init : a.family;
+  }
+
+  function formatAuthorsApa(authors) {
+    if (!authors.length) return "";
+    var list = authors.map(formatAuthorApa);
+    if (list.length === 1) return list[0];
+    if (list.length === 2) return list[0] + ", & " + list[1];
+    if (list.length <= 20) return list.slice(0, -1).join(", ") + ", & " + list[list.length - 1];
+    return list.slice(0, 19).join(", ") + ", ... " + list[list.length - 1];
+  }
+
+  function formatAuthorInverted(a) {
+    if (a.literal) return a.literal;
+    return a.given ? a.family + ", " + a.given : a.family;
+  }
+
+  function formatAuthorDirect(a) {
+    if (a.literal) return a.literal;
+    return a.given ? a.given + " " + a.family : a.family;
+  }
+
+  function formatAuthorsChicago(authors) {
+    if (!authors.length) return "";
+    if (authors.length === 1) return formatAuthorInverted(authors[0]);
+    if (authors.length === 2) return formatAuthorInverted(authors[0]) + ", and " + formatAuthorDirect(authors[1]);
+    var maxListed = authors.length > 10 ? 7 : authors.length;
+    var head = [formatAuthorInverted(authors[0])];
+    for (var i = 1; i < maxListed - (authors.length <= 10 ? 1 : 0); i++) {
+      head.push(formatAuthorDirect(authors[i]));
+    }
+    if (authors.length <= 10) {
+      return head.join(", ") + ", and " + formatAuthorDirect(authors[authors.length - 1]);
+    }
+    return head.join(", ") + ", et al.";
+  }
+
+  function formatAuthorsMla(authors) {
+    if (!authors.length) return "";
+    if (authors.length === 1) return formatAuthorInverted(authors[0]);
+    if (authors.length === 2) return formatAuthorInverted(authors[0]) + ", and " + formatAuthorDirect(authors[1]);
+    return formatAuthorInverted(authors[0]) + ", et al.";
+  }
+
+  function formatAuthorsHarvard(authors) {
+    if (!authors.length) return "";
+    function harvardOne(a) {
+      if (a.literal) return a.literal;
+      var init = formatInitials(a.given).replace(/\s+/g, "");
+      return init ? a.family + ", " + init : a.family;
+    }
+    if (authors.length === 1) return harvardOne(authors[0]);
+    if (authors.length === 2) return harvardOne(authors[0]) + " and " + harvardOne(authors[1]);
+    if (authors.length === 3) return harvardOne(authors[0]) + ", " + harvardOne(authors[1]) + " and " + harvardOne(authors[2]);
+    return harvardOne(authors[0]) + " et al.";
+  }
+
+  function formatAuthorsIeee(authors) {
+    if (!authors.length) return "";
+    function ieeeOne(a) {
+      if (a.literal) return a.literal;
+      var init = formatInitials(a.given);
+      return init ? init + " " + a.family : a.family;
+    }
+    if (authors.length === 1) return ieeeOne(authors[0]);
+    if (authors.length === 2) return ieeeOne(authors[0]) + " and " + ieeeOne(authors[1]);
+    if (authors.length <= 6) {
+      var list = authors.map(ieeeOne);
+      return list.slice(0, -1).join(", ") + ", and " + list[list.length - 1];
+    }
+    return ieeeOne(authors[0]) + " et al.";
+  }
+
+  function ensurePeriod(str) {
+    if (!str) return "";
+    return /[.!?]$/.test(str) ? str : str + ".";
+  }
+
+  function doiLinkText(doi) {
+    return doi ? "https://doi.org/" + doi : "";
+  }
+
+  function cleanBibVal(s) {
+    return String(s || "")
+      .replace(/\\/g, "\\textbackslash{}")
+      .replace(/([%&#_{}$])/g, "\\$1");
+  }
+
+  function buildCiteKey(meta) {
+    var first = meta.authors && meta.authors[0];
+    var surname = first ? (first.family || first.literal || "work") : "work";
+    surname = surname.toLowerCase().replace(/[^a-z0-9]/g, "") || "work";
+    var yr = String(meta.year || "nd").replace(/[^0-9]/g, "") || "nd";
+    var titleWord = (meta.title || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").trim().split(/\s+/).filter(function (w) {
+      return w.length > 2 && ["the", "and", "for", "with", "from", "that", "into"].indexOf(w) === -1;
+    })[0] || "ref";
+    return surname + yr + titleWord;
+  }
+
+  function buildCitations(meta) {
+    var authors = meta.authors || [];
+    var year = meta.year || "n.d.";
+    var title = meta.title || "Untitled work";
+    var container = meta.container || "";
+    var volume = meta.volume || "";
+    var issue = meta.issue || "";
+    var pages = meta.pages || "";
+    var publisher = meta.publisher || "";
+    var doiUrl = doiLinkText(meta.doi);
+
+    // 1. APA 7th
+    var apaAuthor = formatAuthorsApa(authors);
+    var apaPlain = "";
+    var apaHtml = "";
+    if (apaAuthor) {
+      apaPlain += ensurePeriod(apaAuthor) + " (" + year + "). ";
+      apaHtml += esc(ensurePeriod(apaAuthor)) + " (" + esc(year) + "). ";
+    } else {
+      apaPlain += ensurePeriod(title) + " (" + year + "). ";
+      apaHtml += esc(ensurePeriod(title)) + " (" + esc(year) + "). ";
+    }
+    if (apaAuthor) {
+      var apaTitlePiece = ensurePeriod(title);
+      apaPlain += apaTitlePiece + " ";
+      apaHtml += (meta.workType === "book" ? "<em>" + esc(apaTitlePiece) + "</em> " : esc(apaTitlePiece) + " ");
+    }
+    if (container) {
+      var jPlain = container;
+      var jHtml = "<em>" + esc(container) + "</em>";
+      if (volume) {
+        jPlain += ", " + volume;
+        jHtml += ", <em>" + esc(volume) + "</em>";
+        if (issue) {
+          jPlain += "(" + issue + ")";
+          jHtml += "(" + esc(issue) + ")";
+        }
+      }
+      if (pages) {
+        jPlain += ", " + pages;
+        jHtml += ", " + esc(pages);
+      }
+      apaPlain += ensurePeriod(jPlain) + " ";
+      apaHtml += jHtml + ". ";
+    } else if (publisher) {
+      apaPlain += ensurePeriod(publisher) + " ";
+      apaHtml += esc(ensurePeriod(publisher)) + " ";
+    }
+    if (doiUrl) {
+      apaPlain += doiUrl;
+      apaHtml += '<a href="' + esc(doiUrl) + '" rel="noopener" target="_blank">' + esc(doiUrl) + "</a>";
+    }
+
+    // 2. Chicago (Author-Date, 17th ed.)
+    var chiAuthor = formatAuthorsChicago(authors);
+    var chiPlain = "";
+    var chiHtml = "";
+    if (chiAuthor) {
+      chiPlain += ensurePeriod(chiAuthor) + " " + year + ". ";
+      chiHtml += esc(ensurePeriod(chiAuthor)) + " " + esc(year) + ". ";
+    } else {
+      chiPlain += year + ". ";
+      chiHtml += esc(year) + ". ";
+    }
+    if (meta.workType === "book") {
+      chiPlain += ensurePeriod(title) + " ";
+      chiHtml += "<em>" + esc(ensurePeriod(title)) + "</em> ";
+    } else {
+      chiPlain += '"' + ensurePeriod(title) + '" ';
+      chiHtml += '"' + esc(ensurePeriod(title)) + '" ';
+    }
+    if (container) {
+      var cjPlain = container;
+      var cjHtml = "<em>" + esc(container) + "</em>";
+      if (volume) {
+        cjPlain += " " + volume;
+        cjHtml += " " + esc(volume);
+      }
+      if (issue) {
+        cjPlain += ", no. " + issue;
+        cjHtml += ", no. " + esc(issue);
+      }
+      if (pages) {
+        cjPlain += ": " + pages;
+        cjHtml += ": " + esc(pages);
+      }
+      chiPlain += ensurePeriod(cjPlain) + " ";
+      chiHtml += cjHtml + ". ";
+    } else if (publisher) {
+      chiPlain += ensurePeriod(publisher) + " ";
+      chiHtml += esc(ensurePeriod(publisher)) + " ";
+    }
+    if (doiUrl) {
+      chiPlain += doiUrl + ".";
+      chiHtml += '<a href="' + esc(doiUrl) + '" rel="noopener" target="_blank">' + esc(doiUrl) + "</a>.";
+    }
+
+    // 3. MLA 9th
+    var mlaAuthor = formatAuthorsMla(authors);
+    var mlaPlain = mlaAuthor ? ensurePeriod(mlaAuthor) + " " : "";
+    var mlaHtml = mlaAuthor ? esc(ensurePeriod(mlaAuthor)) + " " : "";
+    if (meta.workType === "book") {
+      mlaPlain += ensurePeriod(title) + " ";
+      mlaHtml += "<em>" + esc(ensurePeriod(title)) + "</em> ";
+    } else {
+      mlaPlain += '"' + ensurePeriod(title) + '" ';
+      mlaHtml += '"' + esc(ensurePeriod(title)) + '" ';
+    }
+    var mlaTailParts = [];
+    var mlaTailHtmlParts = [];
+    if (container) {
+      mlaTailParts.push(container);
+      mlaTailHtmlParts.push("<em>" + esc(container) + "</em>");
+    } else if (publisher) {
+      mlaTailParts.push(publisher);
+      mlaTailHtmlParts.push(esc(publisher));
+    }
+    if (volume) { mlaTailParts.push("vol. " + volume); mlaTailHtmlParts.push("vol. " + esc(volume)); }
+    if (issue) { mlaTailParts.push("no. " + issue); mlaTailHtmlParts.push("no. " + esc(issue)); }
+    if (meta.year) { mlaTailParts.push(String(meta.year)); mlaTailHtmlParts.push(esc(String(meta.year))); }
+    if (pages) {
+      var pLabel = pages.indexOf("-") !== -1 || pages.indexOf("\u2013") !== -1 ? "pp. " + pages : "p. " + pages;
+      mlaTailParts.push(pLabel);
+      mlaTailHtmlParts.push(esc(pLabel));
+    }
+    if (doiUrl) {
+      mlaTailParts.push(doiUrl);
+      mlaTailHtmlParts.push('<a href="' + esc(doiUrl) + '" rel="noopener" target="_blank">' + esc(doiUrl) + "</a>");
+    }
+    if (mlaTailParts.length) {
+      mlaPlain += mlaTailParts.join(", ") + ".";
+      mlaHtml += mlaTailHtmlParts.join(", ") + ".";
+    }
+
+    // 4. Harvard
+    var harAuthor = formatAuthorsHarvard(authors);
+    var harPlain = (harAuthor ? harAuthor + " " : "") + "(" + year + ") ";
+    var harHtml = (harAuthor ? esc(harAuthor) + " " : "") + "(" + esc(year) + ") ";
+    if (meta.workType === "book") {
+      harPlain += title;
+      harHtml += "<em>" + esc(title) + "</em>";
+    } else {
+      harPlain += "'" + title + "'";
+      harHtml += "'" + esc(title) + "'";
+    }
+    if (container) {
+      harPlain += ", " + container;
+      harHtml += ", <em>" + esc(container) + "</em>";
+    }
+    if (volume) {
+      harPlain += ", " + volume + (issue ? "(" + issue + ")" : "");
+      harHtml += ", " + esc(volume) + (issue ? "(" + esc(issue) + ")" : "");
+    }
+    if (pages) {
+      harPlain += ", pp. " + pages;
+      harHtml += ", pp. " + esc(pages);
+    }
+    if (!container && publisher) {
+      harPlain += ", " + publisher;
+      harHtml += ", " + esc(publisher);
+    }
+    harPlain += ".";
+    harHtml += ".";
+    if (doiUrl) {
+      harPlain += " Available at: " + doiUrl + ".";
+      harHtml += ' Available at: <a href="' + esc(doiUrl) + '" rel="noopener" target="_blank">' + esc(doiUrl) + "</a>.";
+    }
+
+    // 5. IEEE
+    var ieeeAuthor = formatAuthorsIeee(authors);
+    var ieeeParts = [];
+    var ieeeHtmlParts = [];
+    if (ieeeAuthor) {
+      ieeeParts.push(ieeeAuthor);
+      ieeeHtmlParts.push(esc(ieeeAuthor));
+    }
+    if (meta.workType === "book") {
+      ieeeParts.push(title);
+      ieeeHtmlParts.push("<em>" + esc(title) + "</em>");
+    } else {
+      ieeeParts.push('"' + title + ',"');
+      ieeeHtmlParts.push('"' + esc(title) + ',"');
+    }
+    if (container) {
+      ieeeParts.push(container);
+      ieeeHtmlParts.push("<em>" + esc(container) + "</em>");
+    } else if (publisher) {
+      ieeeParts.push(publisher);
+      ieeeHtmlParts.push(esc(publisher));
+    }
+    if (volume) {
+      ieeeParts.push("vol. " + volume);
+      ieeeHtmlParts.push("vol. " + esc(volume));
+    }
+    if (issue) {
+      ieeeParts.push("no. " + issue);
+      ieeeHtmlParts.push("no. " + esc(issue));
+    }
+    if (pages) {
+      ieeeParts.push("pp. " + pages);
+      ieeeHtmlParts.push("pp. " + esc(pages));
+    }
+    if (meta.year) {
+      ieeeParts.push(String(meta.year));
+      ieeeHtmlParts.push(esc(String(meta.year)));
+    }
+    if (meta.doi) {
+      ieeeParts.push("doi: " + meta.doi);
+      ieeeHtmlParts.push('doi: <a href="' + esc(doiUrl) + '" rel="noopener" target="_blank">' + esc(meta.doi) + "</a>");
+    }
+    var ieeePlain = ieeeParts.join(", ").replace(/,", /g, '," ') + ".";
+    var ieeeHtml = ieeeHtmlParts.join(", ").replace(/,", /g, '," ') + ".";
+
+    // 6. BibTeX
+    var entryTypeMap = {
+      "journal-article": "article",
+      "proceedings-article": "inproceedings",
+      "book": "book",
+      "monograph": "book",
+      "book-chapter": "incollection"
+    };
+    var bibType = entryTypeMap[meta.workType] || "misc";
+    var citeKey = buildCiteKey(meta);
+    var bibLines = ["@" + bibType + "{" + citeKey + ","];
+    if (authors.length) {
+      var bibAuthors = authors.map(function (a) {
+        if (a.literal) return "{" + cleanBibVal(a.literal) + "}";
+        return a.given ? cleanBibVal(a.family + ", " + a.given) : cleanBibVal(a.family);
+      }).join(" and ");
+      bibLines.push("  author    = {" + bibAuthors + "},");
+    }
+    bibLines.push("  title     = {{" + cleanBibVal(title) + "}},");
+    if (container) {
+      var cField = bibType === "article" ? "journal  " : (bibType === "inproceedings" || bibType === "incollection" ? "booktitle" : "series   ");
+      bibLines.push("  " + cField + " = {" + cleanBibVal(container) + "},");
+    }
+    if (meta.year) bibLines.push("  year      = {" + cleanBibVal(meta.year) + "},");
+    if (volume) bibLines.push("  volume    = {" + cleanBibVal(volume) + "},");
+    if (issue) bibLines.push("  number    = {" + cleanBibVal(issue) + "},");
+    if (pages) bibLines.push("  pages     = {" + cleanBibVal(pages.replace("-", "--")) + "},");
+    if (publisher) bibLines.push("  publisher = {" + cleanBibVal(publisher) + "},");
+    if (meta.issns && meta.issns.length) bibLines.push("  issn      = {" + cleanBibVal(meta.issns[0]) + "},");
+    if (meta.doi) {
+      bibLines.push("  doi       = {" + meta.doi + "},");
+      bibLines.push("  url       = {" + doiUrl + "}");
+    } else if (bibLines[bibLines.length - 1].slice(-1) === ",") {
+      bibLines[bibLines.length - 1] = bibLines[bibLines.length - 1].slice(0, -1);
+    }
+    bibLines.push("}");
+
+    return {
+      citeKey: citeKey,
+      plain: {
+        apa: apaPlain.trim(),
+        chicago: chiPlain.trim(),
+        mla: mlaPlain.trim(),
+        harvard: harPlain.trim(),
+        ieee: ieeePlain.trim(),
+        bibtex: bibLines.join("\n")
+      },
+      html: {
+        apa: apaHtml.trim(),
+        chicago: chiHtml.trim(),
+        mla: mlaHtml.trim(),
+        harvard: harHtml.trim(),
+        ieee: ieeeHtml.trim()
+      }
+    };
+  }
+
+  function renderResults(meta, opts) {
+    opts = opts || {};
+    var citations = buildCitations(meta);
+    currentState = {
+      meta: meta,
+      citations: citations,
+      sourceMode: opts.sourceMode || "Offline manual entry",
+      retrievedAt: opts.retrievedAt || new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }),
+      updates: opts.updates || []
+    };
+
+    // Update-to / Post-publication alert
+    if (opts.liveLookup) {
+      if (currentState.updates.length) {
+        updateAlertEl.innerHTML =
+          '<div class="note" role="alert" style="margin:0;border-color:#8a2e2e;border-left-width:4px;background:#fbeeee">' +
+          '<strong style="color:#6e1d1d">Post-publication update notice recorded in Crossref (' + currentState.updates.length + ')</strong>' +
+          '<p style="margin:.4rem 0 .45rem">Crossref surfaces one or more updates linked to this DOI. Inspect the update record before relying on or citing this work.</p>' +
+          '<ul style="margin:0;padding-left:1.2rem">' +
+          currentState.updates.map(function (u) {
+            return "<li><strong>" + esc(u.label) + "</strong>" + (u.date ? " (" + esc(u.date) + ")" : "") +
+              (u.doi ? ' — <a href="https://doi.org/' + esc(u.doi) + '" rel="noopener" target="_blank">https://doi.org/' + esc(u.doi) + " ↗</a>" : "") + "</li>";
+          }).join("") +
+          "</ul></div>";
+      } else {
+        updateAlertEl.innerHTML =
+          '<p class="note" style="margin:0"><strong>Post-publication status:</strong> No post-publication updates recorded in Crossref for this DOI as of this check. Absence of a recorded update reflects Crossref\'s index at lookup time—always inspect the publisher landing page directly.</p>';
+      }
+    } else {
+      updateAlertEl.innerHTML =
+        '<p class="note" style="margin:0"><strong>Offline formatting mode:</strong> Formatted locally from manual fields. No Crossref lookup or <code>update-to</code> check was run for this record.</p>';
+    }
+
+    kpiSourceEl.textContent = opts.liveLookup ? "Crossref API" : "Offline local";
+    kpiUpdatesEl.textContent = opts.liveLookup ? String(currentState.updates.length) : "Not checked";
+    var leadAuthor = meta.authors && meta.authors[0] ? (meta.authors[0].family || meta.authors[0].literal || "Unattributed") : "Unattributed";
+    kpiLeadEl.textContent = leadAuthor + (meta.year ? " (" + meta.year + ")" : "");
+    recHeadingEl.textContent = meta.title || "Untitled record";
+    recRetrievedEl.textContent = (opts.liveLookup ? "Retrieved directly from Crossref REST API on " : "Formatted offline in your browser on ") + currentState.retrievedAt + ".";
+
+    // Journal checker button (#q=<issn> or container title)
+    var issnForCheck = meta.issns && meta.issns.length ? meta.issns[0] : "";
+    if (issnForCheck) {
+      checkJournalLink.href = "../predatory-journal-checker/#q=" + encodeURIComponent(issnForCheck);
+      checkJournalLink.textContent = "Check ISSN " + issnForCheck + " in Journal Checker →";
+      checkJournalLink.hidden = false;
+    } else if (meta.container) {
+      checkJournalLink.href = "../predatory-journal-checker/#q=" + encodeURIComponent(meta.container);
+      checkJournalLink.textContent = "Look up journal in Evidence Checker →";
+      checkJournalLink.hidden = false;
+    } else {
+      checkJournalLink.hidden = true;
+    }
+
+    // Bibliographic table
+    var srcLabel = opts.liveLookup ? "Crossref REST API" : "Manual entry (browser)";
+    var authorNames = (meta.authors || []).map(formatAuthorDirect).join("; ") || "—";
+    var tableRows = [
+      ["Title", meta.title || "—", srcLabel],
+      ["Authors", authorNames, srcLabel],
+      ["Publication year", meta.year || "—", srcLabel],
+      ["Work type", meta.workType || "—", srcLabel],
+      ["Journal / Container", meta.container || "—", srcLabel],
+      ["Volume / Issue / Pages", [meta.volume ? "Vol. " + meta.volume : "", meta.issue ? "Issue " + meta.issue : "", meta.pages ? "pp. " + meta.pages : ""].filter(Boolean).join(" · ") || "—", srcLabel],
+      ["Publisher", meta.publisher || "—", srcLabel],
+      ["ISSN(s)", meta.issns && meta.issns.length ? meta.issns.join(", ") : "—", srcLabel],
+      ["DOI", meta.doi ? '<a href="' + esc(doiLinkText(meta.doi)) + '" rel="noopener" target="_blank">' + esc(meta.doi) + " ↗</a>" : "—", srcLabel]
+    ];
+    metaRowsEl.innerHTML = tableRows.map(function (r, idx) {
+      var valCell = idx === 8 && meta.doi ? r[1] : esc(r[1]);
+      return "<tr><td><strong>" + esc(r[0]) + "</strong></td><td>" + valCell + '</td><td style="font-family:var(--mono);font-size:.76rem;color:var(--muted)">' + esc(r[2]) + "</td></tr>";
+    }).join("");
+
+    citEls.apa.innerHTML = citations.html.apa;
+    citEls.chicago.innerHTML = citations.html.chicago;
+    citEls.mla.innerHTML = citations.html.mla;
+    citEls.harvard.innerHTML = citations.html.harvard;
+    citEls.ieee.innerHTML = citations.html.ieee;
+    citEls.bibtex.textContent = citations.plain.bibtex;
+
+    outEl.hidden = false;
+    outEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function populateManualFromMeta(meta) {
+    manualFields.type.value = meta.workType && manualFields.type.querySelector('option[value="' + meta.workType + '"]') ? meta.workType : "journal-article";
+    manualFields.year.value = meta.year || "";
+    manualFields.title.value = meta.title || "";
+    manualFields.authors.value = (meta.authors || []).map(formatAuthorInverted).join("\n");
+    manualFields.container.value = meta.container || "";
+    manualFields.publisher.value = meta.publisher || "";
+    manualFields.volume.value = meta.volume || "";
+    manualFields.issue.value = meta.issue || "";
+    manualFields.pages.value = meta.pages || "";
+    manualFields.issn.value = meta.issns && meta.issns.length ? meta.issns.join(", ") : "";
+    manualFields.doi.value = meta.doi || "";
+  }
+
+  function setManualOpen(open) {
+    manualPanel.hidden = !open;
+    toggleManualBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function extractCrossrefMetadata(msg, doi) {
+    var dp = (msg.published && msg.published["date-parts"] && msg.published["date-parts"][0]) ||
+      (msg.issued && msg.issued["date-parts"] && msg.issued["date-parts"][0]) ||
+      (msg["published-print"] && msg["published-print"]["date-parts"] && msg["published-print"]["date-parts"][0]) ||
+      (msg["published-online"] && msg["published-online"]["date-parts"] && msg["published-online"]["date-parts"][0]) || null;
+    var year = dp && dp[0] ? String(dp[0]) : "";
+    var rawAuthors = Array.isArray(msg.author) ? msg.author : [];
+    var authors = rawAuthors.map(function (a) {
+      if (a.name && !a.family) return { literal: cleanMetaText(a.name) };
+      return {
+        family: cleanMetaText(a.family || ""),
+        given: cleanMetaText(a.given || "")
+      };
+    }).filter(function (a) { return a.family || a.literal; });
+
+    var updates = [];
+    if (Array.isArray(msg["update-to"])) {
+      msg["update-to"].forEach(function (u) {
+        var ud = (u.updated && u.updated["date-parts"] && u.updated["date-parts"][0]) || null;
+        updates.push({
+          type: cleanMetaText(u.type || "update"),
+          label: cleanMetaText(u.label || u.type || "Post-publication update"),
+          doi: cleanMetaText((u.updated && u.updated.DOI) || u.DOI || ""),
+          date: ud ? ud.join("-") : ""
+        });
+      });
+    }
+    if (Array.isArray(msg["updated-by"])) {
+      msg["updated-by"].forEach(function (u) {
+        var ud = (u.updated && u.updated["date-parts"] && u.updated["date-parts"][0]) || null;
+        updates.push({
+          type: cleanMetaText(u.type || "updated-by"),
+          label: cleanMetaText(u.label || u.type || "Publisher update"),
+          doi: cleanMetaText(u.DOI || ""),
+          date: ud ? ud.join("-") : ""
+        });
+      });
+    }
+
+    return {
+      workType: cleanMetaText(msg.type || "journal-article"),
+      title: cleanMetaText((msg.title && msg.title[0]) || ""),
+      authors: authors,
+      year: year,
+      container: cleanMetaText((msg["container-title"] && msg["container-title"][0]) || ""),
+      volume: cleanMetaText(msg.volume || ""),
+      issue: cleanMetaText(msg.issue || ""),
+      pages: cleanMetaText(msg.page || msg["article-number"] || ""),
+      publisher: cleanMetaText(msg.publisher || ""),
+      issns: Array.isArray(msg.ISSN) ? msg.ISSN.map(cleanMetaText).filter(Boolean) : [],
+      doi: cleanMetaText(msg.DOI || doi),
+      updates: updates
+    };
+  }
+
+  function lookupDoi(rawInput) {
+    var doi = normaliseDoi(rawInput);
+    if (!doi) {
+      lookupStatus.textContent = "Enter a valid DOI starting with 10. (for example 10.1016/j.cities.2023.104729).";
+      doiInput.focus();
+      return;
+    }
+    doiInput.value = doi;
+    lookupBtn.disabled = true;
+    lookupStatus.textContent = "Querying Crossref REST API directly from your browser for " + doi + "…";
+
+    var encodedDoi = encodeURIComponent(doi);
+    fetch("https://api.crossref.org/works/" + encodedDoi + "?" + MAILTO)
+      .then(function (resp) {
+        if (resp.status === 404) {
+          lookupStatus.textContent = "DOI not found in Crossref (404). If registered with DataCite or another agency, check doi.org or enter metadata manually offline below.";
+          setManualOpen(true);
+          manualFields.doi.value = doi;
+          return null;
+        }
+        if (resp.status === 429) {
+          lookupStatus.textContent = "Crossref rate limit reached. Wait a few seconds and try again, or use Offline / Manual Metadata Entry.";
+          return null;
+        }
+        if (!resp.ok) {
+          lookupStatus.textContent = "Crossref returned status " + resp.status + ". Check the DOI or use Offline / Manual Metadata Entry.";
+          return null;
+        }
+        return resp.json().then(function (payload) {
+          var msg = payload && payload.message;
+          if (!msg) {
+            lookupStatus.textContent = "Crossref returned an empty metadata payload.";
+            return;
+          }
+          var extracted = extractCrossrefMetadata(msg, doi);
+          populateManualFromMeta(extracted);
+          renderResults(extracted, { liveLookup: true, updates: extracted.updates, sourceMode: "Crossref REST API" });
+          lookupStatus.textContent = "Loaded metadata from Crossref for " + extracted.doi + ".";
+        });
+      })
+      .catch(function () {
+        lookupStatus.textContent = "Network request failed (offline or blocked by browser settings). Use Offline / Manual Metadata Entry below.";
+        setManualOpen(true);
+        if (!manualFields.doi.value) manualFields.doi.value = doi;
+      })
+      .finally(function () {
+        lookupBtn.disabled = false;
+      });
+  }
+
+  doiForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    lookupDoi(doiInput.value);
+  });
+
+  Array.prototype.slice.call(document.querySelectorAll(".sample-doi")).forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      doiInput.value = btn.getAttribute("data-doi") || "";
+      lookupDoi(doiInput.value);
+    });
+  });
+
+  loadOfflineSampleBtn.addEventListener("click", function () {
+    var sample = {
+      workType: "journal-article",
+      year: "2024",
+      title: "Alleviating urban poverty in India: The role of capabilities and entrepreneurship development",
+      authors: [
+        { family: "Singh", given: "Jaskirat" },
+        { family: "Singh", given: "Manjit" }
+      ],
+      container: "International Journal of Social Economics",
+      volume: "51",
+      issue: "10",
+      pages: "1314-1335",
+      publisher: "Emerald Publishing",
+      issns: ["0306-8293"],
+      doi: "10.1108/IJSE-07-2023-0514"
+    };
+    setManualOpen(true);
+    populateManualFromMeta(sample);
+    renderResults(sample, { liveLookup: false, sourceMode: "Offline manual entry" });
+    lookupStatus.textContent = "Loaded offline example locally with zero network requests.";
+  });
+
+  toggleManualBtn.addEventListener("click", function () {
+    setManualOpen(manualPanel.hidden);
+  });
+
+  applyManualBtn.addEventListener("click", function () {
+    var title = manualFields.title.value.trim();
+    if (!title) {
+      lookupStatus.textContent = "Enter a work title in the manual form first.";
+      manualFields.title.focus();
+      return;
+    }
+    var rawIssns = manualFields.issn.value.split(/[,;]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+    var meta = {
+      workType: manualFields.type.value,
+      title: title,
+      authors: parseAuthorsFromManual(manualFields.authors.value),
+      year: manualFields.year.value.trim(),
+      container: manualFields.container.value.trim(),
+      volume: manualFields.volume.value.trim(),
+      issue: manualFields.issue.value.trim(),
+      pages: manualFields.pages.value.trim(),
+      publisher: manualFields.publisher.value.trim(),
+      issns: rawIssns,
+      doi: normaliseDoi(manualFields.doi.value) || manualFields.doi.value.trim()
+    };
+    renderResults(meta, { liveLookup: false, sourceMode: "Offline manual entry" });
+    lookupStatus.textContent = "Formatted offline metadata locally.";
+  });
+
+  clearManualBtn.addEventListener("click", function () {
+    Object.keys(manualFields).forEach(function (k) {
+      if (k !== "type") manualFields[k].value = "";
+    });
+    manualFields.type.value = "journal-article";
+    lookupStatus.textContent = "Cleared manual metadata fields.";
+  });
+
+  editInManualBtn.addEventListener("click", function () {
+    setManualOpen(true);
+    manualFields.title.focus();
+    manualPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  function copyWithStatus(text, label) {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+      copyStatusEl.textContent = "Clipboard unavailable in this browser; select and copy manually.";
+      return;
+    }
+    navigator.clipboard.writeText(text).then(function () {
+      copyStatusEl.textContent = "Copied " + label + ".";
+      setTimeout(function () { copyStatusEl.textContent = ""; }, 2400);
+    }, function () {
+      copyStatusEl.textContent = "Could not access clipboard; select and copy manually.";
+    });
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll(".copy-style")).forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (!currentState) return;
+      var styleKey = btn.getAttribute("data-style");
+      copyWithStatus(currentState.citations.plain[styleKey], styleKey.toUpperCase());
+    });
+  });
+
+  copyAllBtn.addEventListener("click", function () {
+    if (!currentState) return;
+    var p = currentState.citations.plain;
+    var bundle = [
+      "APA 7th:\n" + p.apa,
+      "Chicago (Author-Date):\n" + p.chicago,
+      "MLA 9th:\n" + p.mla,
+      "Harvard:\n" + p.harvard,
+      "IEEE:\n" + p.ieee,
+      "BibTeX:\n" + p.bibtex
+    ].join("\n\n");
+    copyWithStatus(bundle, "all 6 citation formats");
+  });
+
+  downloadBibBtn.addEventListener("click", function () {
+    if (!currentState) return;
+    var blob = new Blob([currentState.citations.plain.bibtex + "\n"], { type: "application/x-bibtex;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = currentState.citations.citeKey + ".bib";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    exportStatusEl.textContent = "Downloaded " + currentState.citations.citeKey + ".bib.";
+  });
+
+  exportDoiBtn.addEventListener("click", function () {
+    if (!currentState) {
+      exportStatusEl.textContent = "Look up a DOI or format manual metadata first.";
+      return;
+    }
+    if (!window.GurjasExport) {
+      exportStatusEl.textContent = "Export helper failed to load; use Copy or Download .bib instead.";
+      return;
+    }
+    window.GurjasExport.download({
+      toolId: "doi-citation-formatter",
+      toolName: "DOI Lookup & Citation Formatter",
+      methodVersion: "1.0",
+      inputs: {
+        doi: currentState.meta.doi || "(offline manual entry)",
+        sourceMode: currentState.sourceMode
+      },
+      results: {
+        metadata: currentState.meta,
+        updateNotices: currentState.updates,
+        citations: currentState.citations.plain
+      },
+      limitations: [
+        "Outputs depend strictly on Crossref-deposited metadata or user-entered manual metadata.",
+        "Special characters, sentence-case rules, diacritics and institutional style quirks must be verified against the publisher PDF before submission.",
+        "An empty update-to array in Crossref does not replace checking the publisher landing page for current corrections or retractions."
+      ],
+      decisionBoundary: "Formatting aid only; does not verify bibliographic accuracy or publication standing without inspecting the primary source."
+    }).then(function () {
+      exportStatusEl.textContent = "Audit record downloaded (.md and .json).";
+    }, function () {
+      exportStatusEl.textContent = "Browser blocked file download; use Copy all 5 formats instead.";
+    });
+  });
+
+  // Pre-fill hash DOI (#q=... or #doi=...) without making an automatic network request
+  (function initHash() {
+    var hash = window.location.hash || "";
+    var match = hash.match(/[#&](?:q|doi)=([^&]+)/i);
+    if (match && match[1]) {
+      try {
+        doiInput.value = decodeURIComponent(match[1]);
+      } catch (err) {
+        doiInput.value = match[1];
+      }
+    }
+  })();
+
+  var yr = document.getElementById("yr");
+  if (yr) yr.textContent = new Date().getFullYear();
+})();
+</script>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img src="../../assets/gurjas-mark.png" alt="" width="34" height="34" loading="lazy">
+      <p><strong>Gurjas Evidence and Policy Analytics</strong><br>Evidence-led decisions for institutions, policy and impact.</p>
+      <p class="foot-meta">Registered Micro Enterprise · UDYAM-PB-17-0132009<br>Patiala, Punjab, India · Serving India, Canada &amp; global clients (remote)</p>
+      <p class="foot-meta"><a href="tel:+919877295825" style="color:inherit">+91 98772 95825</a> · <a href="https://wa.me/919877295825" rel="noopener" style="color:inherit">WhatsApp</a> · <a href="mailto:support@gurjas.org" style="color:inherit">support@gurjas.org</a></p>
+    </div>
+    <nav aria-label="Footer — practice"><h2 class="foot-h">Practice</h2><ul>
+      <li><a href="../../about/">About</a></li><li><a href="../../services/">Services</a></li>
+      <li><a href="../../methods/">Methodology</a></li><li><a href="../../research/">Research</a></li>
+      <li><a href="../../publications/">Publications</a></li><li><a href="../../tools/">Research Tools</a></li></ul></nav>
+    <nav aria-label="Footer — organisation"><h2 class="foot-h">Organisation</h2><ul>
+      <li><a href="../../people/">People</a></li>
+      <li><a href="../../resources/">Resource Centre</a></li><li><a href="../../contact/">Contact</a></li></ul></nav>
+    <nav aria-label="Footer — governance"><h2 class="foot-h">Governance</h2><ul>
+      <li><a href="../../governance/">Ethics &amp; Governance</a></li>
+      <li><a href="../../ethics-charter/">Ethics Charter</a></li>
+      <li><a href="../../faq/">FAQ</a></li>
+      <li><a href="../../privacy/">Privacy Policy</a></li><li><a href="../../terms/">Terms of Use</a></li></ul></nav>
+  </div>
+  <div class="wrap foot-base">
+    <p>© <span id="yr">2026</span> Gurjas Evidence and Policy Analytics. All rights reserved. Original content, research and tools; text and code may not be copied or reproduced without permission.</p>
+    <p>Our claims are built to be checked. Citations, review record and metrics link to independent third-party sources — <a href="https://orcid.org/0000-0003-0337-7885" rel="noopener">ORCID</a>, <a href="https://scholar.google.com/citations?user=d8Kd4ywAAAAJ" rel="noopener">Google Scholar</a>, <a href="https://researchid.co/jasky786" rel="noopener">ResearchID</a> and <a href="https://www.webofscience.com/wos/author/record/IQW-3142-2023" rel="noopener">Web of Science</a> — that only the named author can hold.</p>
+  </div>
+</footer>
+<script src="../../script.js?v=11" defer></script>
+</body>
+</html>

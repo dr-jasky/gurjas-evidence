@@ -32,8 +32,8 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap" media="print" onload="this.media=&#39;all&#39;">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap"></noscript>
-<link rel="preload" as="style" href="../style.css?v=12">
-<link rel="stylesheet" href="../style.css?v=12">
+<link rel="preload" as="style" href="../style.css?v=30">
+<link rel="stylesheet" href="../style.css?v=30">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://gurjas.org/#org", "name": "Gurjas Evidence and Policy Analytics", "alternateName": "Gurjas", "url": "https://gurjas.org/", "logo": {"@type": "ImageObject", "url": "https://gurjas.org/assets/gurjas-logo.png"}, "email": "support@gurjas.org", "foundingDate": "2026-06-29", "founder": {"@type": "Person", "name": "Gurpreet Kaur"}, "address": {"@type": "PostalAddress", "addressLocality": "Patiala", "addressRegion": "Punjab", "addressCountry": "IN"}, "identifier": {"@type": "PropertyValue", "propertyID": "Udyam Registration Number", "value": "UDYAM-PB-17-0132009"}, "description": "An independent, women-led research and policy analytics practice providing evidence synthesis, impact evaluation, policy analysis and institutional advisory.", "knowsAbout": ["Financial inclusion", "Digital public infrastructure", "Impact evaluation", "Policy analysis", "Urban poverty", "Research methodology"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://gurjas.org/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://gurjas.org/contact/"}]}]}</script>
 </head>
 <body>
@@ -52,6 +52,7 @@
         <span class="nav-trust-h">Verified externally</span>
         <a href="https://orcid.org/0000-0003-0337-7885" rel="noopener">ORCID ↗</a>
         <a href="https://scholar.google.com/citations?user=d8Kd4ywAAAAJ" rel="noopener">Google Scholar ↗</a>
+        <a href="https://researchid.co/jasky786" rel="noopener">ResearchID ↗</a>
         <a href="https://www.webofscience.com/wos/author/record/IQW-3142-2023" rel="noopener">Web of Science ↗</a>
       </div>
     </nav>
@@ -139,6 +140,42 @@
             <label for="cf-when">Expected timeline</label>
             <input id="cf-when" name="timeline" type="text" placeholder="e.g. proposal due 30 September; accreditation visit in March">
           </div>
+          <details class="scoping-helper" id="scoping-helper">
+            <summary>Optional: Build a structured scoping brief</summary>
+            <div class="scoping-helper__body">
+              <div class="form-row">
+                <div class="field">
+                  <label for="sh-deliverable">Primary output needed</label>
+                  <select id="sh-deliverable">
+                    <option value="Research design &amp; methodology audit">Research design &amp; methodology audit</option>
+                    <option value="Statistical / SEM / econometric modelling review">Statistical / SEM / econometric modelling review</option>
+                    <option value="NAAC / IQAC evidence readiness mapping">NAAC / IQAC evidence readiness mapping</option>
+                    <option value="Research integrity &amp; journal verification diagnostic">Research integrity &amp; journal verification diagnostic</option>
+                    <option value="Impact evaluation &amp; indicator framework">Impact evaluation &amp; indicator framework</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="sh-audience">Primary review audience</label>
+                  <select id="sh-audience">
+                    <option value="Journal peer reviewers / editor">Journal peer reviewers / editor</option>
+                    <option value="Doctoral committee / viva examiner">Doctoral committee / viva examiner</option>
+                    <option value="NAAC / IQAC or institutional governance">NAAC / IQAC or institutional governance</option>
+                    <option value="Funder / CSR / policy board">Funder / CSR / policy board</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="sh-ethics">Data &amp; ethics state</label>
+                <select id="sh-ethics">
+                  <option value="De-identified dataset available; ethics approval obtained">De-identified dataset available; ethics approval obtained</option>
+                  <option value="Pre-data collection / instrument design stage">Pre-data collection / instrument design stage</option>
+                  <option value="Institutional documents only (no participant records)">Institutional documents only (no participant records)</option>
+                  <option value="Unsure — need scoping guidance first">Unsure — need scoping guidance first</option>
+                </select>
+              </div>
+              <button type="button" class="copy-chip" id="sh-apply">Draft into message box ↓</button>
+            </div>
+          </details>
           <div class="field">
             <label for="cf-msg">Project objective &amp; expected output <span class="req">*</span></label>
             <textarea id="cf-msg" name="message" required placeholder="Briefly describe your research problem and what you need delivered — report, analysis, brief, documentation or mentoring…"></textarea>
@@ -181,16 +218,39 @@
   </div>
 </section>
 
-<section class="alt">
-  <div class="wrap prose">
-    <h2>What to include in your first note</h2>
-    <ul>
-      <li><strong>Objective</strong> — the decision, publication or institutional requirement the work must serve.</li>
-      <li><strong>Data status</strong> — whether data exists, is being collected, or needs to be designed from scratch.</li>
-      <li><strong>Timeline</strong> — real deadlines, including submission or accreditation dates.</li>
-      <li><strong>Expected output</strong> — report, analysis, brief, documentation, mentoring or a combination.</li>
-    </ul>
-    <p>We typically respond within two working days. Engagements begin only after a written scope is agreed, and all correspondence is treated as confidential under our <a href="../governance/#data">data protection statement</a>.</p>
+<section class="band-cream" aria-labelledby="first-note-title">
+  <div class="wrap">
+    <div class="section-h">
+      <span class="eyebrow">Engagement brief checklist</span>
+      <h2 id="first-note-title">What to include in your first note</h2>
+      <p class="lede">We typically respond within two working days. Engagements begin only after a written scope is agreed, and all correspondence is treated as confidential under our <a href="../governance/#data">data protection statement</a>.</p>
+    </div>
+    <div class="grid g2">
+      <article class="card">
+        <span class="num">01</span>
+        <h3>Objective</h3>
+        <p>The decision, publication or institutional requirement the work must serve.</p>
+      </article>
+      <article class="card">
+        <span class="num">02</span>
+        <h3>Data status</h3>
+        <p>Whether data exists, is being collected, or needs to be designed from scratch.</p>
+      </article>
+      <article class="card">
+        <span class="num">03</span>
+        <h3>Timeline</h3>
+        <p>Real deadlines, including submission, committee or accreditation dates.</p>
+      </article>
+      <article class="card">
+        <span class="num">04</span>
+        <h3>Expected output</h3>
+        <p>Report, analysis, brief, documentation, mentoring or a combination.</p>
+      </article>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-solid" href="../services/">Compare Services &amp; Scope Bands →</a>
+      <a class="btn btn-ghost" href="../ethics-charter/">Read Ethics Charter</a>
+    </div>
   </div>
 </section>
 
@@ -208,7 +268,7 @@
       <li><a href="../methods/">Methodology</a></li><li><a href="../research/">Research</a></li>
       <li><a href="../publications/">Publications</a></li><li><a href="../tools/">Research Tools</a></li></ul></nav>
     <nav aria-label="Footer — organisation"><h2 class="foot-h">Organisation</h2><ul>
-      <li><a href="../people/">People</a></li><li><a href="../advisory/">Advisory Board</a></li>
+      <li><a href="../people/">People</a></li>
       <li><a href="../resources/">Resource Centre</a></li><li><a href="../contact/">Contact</a></li></ul></nav>
     <nav aria-label="Footer — governance"><h2 class="foot-h">Governance</h2><ul>
       <li><a href="../governance/">Ethics &amp; Governance</a></li>
@@ -218,9 +278,33 @@
   </div>
   <div class="wrap foot-base">
     <p>© <span id="yr">2026</span> Gurjas Evidence and Policy Analytics. All rights reserved. Original content, research and tools; text and code may not be copied or reproduced without permission.</p>
-    <p>Our claims are built to be checked. Citations, review record and metrics link to independent third-party sources — <a href="https://orcid.org/0000-0003-0337-7885" rel="noopener">ORCID</a>, <a href="https://scholar.google.com/citations?user=d8Kd4ywAAAAJ" rel="noopener">Google Scholar</a> and <a href="https://www.webofscience.com/wos/author/record/IQW-3142-2023" rel="noopener">Web of Science</a> — that only the named author can hold. Advisors serve in a non-executive, voluntary capacity; affiliations are for identification only and do not imply endorsement.</p>
+    <p>Our claims are built to be checked. Citations, review record and metrics link to independent third-party sources — <a href="https://orcid.org/0000-0003-0337-7885" rel="noopener">ORCID</a>, <a href="https://scholar.google.com/citations?user=d8Kd4ywAAAAJ" rel="noopener">Google Scholar</a>, <a href="https://researchid.co/jasky786" rel="noopener">ResearchID</a> and <a href="https://www.webofscience.com/wos/author/record/IQW-3142-2023" rel="noopener">Web of Science</a> — that only the named author can hold.</p>
   </div>
 </footer>
-<script src="../script.js?v=11" defer></script>
+<script src="../script.js?v=30" defer></script>
+<script>
+(function(){
+  var btn = document.getElementById("sh-apply");
+  var msg = document.getElementById("cf-msg");
+  if (!btn || !msg) return;
+  btn.addEventListener("click", function(){
+    var deliv = document.getElementById("sh-deliverable").value;
+    var aud = document.getElementById("sh-audience").value;
+    var eth = document.getElementById("sh-ethics").value;
+    var when = (document.getElementById("cf-when").value || "").trim();
+    var lines = [
+      "Primary output requested: " + deliv,
+      "Review audience: " + aud,
+      "Data & ethics state: " + eth,
+      when ? "Expected timeline: " + when : "",
+      "Core decision / research question: [Add 2-3 sentences describing your study or institutional context]"
+    ].filter(Boolean);
+    msg.value = msg.value.trim() ? msg.value.trim() + "\n\n---\n" + lines.join("\n") : lines.join("\n");
+    btn.textContent = "Draft inserted";
+    msg.focus();
+    setTimeout(function(){ btn.textContent = "Draft into message box ↓"; }, 1800);
+  });
+})();
+</script>
 </body>
 </html>

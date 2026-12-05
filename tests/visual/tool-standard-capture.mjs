@@ -11,8 +11,8 @@ const viewports = [
   { name: 'mobile', width: 390, height: 844 },
 ];
 
-if (contracts.tools.length !== 11) {
-  throw new Error('Tool Standard visual capture requires exactly eleven governed tools.');
+if (contracts.tools.length !== 18) {
+  throw new Error('Tool Standard visual capture requires exactly eighteen governed tools.');
 }
 
 await mkdir(outputDirectory, { recursive: true });
@@ -131,4 +131,4 @@ await writeFile(
   `${JSON.stringify(results, null, 2)}\n`,
 );
 
-console.log(`Captured ${results.length} Tool Standard panels across eleven tools and two viewports.`);
+console.log(`Captured ${results.length} Tool Standard panels across eighteen tools and two viewports.`);

@@ -104,16 +104,14 @@
       "@id": "https://gurjas.org/people/#jaskirat-singh",
       "name": "Dr. Jaskirat Singh",
       "honorificPrefix": "Dr.",
-      "jobTitle": "Principal Consultant & Chief Methodologist",
+      "jobTitle": "Pro Bono Chief Consultant",
       "url": "https://gurjas.org/people/#jaskirat-singh",
-      "worksFor": {
-        "@id": "https://gurjas.org/#org"
-      },
       "sameAs": [
         "https://orcid.org/0000-0003-0337-7885",
         "https://scholar.google.com/citations?user=d8Kd4ywAAAAJ",
         "https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=7349141",
-        "https://www.webofscience.com/wos/author/record/IQW-3142-2023"
+        "https://www.webofscience.com/wos/author/record/IQW-3142-2023",
+        "https://researchid.co/jasky786"
       ],
       "knowsAbout": [
         "Structural equation modelling",
@@ -446,6 +444,139 @@
         "@id": "https://gurjas.org/#org"
       },
       "description": "Selected Indian research funding schemes with official source links and dated verification limits; this is not a live grant availability feed."
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://gurjas.org/tools/sample-size-calculator/#application",
+      "name": "Survey Sample Size & Power Explorer",
+      "url": "https://gurjas.org/tools/sample-size-calculator/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any modern web browser",
+      "softwareVersion": "1.0",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "INR"
+      },
+      "publisher": {
+        "@id": "https://gurjas.org/#org"
+      },
+      "description": "Browser-local sample size explorer computing Cochran infinite-population, finite-population corrected, design-effect and two-group comparison estimates with explicit methodological assumptions."
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://gurjas.org/tools/htmt-discriminant-validity-checker/#application",
+      "name": "HTMT & Fornell–Larcker Checker",
+      "url": "https://gurjas.org/tools/htmt-discriminant-validity-checker/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any modern web browser",
+      "softwareVersion": "1.0",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "INR"
+      },
+      "publisher": {
+        "@id": "https://gurjas.org/#org"
+      },
+      "description": "Browser-local discriminant validity calculator comparing HTMT ratios and Fornell–Larcker AVE square-root bounds against disclosed thresholds."
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://gurjas.org/tools/doi-citation-formatter/#application",
+      "name": "DOI Lookup & Citation Formatter",
+      "url": "https://gurjas.org/tools/doi-citation-formatter/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any modern web browser",
+      "softwareVersion": "1.0",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "INR"
+      },
+      "publisher": {
+        "@id": "https://gurjas.org/#org"
+      },
+      "description": "Resolves DOIs via the public Crossref API (or offline entry), surfaces update-to notices and formats editable APA 7th, Chicago, MLA 9th, Harvard, IEEE and BibTeX draft citations for manual verification."
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://gurjas.org/tools/research-grant-budget-planner/#application",
+      "name": "Research Grant Budget & Compliance Planner",
+      "url": "https://gurjas.org/tools/research-grant-budget-planner/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any modern web browser",
+      "softwareVersion": "1.0",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "INR"
+      },
+      "publisher": {
+        "@id": "https://gurjas.org/#org"
+      },
+      "description": "Browser-local research grant budget worksheet for structuring project cost heads, institutional overhead caps and verification checklists without determining funder eligibility."
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://gurjas.org/tools/effect-size-converter/#application",
+      "name": "Effect Size & Metric Converter",
+      "url": "https://gurjas.org/tools/effect-size-converter/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any modern web browser",
+      "softwareVersion": "1.0",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "INR"
+      },
+      "publisher": {
+        "@id": "https://gurjas.org/#org"
+      },
+      "description": "Browser-local effect size converter translating between Cohen's d, Hedges' g, Pearson's r, Fisher's z, Odds Ratio, eta-squared and Cohen's f-squared with Borenstein conversion assumption notes."
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://gurjas.org/tools/prisma-flow-builder/#application",
+      "name": "PRISMA 2020 Screening & Attrition Flow Builder",
+      "url": "https://gurjas.org/tools/prisma-flow-builder/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any modern web browser",
+      "softwareVersion": "1.0",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "INR"
+      },
+      "publisher": {
+        "@id": "https://gurjas.org/#org"
+      },
+      "description": "Browser-local PRISMA 2020 systematic-review screening count conservation checker and printable SVG flow diagram generator."
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://gurjas.org/tools/disclosure-statement-builder/#application",
+      "name": "CRediT, AI & COI Disclosure Generator",
+      "url": "https://gurjas.org/tools/disclosure-statement-builder/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any modern web browser",
+      "softwareVersion": "1.0",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "INR"
+      },
+      "publisher": {
+        "@id": "https://gurjas.org/#org"
+      },
+      "description": "Browser-local submission disclosure drafting aid covering NISO CRediT author contributions, generative-AI assistance, funding acknowledgements and conflict-of-interest statements."
     }
   ]
 }

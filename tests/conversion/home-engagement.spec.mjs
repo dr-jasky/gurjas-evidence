@@ -16,70 +16,76 @@ function check(condition, message) {
   }
 }
 
-function count(source, pattern) {
-  return (source.match(pattern) || []).length;
+function section(id) {
+  const match = html.match(new RegExp(`<section[^>]+id="${id}"[\\s\\S]*?<\\/section>`, "i"));
+  return match ? match[0] : "";
 }
 
-const sectionMatches = html.match(/<section class="home-engagement-pathway"[\s\S]*?<\/section>/g) || [];
-const section = sectionMatches[0] || "";
+const pathways = section("pathways");
+const execution = section("execution");
+const ethics = section("ethics");
+const intake = section("intake");
 
-check(
-  sectionMatches.length === 1,
-  "the generated homepage contains exactly one engagement journey"
-);
-check(
-  /^<section class="home-engagement-pathway"[^>]+aria-labelledby="home-engagement-title"/.test(section),
-  "the engagement journey is exposed as a labelled section"
-);
-check(
-  /<h2[^>]+id="home-engagement-title"/.test(section),
-  "the journey has a stable section heading"
-);
-check(
-  /<ol class="home-engagement-steps"/.test(section) &&
-  count(section, /<li><span>0[123]<\/span>/g) === 3,
-  "the three-step process is represented as one ordered list"
-);
+check(pathways.length > 0 && html.includes('aria-labelledby="pathways-heading"'), "the generated homepage exposes a labelled pathways section");
+check((pathways.match(/class="gj-pathway-col"/g) || []).length === 3, "the pathways ledger renders three audience columns");
 
-const requiredRoutes = [
+for (const route of [
+  "services/research-integrity/",
   "services/naac-evidence-readiness/",
   "services/impact-evaluation/",
   "services/research-methods/",
-  "ethics-charter/",
-  "evidence/",
   "services/",
-  "contact/"
-];
-for (const route of requiredRoutes) {
-  check(section.includes(`href="${route}"`), `the journey links to ${route}`);
+  "knowledge/",
+]) {
+  check(pathways.includes(`href="${route}"`), `the pathways section links to ${route}`);
+}
+
+check(execution.length > 0 && html.includes('id="execution-heading"'), "the execution section has a stable section heading");
+check(
+  /<ol class="gj-rail-grid"/.test(execution) &&
+  (execution.match(/class="gj-phase-dot">0[1-4]</g) || []).length === 4,
+  "the four-phase execution sequence is represented as one ordered milestone rail"
+);
+
+check(ethics.length > 0 && ethics.includes('href="ethics-charter/"'), "the homepage ethics anchor links to the Ethics Charter");
+
+check(intake.length > 0 && html.includes('id="intake-heading"'), "the intake section has a stable section heading");
+check(
+  /<ol class="gj-checklist"/.test(intake) &&
+  (intake.match(/class="gj-check-num">0[1-4]</g) || []).length === 4,
+  "the scoping checklist renders four ordered intake requirements"
+);
+for (const route of ["contact/", "services/"]) {
+  check(intake.includes(`href="${route}"`), `the intake section links to ${route}`);
 }
 
 const requiredIdeas = [
-  "The decision or submission at stake",
-  "What evidence already exists",
-  "The deadline and review audience",
+  "decision, accreditation, or publication at stake",
+  "data or institutional records already exist",
+  "deadline and review audience",
   "confidentiality or governance constraints",
-  "smallest useful scope"
+  "two working days",
 ];
 for (const idea of requiredIdeas) {
-  check(section.toLowerCase().includes(idea.toLowerCase()), `the journey preserves: ${idea}`);
+  check(intake.toLowerCase().includes(idea.toLowerCase()), `the intake journey preserves: ${idea}`);
 }
 
+const engagementScope = [pathways, execution, ethics, intake].join("\n");
 const prohibitedClaims = [
   /guaranteed outcome/i,
   /guaranteed publication/i,
   /guaranteed accreditation/i,
   /100% success/i,
   /best consultancy/i,
-  /market leader/i
+  /market leader/i,
 ];
 for (const pattern of prohibitedClaims) {
-  check(!pattern.test(section), `the engagement journey excludes unsupported claim ${pattern}`);
+  check(!pattern.test(engagementScope), `the engagement journey excludes unsupported claim ${pattern}`);
 }
 
 check(
-  html.includes('assets/home-engagement.css?v=1'),
-  "the generated homepage loads the governed engagement stylesheet"
+  html.includes('style.css?v=30'),
+  "the generated homepage loads the unified governed stylesheet"
 );
 
 if (failures) {

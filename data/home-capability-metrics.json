@@ -32,7 +32,7 @@
     },
     {
       "id": "public_tools",
-      "display": "11",
+      "display": "18",
       "factPaths": [
         "toolCount"
       ],
@@ -60,7 +60,7 @@
   ],
   "supportingRecord": {
     "id": "principal_record",
-    "classification": "principal-consultant-record",
+    "classification": "pro-bono-contributor-record",
     "factPaths": [
       "metrics.journalArticles",
       "metrics.bookChapters",
@@ -75,6 +75,6 @@
       "author-profile-metrics"
     ],
     "reviewed": "2026-07-15",
-    "limitation": "These are the Principal Consultant's dated profile and publication records, not Gurjas organisational performance metrics."
+    "limitation": "These are Dr. Jaskirat Singh's dated profile and publication records (Pro Bono Chief Consultant), not Gurjas organisational performance metrics."
   }
 }

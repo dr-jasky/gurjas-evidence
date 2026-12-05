@@ -1,12 +1,12 @@
 .services-clinic-note {
   margin: 0;
-  padding: clamp(2rem, 5vw, 4rem) max(5vw, calc((100vw - 1180px) / 2));
-  background: #f6f0e4;
-  border-block: 1px solid rgba(6, 38, 78, 0.14);
+  padding: clamp(2.5rem, 5vw, 4.25rem) max(5vw, calc((100vw - 1160px) / 2));
+  background: var(--cream, #f4f0e6);
+  border-block: 1px solid var(--line, #e6e1d3);
 }
 
 .services-clinic-note .eyebrow {
-  color: #6b4b08;
+  color: var(--gold-ink, #7d5f24);
 }
 
 .services-clinic-note h2 {

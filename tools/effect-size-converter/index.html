@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Non-essential analytics load only after explicit consent through script.js. -->
+<title>Effect Size &amp; Metric Converter | d, g, r, OR, η² &amp; f² | Gurjas</title>
+<meta name="description" content="Convert effect sizes across Cohen's d, Hedges' g, Pearson's r, Fisher's z, Odds Ratio (OR), eta-squared and Cohen's f² with unequal-group-size adjustment, assumption warnings and APA export locally in your browser.">
+<link rel="canonical" href="https://gurjas.org/tools/effect-size-converter/">
+<meta name="author" content="Gurjas Evidence and Policy Analytics">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#041226">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gurjas Evidence and Policy Analytics">
+<meta property="og:title" content="Effect Size &amp; Metric Converter | Gurjas">
+<meta property="og:description" content="Convert Cohen's d, Hedges' g, Pearson's r, Fisher's z, Odds Ratio, eta-squared and Cohen's f² with transparent Borenstein et al. (2009) formulas and APA export.">
+<meta property="og:url" content="https://gurjas.org/tools/effect-size-converter/">
+<meta property="og:image" content="https://gurjas.org/assets/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Effect Size &amp; Metric Converter | Gurjas">
+<meta name="twitter:description" content="Convert d, Hedges' g, r, Fisher's z, OR, eta-squared and Cohen's f² locally in your browser.">
+<meta name="twitter:image" content="https://gurjas.org/assets/og-preview.png">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap" media="print" onload="this.media=&#39;all&#39;">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,320;0,9..144,340;0,9..144,420;0,9..144,450;0,9..144,550;1,9..144,320;1,9..144,380;1,9..144,450&family=Newsreader:ital,wght@1,300..600&family=Spline+Sans+Mono:wght@400;500;700&display=swap"></noscript>
+<link rel="preload" as="style" href="../../style.css?v=30">
+<link rel="stylesheet" href="../../style.css?v=30">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gurjas.org/#org","name":"Gurjas Evidence and Policy Analytics","alternateName":"Gurjas","url":"https://gurjas.org/","logo":{"@type":"ImageObject","url":"https://gurjas.org/assets/gurjas-logo.png"},"email":"support@gurjas.org","foundingDate":"2026-06-29","founder":{"@type":"Person","name":"Gurpreet Kaur"},"address":{"@type":"PostalAddress","addressLocality":"Patiala","addressRegion":"Punjab","addressCountry":"IN"},"identifier":{"@type":"PropertyValue","propertyID":"Udyam Registration Number","value":"UDYAM-PB-17-0132009"},"description":"An independent, women-led research and policy analytics practice providing evidence synthesis, impact evaluation, policy analysis and institutional advisory.","knowsAbout":["Effect size conversion","Meta-analysis","Cohen's d","Hedges' g","Odds ratio conversion","Statistical synthesis"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gurjas.org/"},{"@type":"ListItem","position":2,"name":"Research Tools","item":"https://gurjas.org/tools/"},{"@type":"ListItem","position":3,"name":"Effect Size & Metric Converter","item":"https://gurjas.org/tools/effect-size-converter/"}]},{"@type":"SoftwareApplication","name":"Effect Size & Metric Converter","url":"https://gurjas.org/tools/effect-size-converter/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","softwareVersion":"1.0","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@id":"https://gurjas.org/#org"},"description":"Browser-local meta-analytic and statistical effect size converter across Cohen's d, Hedges' g, Pearson's r, Fisher's z, Odds Ratio (OR / ln OR), eta-squared and Cohen's f² using Borenstein et al. (2009) and Hedges (1981) transformations."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does unequal group sizing affect the conversion between Cohen's d and Pearson's r?","acceptedAnswer":{"@type":"Answer","text":"When group sizes n1 and n2 differ, Borenstein et al. (2009) replace the balanced factor 4 with a = (n1 + n2)^2 / (n1 * n2) in r = d / sqrt(d^2 + a). Because a increases as group allocation becomes unbalanced, ignoring unequal n1 and n2 overstates the corresponding point-biserial correlation r."}},{"@type":"Question","name":"Why does Hedges' g differ from Cohen's d in small samples?","acceptedAnswer":{"@type":"Answer","text":"Cohen's d exhibits a slight upward bias when degrees of freedom df = n1 + n2 - 2 are small. Hedges (1981) multiplies d by the correction factor J = 1 - 3 / (4*df - 1) to produce an unbiased standardized mean difference g; as sample size grows, J approaches 1.0."}},{"@type":"Question","name":"What assumptions underlie converting an Odds Ratio (OR) to Cohen's d?","acceptedAnswer":{"@type":"Answer","text":"The Hasselblad and Hedges (1995) and Borenstein et al. (2009) formula d = ln(OR) * sqrt(3) / pi assumes an underlying continuous variable following a logistic distribution with variance pi^2 / 3 across groups. If outcomes reflect skewed survival times or extreme base rates, check sensitivity rather than treating the transformed d as exact."}},{"@type":"Question","name":"Why do eta-squared and Cohen's f² lose effect direction during conversion?","acceptedAnswer":{"@type":"Answer","text":"Because eta-squared (r^2) and Cohen's f^2 (r^2 / (1 - r^2)) are squared variance-explained ratios, both positive and negative effects map to identical non-negative numbers. Always verify the direction of the underlying mean difference or regression slope before pooling converted estimates in a meta-analysis."}}]}</script>
+</head>
+<body class="tool-page">
+<canvas class="evidence-field" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../../" aria-label="Gurjas Evidence and Policy Analytics — home">
+      <img src="../../assets/gurjas-mark.png" alt="" width="44" height="44">
+      <span class="brand-t">Gurjas<em>Evidence &amp; Policy Analytics</em></span>
+    </a>
+    <button class="nav-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="site-nav" aria-label="Primary">
+      <ul><li><a href="../../about/">About</a></li><li><a href="../../services/">Services</a></li><li><a href="../../tools/" aria-current="page">Tools</a></li><li><a href="../../knowledge/">Library</a></li><li><a href="../../insights/">Insights</a></li><li><a href="../../contact/" class="nav-cta">Contact</a></li></ul>
+      <div class="nav-trust">
+        <span class="nav-trust-h">Verified externally</span>
+        <a href="https://orcid.org/0000-0003-0337-7885" rel="noopener">ORCID ↗</a>
+        <a href="https://scholar.google.com/citations?user=d8Kd4ywAAAAJ" rel="noopener">Google Scholar ↗</a>
+        <a href="https://researchid.co/jasky786" rel="noopener">ResearchID ↗</a>
+        <a href="https://www.webofscience.com/wos/author/record/IQW-3142-2023" rel="noopener">Web of Science ↗</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Free Synthesis &amp; Power Tool · Browser-Local</span>
+    <h1>Effect size &amp; metric converter</h1>
+    <p class="lede">Convert across Cohen’s <em>d</em>, Hedges’ <em>g</em>, Pearson’s <em>r</em>, Fisher’s <em>z</em>, Odds Ratio (<em>OR</em> / ln&thinsp;<em>OR</em>), &eta;<sup>2</sup> and Cohen’s <em>f</em><sup>2</sup> with unequal-group-size adjustment, approximate 95% intervals and explicit distributional boundary warnings.</p>
+  </div>
+</div>
+
+<section aria-labelledby="converter-title">
+  <div class="wrap" style="max-width:1000px">
+    <h2 id="converter-title" class="sr-only">Effect size converter workspace</h2>
+    <aside class="note" style="margin:0 0 2rem;padding:1.4rem 1.6rem;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold)">
+      <h2 style="margin:0 0 .8rem">What this tool can—and cannot—tell you</h2>
+      <p><strong>It computes deterministic algebraic equivalences across seven standard effect-size families.</strong> Conversions follow Borenstein, Hedges, Higgins, and Rothstein (2009) and Hedges (1981) directly inside your browser, accounting for exact group sizes (<em>n</em><sub>1</sub>, <em>n</em><sub>2</sub>) in the <em>d</em>–<em>r</em> and Hedges <em>J</em> adjustments.</p>
+      <p style="margin:.7rem 0 0"><strong>Boundary:</strong> Converting metrics relies on parametric and distributional assumptions (such as logistic latent scales for <em>OR</em> &harr; <em>d</em> and homoscedastic two-group contrasts for <em>d</em> &harr; <em>r</em>). It does not extract primary study statistics, compute raw-data variance or substitute for <a href="../sem-sample-size-calculator/">model-specific power analysis</a>.</p>
+    </aside>
+
+    <div class="card tool-input-surface" style="gap:1.15rem">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:.85rem">
+        <div>
+          <h3 style="margin:0">Source effect size &amp; sample parameters</h3>
+          <p style="margin:.35rem 0 0;font-size:.92rem;color:var(--muted)">Select an input family, enter its observed value and group sample sizes, or load an illustrative benchmark.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:.5rem">
+          <button type="button" id="preset-small" class="btn btn-ghost" style="min-height:38px;padding:.42rem .85rem;font-size:.7rem">Small (d = 0.20)</button>
+          <button type="button" id="preset-medium" class="btn btn-ghost" style="min-height:38px;padding:.42rem .85rem;font-size:.7rem">Medium (d = 0.50)</button>
+          <button type="button" id="preset-large" class="btn btn-ghost" style="min-height:38px;padding:.42rem .85rem;font-size:.7rem">Large (d = 0.80)</button>
+          <button type="button" id="preset-or" class="btn btn-ghost" style="min-height:38px;padding:.42rem .85rem;font-size:.7rem">Meta-analysis OR→d (OR = 2.0)</button>
+        </div>
+      </div>
+
+      <div class="grid g2" style="gap:1.1rem">
+        <label for="metric">Input effect-size metric
+          <select id="metric">
+            <option value="d" selected>Cohen's d (standardized mean difference)</option>
+            <option value="g">Hedges' g (bias-corrected SMD)</option>
+            <option value="r">Pearson's r (correlation coefficient)</option>
+            <option value="z">Fisher's z (z-transformed r)</option>
+            <option value="or">Odds Ratio (OR, positive real &gt; 0)</option>
+            <option value="logor">Log Odds Ratio (ln OR)</option>
+            <option value="eta2">Eta-squared (η² / R², 0 to &lt; 1)</option>
+            <option value="f2">Cohen's f² (local variance ratio &ge; 0)</option>
+          </select>
+        </label>
+        <label for="val">Input metric value (<span id="val-hint">signed real, e.g. 0.50</span>)
+          <input id="val" type="number" step="0.001" value="0.50">
+        </label>
+        <label for="n1">Group 1 sample size (n<sub>1</sub>, &ge; 2)
+          <input id="n1" type="number" min="2" step="1" value="40">
+        </label>
+        <label for="n2">Group 2 sample size (n<sub>2</sub>, &ge; 2)
+          <input id="n2" type="number" min="2" step="1" value="40">
+        </label>
+      </div>
+
+      <p id="input-error" class="note" role="alert" hidden style="margin:0;border-left-color:#9b1c1c;background:#fff5f5;color:#7f1d1d"></p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:.85rem;align-items:center">
+        <button id="calc" type="button" class="btn btn-solid">Convert effect sizes</button>
+        <span id="live-status" aria-live="polite" style="font-size:.86rem;color:var(--muted)"></span>
+      </div>
+    </div>
+
+    <div id="out" class="tool-result" data-tool-result>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin-bottom:1.15rem">
+        <span id="dir-badge" class="tool-badge tool-badge--pass">Signed direction preserved</span>
+        <span id="bal-badge" class="tool-badge tool-badge--pass">Balanced design (a = 4.000)</span>
+        <span id="bench-badge" class="tool-badge">Conventional magnitude: Medium</span>
+      </div>
+
+      <p id="warn-note" class="note" hidden style="margin:0 0 1.4rem;border-left-color:var(--gold-d);background:#fffdf6"></p>
+
+      <div class="grid g3" style="gap:1rem">
+        <div class="stat"><b id="out-d">—</b><span>Cohen's <em>d</em> (<span id="out-d-ci">95% CI —</span>)</span></div>
+        <div class="stat"><b id="out-g">—</b><span>Hedges' <em>g</em> (J = <span id="out-j">—</span>)</span></div>
+        <div class="stat"><b id="out-r">—</b><span>Pearson's <em>r</em> (<span id="out-r-ci">95% CI —</span>)</span></div>
+        <div class="stat"><b id="out-z">—</b><span>Fisher's <em>z</em> (SE = <span id="out-zse">—</span>)</span></div>
+        <div class="stat"><b id="out-or">—</b><span>Odds Ratio <em>OR</em> (ln OR = <span id="out-logor">—</span>)</span></div>
+        <div class="stat"><b id="out-eta2">—</b><span>&eta;<sup>2</sup> variance explained (Cohen's <em>f</em><sup>2</sup> = <span id="out-f2">—</span>)</span></div>
+      </div>
+
+      <h3 style="margin:2.2rem 0 .65rem">Equivalence &amp; uncertainty summary table</h3>
+      <div class="table-scroll" style="border-top:3px solid var(--gold)">
+        <table aria-label="Converted effect size metrics, formulas, and approximate 95 percent intervals">
+          <thead>
+            <tr>
+              <th scope="col">Metric</th>
+              <th scope="col">Point estimate</th>
+              <th scope="col">Approximate SE / Factor</th>
+              <th scope="col">Approximate 95% CI</th>
+              <th scope="col">Methodological note</th>
+            </tr>
+          </thead>
+          <tbody id="eq-body"></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:2.2rem 0 .8rem">APA-style conversion &amp; reporting note</h3>
+      <div class="card">
+        <p id="para" style="margin:0;font-family:var(--serif);font-size:1.02rem;line-height:1.8;color:var(--ink)"></p>
+        <pre id="tsv-pre"></pre>
+      </div>
+
+      <div class="tool-actions">
+        <button id="copy" type="button" class="btn btn-solid">Copy APA summary + table</button>
+        <button id="export-audit" type="button" class="btn btn-ghost">Export audit record (.md + .json)</button>
+        <button id="dl-csv" type="button" class="btn btn-ghost">Download CSV</button>
+        <button id="print-dossier" type="button" class="btn btn-ghost" onclick="window.print()">Print dossier</button>
+      </div>
+      <p id="copy-status" class="tool-copy-status" aria-live="polite"></p>
+
+      <h3 style="margin:2rem 0 .65rem">References (APA 7)</h3>
+      <ul id="refs" style="list-style:none;padding:0;margin:0;font-size:.92rem;line-height:1.85;color:var(--muted)">
+        <li>Borenstein, M., Hedges, L. V., Higgins, J. P. T., &amp; Rothstein, H. R. (2009). Converting among effect sizes. In <em>Introduction to meta-analysis</em> (pp. 45–49). John Wiley &amp; Sons.</li>
+        <li>Chinn, S. (2000). A simple method for converting an odds ratio to effect size for use in meta-analysis. <em>Statistics in Medicine, 19</em>(22), 3127–3131.</li>
+        <li>Cohen, J. (1988). <em>Statistical power analysis for the behavioral sciences</em> (2nd ed.). Lawrence Erlbaum Associates.</li>
+        <li>Hasselblad, V., &amp; Hedges, L. V. (1995). Meta-analysis of screening and diagnostic tests. <em>Psychological Bulletin, 117</em>(1), 167–178.</li>
+        <li>Hedges, L. V. (1981). Distribution theory for Glass's estimator of effect size and related estimators. <em>Journal of Educational Statistics, 6</em>(2), 107–128.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band-cream" aria-labelledby="guide-title">
+  <div class="wrap" style="max-width:1000px">
+    <div class="section-h">
+      <span class="eyebrow">Synthesis Equations &amp; FAQ</span>
+      <h2 id="guide-title">Conversion architecture &amp; cautions for meta-analysis</h2>
+      <p class="lede">Harmonising heterogeneous metrics before meta-analytic pooling requires recording group balance, logistic-scale assumptions and directionality explicitly.</p>
+    </div>
+
+    <div class="prose">
+      <h3>Key transformations used</h3>
+      <p><strong>Standardized mean difference &harr; Correlation (<em>d</em> &harr; <em>r</em>):</strong> With total sample <em>N</em> = <em>n</em><sub>1</sub> + <em>n</em><sub>2</sub> and imbalance factor <em>a</em> = (<em>n</em><sub>1</sub> + <em>n</em><sub>2</sub>)<sup>2</sup> / (<em>n</em><sub>1</sub><em>n</em><sub>2</sub>), <em>r</em> = <em>d</em> / &radic;(<em>d</em><sup>2</sup> + <em>a</em>) and conversely <em>d</em> = (&radic;<em>a</em> &middot; <em>r</em>) / &radic;(1 &minus; <em>r</em><sup>2</sup>). Notice <em>a</em> = 4 whenever <em>n</em><sub>1</sub> = <em>n</em><sub>2</sub>.</p>
+      <p><strong>Hedges' small-sample correction (<em>g</em>):</strong> Using <em>df</em> = <em>n</em><sub>1</sub> + <em>n</em><sub>2</sub> &minus; 2 and <em>J</em> = 1 &minus; 3 / (4&thinsp;<em>df</em> &minus; 1), <em>g</em> = <em>J</em> &middot; <em>d</em>. Approximate asymptotic variance uses <em>V<sub>d</sub></em> = (<em>n</em><sub>1</sub> + <em>n</em><sub>2</sub>)/(<em>n</em><sub>1</sub><em>n</em><sub>2</sub>) + <em>d</em><sup>2</sup> / [2(<em>n</em><sub>1</sub> + <em>n</em><sub>2</sub>)] and <em>V<sub>g</sub></em> = <em>J</em><sup>2</sup><em>V<sub>d</sub></em>.</p>
+      <p><strong>Log Odds Ratio &harr; Cohen's <em>d</em>:</strong> Following Hasselblad and Hedges (1995) and Borenstein et al. (2009), <em>d</em> = ln(<em>OR</em>) &middot; &radic;3 / &pi; and ln(<em>OR</em>) = <em>d</em> &middot; &pi; / &radic;3, while &eta;<sup>2</sup> = <em>r</em><sup>2</sup> and Cohen's <em>f</em><sup>2</sup> = &eta;<sup>2</sup> / (1 &minus; &eta;<sup>2</sup>).</p>
+    </div>
+
+    <div style="margin-top:2rem">
+      <details class="faq">
+        <summary>How does unequal group sizing affect the conversion between Cohen's d and Pearson's r?</summary>
+        <p>When group sizes n<sub>1</sub> and n<sub>2</sub> differ, Borenstein et al. (2009) replace the balanced factor 4 with a = (n<sub>1</sub> + n<sub>2</sub>)<sup>2</sup> / (n<sub>1</sub> &middot; n<sub>2</sub>) in r = d / sqrt(d<sup>2</sup> + a). Because a increases as group allocation becomes unbalanced, ignoring unequal n<sub>1</sub> and n<sub>2</sub> overstates the corresponding point-biserial correlation r.</p>
+      </details>
+      <details class="faq">
+        <summary>Why does Hedges' g differ from Cohen's d in small samples?</summary>
+        <p>Cohen's d exhibits a slight upward bias when degrees of freedom df = n<sub>1</sub> + n<sub>2</sub> &minus; 2 are small. Hedges (1981) multiplies d by the correction factor J = 1 &minus; 3 / (4&middot;df &minus; 1) to produce an unbiased standardized mean difference g; as sample size grows, J approaches 1.0.</p>
+      </details>
+      <details class="faq">
+        <summary>What assumptions underlie converting an Odds Ratio (OR) to Cohen's d?</summary>
+        <p>The Hasselblad and Hedges (1995) and Borenstein et al. (2009) formula d = ln(OR) &middot; sqrt(3) / &pi; assumes an underlying continuous variable following a logistic distribution with variance &pi;<sup>2</sup> / 3 across groups. If outcomes reflect skewed survival times or extreme base rates, check sensitivity rather than treating the transformed d as exact.</p>
+      </details>
+      <details class="faq">
+        <summary>Why do eta-squared and Cohen's f² lose effect direction during conversion?</summary>
+        <p>Because eta-squared (r<sup>2</sup>) and Cohen's f<sup>2</sup> (r<sup>2</sup> / (1 &minus; r<sup>2</sup>)) are squared variance-explained ratios, both positive and negative effects map to identical non-negative numbers. Always verify the direction of the underlying mean difference or regression slope before pooling converted estimates in a meta-analysis.</p>
+      </details>
+    </div>
+
+    <div class="card card-feature" style="margin-top:2.4rem">
+      <h3 style="margin:0">Planning a systematic review, meta-analysis or experimental design?</h3>
+      <p style="margin:0">Pair these conversions with our <a href="../sample-size-calculator/">Survey Sample Size Explorer</a>, <a href="../sem-sample-size-calculator/">SEM Sample Size Calculator</a> or <a href="../prisma-flow-builder/">PRISMA 2020 Flow Builder</a>, or ask Gurjas to review your synthesis protocol.</p>
+      <div class="cta-row" style="margin-top:1rem">
+        <a class="btn btn-solid" href="../../services/research-methods/">See research methods support →</a>
+        <a class="btn btn-ghost" href="../../contact/?service=research-methods">Request a synthesis review</a>
+      </div>
+    </div>
+
+    <p class="note" style="margin-top:1.75rem"><strong>Method version 1.0 · reviewed 29 November 2026.</strong> Calculations run locally in your browser without transmitting data to Gurjas. Converted metrics assume standard continuous or logistic parametric conditions and are not substitutes for raw primary-study re-analysis.</p>
+  </div>
+</section>
+
+<script src="../../assets/tool-export.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var HINTS = {
+    d: "signed real, e.g. 0.50",
+    g: "signed real, e.g. 0.49",
+    r: "between -0.999 and 0.999",
+    z: "signed Fisher z, e.g. 0.25",
+    or: "positive > 0 (1.00 = null)",
+    logor: "signed ln(OR), e.g. 0.693",
+    eta2: "proportion in [0, 1), magnitude only",
+    f2: "non-negative >= 0, magnitude only"
+  };
+
+  var metricEl = document.getElementById("metric");
+  var valEl = document.getElementById("val");
+  var n1El = document.getElementById("n1");
+  var n2El = document.getElementById("n2");
+  var hintEl = document.getElementById("val-hint");
+  var errEl = document.getElementById("input-error");
+  var liveEl = document.getElementById("live-status");
+
+  var latestSummary = "";
+  var latestState = null;
+
+  var REFERENCES = [
+    "Borenstein, M., Hedges, L. V., Higgins, J. P. T., & Rothstein, H. R. (2009). Converting among effect sizes. In Introduction to meta-analysis (pp. 45–49). John Wiley & Sons.",
+    "Chinn, S. (2000). A simple method for converting an odds ratio to effect size for use in meta-analysis. Statistics in Medicine, 19(22), 3127–3131.",
+    "Cohen, J. (1988). Statistical power analysis for the behavioral sciences (2nd ed.). Lawrence Erlbaum Associates.",
+    "Hasselblad, V., & Hedges, L. V. (1995). Meta-analysis of screening and diagnostic tests. Psychological Bulletin, 117(1), 167–178.",
+    "Hedges, L. V. (1981). Distribution theory for Glass's estimator of effect size and related estimators. Journal of Educational Statistics, 6(2), 107–128."
+  ];
+
+  function atanh(x) {
+    return 0.5 * Math.log((1 + x) / (1 - x));
+  }
+
+  function tanh(x) {
+    if (x > 20) return 1;
+    if (x < -20) return -1;
+    var e2x = Math.exp(2 * x);
+    return (e2x - 1) / (e2x + 1);
+  }
+
+  function magnitudeLabel(absD) {
+    if (absD < 0.2) return "Below small threshold (|d| < 0.20)";
+    if (absD < 0.5) return "Small (0.20 <= |d| < 0.50)";
+    if (absD < 0.8) return "Medium (0.50 <= |d| < 0.80)";
+    return "Large (|d| >= 0.80)";
+  }
+
+  function compute() {
+    var metric = metricEl.value;
+    var val = parseFloat(valEl.value);
+    var n1 = parseInt(n1El.value, 10);
+    var n2 = parseInt(n2El.value, 10);
+    hintEl.textContent = HINTS[metric] || "";
+
+    var problems = [];
+    if (!Number.isFinite(n1) || n1 < 2 || parseFloat(n1El.value) !== n1) problems.push("n₁ must be an integer >= 2.");
+    if (!Number.isFinite(n2) || n2 < 2 || parseFloat(n2El.value) !== n2) problems.push("n₂ must be an integer >= 2.");
+    if (!Number.isFinite(val)) {
+      problems.push("Enter a valid numeric effect size.");
+    } else {
+      if (metric === "r" && (val <= -1 || val >= 1)) problems.push("Pearson's r must stay strictly between -1 and 1.");
+      if (metric === "or" && val <= 0) problems.push("Odds Ratio (OR) must be strictly greater than 0.");
+      if (metric === "eta2" && (val < 0 || val >= 1)) problems.push("Eta-squared (η²) must lie in [0, 1).");
+      if (metric === "f2" && val < 0) problems.push("Cohen's f² must be >= 0.");
+      if ((metric === "d" || metric === "g") && Math.abs(val) > 15) problems.push("Standardized mean difference magnitude above 15 creates numerical overflow in OR.");
+      if (metric === "z" && Math.abs(val) > 5) problems.push("Fisher's z magnitude above 5 compresses r to 1.000.");
+      if (metric === "logor" && Math.abs(val) > 25) problems.push("|ln(OR)| above 25 overflows exp().");
+    }
+
+    if (problems.length) {
+      errEl.textContent = problems.join(" ");
+      errEl.hidden = false;
+      liveEl.textContent = "Check inputs above.";
+      return;
+    }
+    errEl.hidden = true;
+
+    var N = n1 + n2;
+    var df = N - 2;
+    var J = 1 - 3 / (4 * df - 1);
+    var a = (N * N) / (n1 * n2);
+    var logisticScale = Math.PI / Math.sqrt(3);
+    var signMissing = metric === "eta2" || metric === "f2";
+
+    var d;
+    if (metric === "d") {
+      d = val;
+    } else if (metric === "g") {
+      d = val / J;
+    } else if (metric === "r") {
+      d = (Math.sqrt(a) * val) / Math.sqrt(1 - val * val);
+    } else if (metric === "z") {
+      var rFromZ = tanh(val);
+      d = (Math.sqrt(a) * rFromZ) / Math.sqrt(1 - rFromZ * rFromZ);
+    } else if (metric === "or") {
+      d = Math.log(val) / logisticScale;
+    } else if (metric === "logor") {
+      d = val / logisticScale;
+    } else if (metric === "eta2") {
+      var rFromEta = Math.sqrt(val);
+      d = (Math.sqrt(a) * rFromEta) / Math.sqrt(1 - rFromEta * rFromEta);
+    } else if (metric === "f2") {
+      var etaFromF2 = val / (1 + val);
+      var rFromF2 = Math.sqrt(etaFromF2);
+      d = (Math.sqrt(a) * rFromF2) / Math.sqrt(1 - rFromF2 * rFromF2);
+    }
+
+    var g = d * J;
+    var r = d / Math.sqrt(d * d + a);
+    var z = atanh(r);
+    var logOr = d * logisticScale;
+    var orVal = Math.exp(logOr);
+    var eta2 = r * r;
+    var f2 = eta2 / (1 - eta2);
+
+    // Approximate asymptotic SEs (Borenstein et al., 2009)
+    var vd = N / (n1 * n2) + (d * d) / (2 * N);
+    var seD = Math.sqrt(vd);
+    var seG = J * seD;
+    var seZ = 1 / Math.sqrt(N - 3);
+    var dLo = d - 1.96 * seD;
+    var dHi = d + 1.96 * seD;
+    var gLo = g - 1.96 * seG;
+    var gHi = g + 1.96 * seG;
+    var rLo = tanh(z - 1.96 * seZ);
+    var rHi = tanh(z + 1.96 * seZ);
+    var seLogOr = seD * logisticScale;
+    var orLo = Math.exp(logOr - 1.96 * seLogOr);
+    var orHi = Math.exp(logOr + 1.96 * seLogOr);
+
+    // Badges & warnings
+    var dirBadge = document.getElementById("dir-badge");
+    if (signMissing) {
+      dirBadge.className = "tool-badge tool-badge--warn";
+      dirBadge.textContent = "Direction missing (magnitude only)";
+    } else {
+      dirBadge.className = "tool-badge tool-badge--pass";
+      dirBadge.textContent = "Signed direction preserved";
+    }
+
+    var balBadge = document.getElementById("bal-badge");
+    if (n1 === n2) {
+      balBadge.className = "tool-badge tool-badge--pass";
+      balBadge.textContent = "Balanced groups (a = 4.000)";
+    } else {
+      balBadge.className = "tool-badge tool-badge--warn";
+      balBadge.textContent = "Unequal n (a = " + a.toFixed(3) + ")";
+    }
+
+    document.getElementById("bench-badge").textContent = "Cohen benchmark: " + magnitudeLabel(Math.abs(d));
+
+    var warnings = [];
+    if (signMissing) {
+      warnings.push("Variance-explained inputs (η² and f²) carry no sign; positive direction (+d, +r, OR >= 1) is displayed—verify true direction from group means or slopes.");
+    }
+    if (n1 !== n2) {
+      warnings.push("Unequal group sizes (n₁ = " + n1 + ", n₂ = " + n2 + ") raise Borenstein's imbalance factor to a = " + a.toFixed(3) + " vs 4.000 under balanced groups, reducing equivalent point-biserial r.");
+    }
+    if (metric === "or" || metric === "logor") {
+      warnings.push("Odds Ratio conversion assumes an underlying logistic latent distribution (variance π²/3) across groups; check sensitivity if base rates are extreme.");
+    }
+    if (df < 10) {
+      warnings.push("Small degrees of freedom (df = " + df + ") widen asymptotic confidence intervals; interpret parametric SE approximations cautiously.");
+    }
+
+    var warnEl = document.getElementById("warn-note");
+    if (warnings.length) {
+      warnEl.textContent = "Method notes: " + warnings.join(" ");
+      warnEl.hidden = false;
+    } else {
+      warnEl.hidden = true;
+    }
+
+    // KPI Cards
+    document.getElementById("out-d").textContent = d.toFixed(4);
+    document.getElementById("out-d-ci").textContent = "95% CI [" + dLo.toFixed(3) + ", " + dHi.toFixed(3) + "]";
+    document.getElementById("out-g").textContent = g.toFixed(4);
+    document.getElementById("out-j").textContent = J.toFixed(4) + " (df=" + df + ")";
+    document.getElementById("out-r").textContent = r.toFixed(4);
+    document.getElementById("out-r-ci").textContent = "95% CI [" + rLo.toFixed(3) + ", " + rHi.toFixed(3) + "]";
+    document.getElementById("out-z").textContent = z.toFixed(4);
+    document.getElementById("out-zse").textContent = seZ.toFixed(4);
+    document.getElementById("out-or").textContent = orVal.toFixed(4);
+    document.getElementById("out-logor").textContent = logOr.toFixed(4);
+    document.getElementById("out-eta2").textContent = eta2.toFixed(4);
+    document.getElementById("out-f2").textContent = f2.toFixed(4);
+
+    // Table rows
+    var tableRows = [
+      ["Cohen's d", d.toFixed(4), "SE = " + seD.toFixed(4), "[" + dLo.toFixed(3) + ", " + dHi.toFixed(3) + "]", "Standardized mean difference (d)"],
+      ["Hedges' g", g.toFixed(4), "J = " + J.toFixed(4) + "; SE = " + seG.toFixed(4), "[" + gLo.toFixed(3) + ", " + gHi.toFixed(3) + "]", "Unbiased small-sample SMD (Hedges, 1981)"],
+      ["Pearson's r", r.toFixed(4), "a = " + a.toFixed(3), "[" + rLo.toFixed(3) + ", " + rHi.toFixed(3) + "]", "Point-biserial equivalence with group ratio a"],
+      ["Fisher's z", z.toFixed(4), "SE = " + seZ.toFixed(4), "[" + (z - 1.96 * seZ).toFixed(3) + ", " + (z + 1.96 * seZ).toFixed(3) + "]", "Variance-stabilized z = atanh(r)"],
+      ["Odds Ratio (OR)", orVal.toFixed(4), "ln(OR) = " + logOr.toFixed(4), "[" + orLo.toFixed(3) + ", " + orHi.toFixed(3) + "]", "Hasselblad-Hedges logistic scaling (pi/sqrt(3))"],
+      ["Eta-squared (η²)", eta2.toFixed(4), (eta2 * 100).toFixed(2) + "% variance", "—", "Equals r² (undirected variance share)"],
+      ["Cohen's f²", f2.toFixed(4), "r² / (1 - r²)", "—", "Local variance ratio for regression/power"]
+    ];
+
+    var tbody = document.getElementById("eq-body");
+    tbody.textContent = "";
+    var tsvLines = ["Metric\tPoint Estimate\tFactor or SE\tApprox 95% CI\tNote"];
+    tableRows.forEach(function (row) {
+      var tr = document.createElement("tr");
+      row.forEach(function (cell, idx) {
+        var el = idx === 0 ? document.createElement("th") : document.createElement("td");
+        if (idx === 0) {
+          el.scope = "row";
+          el.style.textAlign = "left";
+        }
+        el.textContent = cell;
+        tr.appendChild(el);
+      });
+      tbody.appendChild(tr);
+      tsvLines.push(row.join("\t"));
+    });
+
+    var paraText = "Using Borenstein et al. (2009) and Hedges (1981) transformations with group sizes n₁ = " + n1 + " and n₂ = " + n2 + " (N = " + N + ", df = " + df + ", imbalance factor a = " + a.toFixed(3) + ", Hedges J = " + J.toFixed(4) + "), the entered " + metric + " = " + val.toFixed(3) + " corresponds to Cohen's d = " + d.toFixed(3) + " (approx. 95% CI [" + dLo.toFixed(3) + ", " + dHi.toFixed(3) + "]), Hedges' g = " + g.toFixed(3) + ", Pearson's r = " + r.toFixed(3) + ", Fisher's z = " + z.toFixed(3) + ", OR = " + orVal.toFixed(3) + " (ln OR = " + logOr.toFixed(3) + "), η² = " + eta2.toFixed(3) + ", and Cohen's f² = " + f2.toFixed(3) + "." + (signMissing ? " Note that variance-explained inputs carry magnitude only without sign." : "");
+    document.getElementById("para").textContent = paraText;
+    document.getElementById("tsv-pre").textContent = tsvLines.join("\n");
+
+    latestSummary = paraText + "\n\nConverted Metrics Table (TSV)\n" + tsvLines.join("\n") + "\n\nReferences\n" + REFERENCES.join("\n") + "\n\nGenerated locally with the Gurjas Effect Size & Metric Converter (method v1.0), https://gurjas.org/tools/effect-size-converter/";
+
+    latestState = {
+      inputs: { metric: metric, value: val, n1: n1, n2: n2, totalN: N, df: df },
+      results: {
+        cohenD: Number(d.toFixed(6)),
+        hedgesG: Number(g.toFixed(6)),
+        hedgesJ: Number(J.toFixed(6)),
+        pearsonR: Number(r.toFixed(6)),
+        fisherZ: Number(z.toFixed(6)),
+        oddsRatio: Number(orVal.toFixed(6)),
+        logOddsRatio: Number(logOr.toFixed(6)),
+        etaSquared: Number(eta2.toFixed(6)),
+        cohenF2: Number(f2.toFixed(6)),
+        imbalanceFactorA: Number(a.toFixed(6)),
+        approx95CI_d: [Number(dLo.toFixed(4)), Number(dHi.toFixed(4))],
+        approx95CI_OR: [Number(orLo.toFixed(4)), Number(orHi.toFixed(4))]
+      },
+      tableRows: tableRows
+    };
+    liveEl.textContent = "Converted: d = " + d.toFixed(3) + ", g = " + g.toFixed(3) + ", r = " + r.toFixed(3) + ", OR = " + orVal.toFixed(3) + ".";
+  }
+
+  [metricEl, valEl, n1El, n2El].forEach(function (el) {
+    el.addEventListener("input", compute);
+    el.addEventListener("change", compute);
+  });
+
+  document.getElementById("calc").addEventListener("click", function () {
+    compute();
+    if (errEl.hidden) document.getElementById("out").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  document.getElementById("preset-small").addEventListener("click", function () {
+    metricEl.value = "d"; valEl.value = "0.20"; n1El.value = "40"; n2El.value = "40"; compute();
+  });
+  document.getElementById("preset-medium").addEventListener("click", function () {
+    metricEl.value = "d"; valEl.value = "0.50"; n1El.value = "40"; n2El.value = "40"; compute();
+  });
+  document.getElementById("preset-large").addEventListener("click", function () {
+    metricEl.value = "d"; valEl.value = "0.80"; n1El.value = "40"; n2El.value = "40"; compute();
+  });
+  document.getElementById("preset-or").addEventListener("click", function () {
+    metricEl.value = "or"; valEl.value = "2.00"; n1El.value = "45"; n2El.value = "75"; compute();
+  });
+
+  function setStatus(msg) {
+    document.getElementById("copy-status").textContent = msg;
+  }
+
+  document.getElementById("copy").addEventListener("click", function () {
+    if (!latestSummary) return;
+    if (!navigator.clipboard) {
+      setStatus("Clipboard API unavailable here; use Export audit record or Download CSV.");
+      return;
+    }
+    navigator.clipboard.writeText(latestSummary).then(function () {
+      setStatus("APA conversion summary and table copied.");
+    }, function () {
+      setStatus("Clipboard blocked by browser; use Export audit record or Print dossier.");
+    });
+  });
+
+  document.getElementById("export-audit").addEventListener("click", function () {
+    if (!latestState) return;
+    if (!window.GurjasExport) {
+      setStatus("Audit export script unavailable; use Copy or Download CSV.");
+      return;
+    }
+    window.GurjasExport.download({
+      toolId: "effect-size-converter",
+      toolName: "Effect Size & Metric Converter",
+      methodVersion: "1.0",
+      inputs: latestState.inputs,
+      results: latestState.results,
+      limitations: [
+        "Algebraic conversions assume homogeneous variance and approximate distributional equivalence across study metrics.",
+        "OR to d conversions assume a logistic latent scale with variance pi^2/3.",
+        "Variance-explained inputs (eta-squared, Cohen's f^2) lose effect direction (+ vs -)."
+      ],
+      decisionBoundary: "Deterministic meta-analytic conversion worksheet; does not audit primary study data quality or extract raw statistics."
+    }).then(function () {
+      setStatus("Audit record downloaded (.md and .json).");
+    }, function () {
+      setStatus("Download blocked in this browser.");
+    });
+  });
+
+  document.getElementById("dl-csv").addEventListener("click", function () {
+    if (!latestState) return;
+    var lines = ["Metric,Point Estimate,Factor or SE,Approx 95% CI,Note"];
+    latestState.tableRows.forEach(function (r) {
+      lines.push(r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(","));
+    });
+    var blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "effect-size-conversions.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    setStatus("Downloaded effect-size-conversions.csv.");
+  });
+
+  compute();
+})();
+</script>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img src="../../assets/gurjas-mark.png" alt="" width="34" height="34" loading="lazy">
+      <p><strong>Gurjas Evidence and Policy Analytics</strong><br>Evidence-led decisions for institutions, policy and impact.</p>
+      <p class="foot-meta">Registered Micro Enterprise · UDYAM-PB-17-0132009<br>Patiala, Punjab, India · Serving India, Canada &amp; global clients (remote)</p>
+      <p class="foot-meta"><a href="tel:+919877295825" style="color:inherit">+91 98772 95825</a> · <a href="https://wa.me/919877295825" rel="noopener" style="color:inherit">WhatsApp</a> · <a href="mailto:support@gurjas.org" style="color:inherit">support@gurjas.org</a></p>
+    </div>
+    <nav aria-label="Footer — practice"><h2 class="foot-h">Practice</h2><ul>
+      <li><a href="../../about/">About</a></li><li><a href="../../services/">Services</a></li>
+      <li><a href="../../methods/">Methodology</a></li><li><a href="../../research/">Research</a></li>
+      <li><a href="../../publications/">Publications</a></li><li><a href="../../tools/">Research Tools</a></li></ul></nav>
+    <nav aria-label="Footer — organisation"><h2 class="foot-h">Organisation</h2><ul>
+      <li><a href="../../people/">People</a></li>
+      <li><a href="../../resources/">Resource Centre</a></li><li><a href="../../contact/">Contact</a></li></ul></nav>
+    <nav aria-label="Footer — governance"><h2 class="foot-h">Governance</h2><ul>
+      <li><a href="../../governance/">Ethics &amp; Governance</a></li>
+      <li><a href="../../ethics-charter/">Ethics Charter</a></li>
+      <li><a href="../../faq/">FAQ</a></li>
+      <li><a href="../../privacy/">Privacy Policy</a></li><li><a href="../../terms/">Terms of Use</a></li></ul></nav>
+  </div>
+  <div class="wrap foot-base">
+    <p>© <span id="yr">2026</span> Gurjas Evidence and Policy Analytics. All rights reserved. Original content, research and tools; text and code may not be copied or reproduced without permission.</p>
+    <p>Our claims are built to be checked. Citations, review record and metrics link to independent third-party sources — <a href="https://orcid.org/0000-0003-0337-7885" rel="noopener">ORCID</a>, <a href="https://scholar.google.com/citations?user=d8Kd4ywAAAAJ" rel="noopener">Google Scholar</a>, <a href="https://researchid.co/jasky786" rel="noopener">ResearchID</a> and <a href="https://www.webofscience.com/wos/author/record/IQW-3142-2023" rel="noopener">Web of Science</a> — that only the named author can hold.</p>
+  </div>
+</footer>
+<script src="../../script.js?v=11" defer></script>
+</body>
+</html>

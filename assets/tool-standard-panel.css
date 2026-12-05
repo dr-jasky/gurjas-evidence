@@ -3,13 +3,11 @@
 body:not(.home):not(.offer) main section.tool-standard-panel {
   position: relative;
   padding-block: clamp(52px, 7vw, 84px);
-  color: #10233d;
-  background-color: #f5f0e5 !important;
-  background-image:
-    radial-gradient(circle at 92% 12%, rgba(188, 139, 38, .12), transparent 24rem),
-    linear-gradient(180deg, #fbf8f0, #f2ecdf) !important;
+  color: var(--ink, #1b2531);
+  background-color: var(--cream, #f4f0e6) !important;
+  background-image: linear-gradient(180deg, #fbfaf7, #f4f0e6) !important;
   background-size: auto !important;
-  border-top: 1px solid rgba(16, 35, 61, .12);
+  border-top: 1px solid var(--line, #e6e1d3);
 }
 
 .tool-standard-panel__shell {
@@ -26,19 +24,19 @@ body:not(.home):not(.offer) main section.tool-standard-panel {
 
 .tool-standard-panel__intro .eyebrow {
   align-self: start;
-  color: #7a5b19 !important;
+  color: var(--gold-d, #86651f) !important;
 }
 
 .tool-standard-panel__intro h2 {
   grid-column: 1;
-  max-width: 12ch;
+  max-width: 16ch;
   margin: 4px 0 0;
-  color: #10233d !important;
+  color: var(--navy, #06264e) !important;
   font-family: "Fraunces", Georgia, serif;
-  font-size: clamp(2.15rem, 4.8vw, 4rem);
-  font-weight: 410;
-  line-height: 1;
-  letter-spacing: -.025em;
+  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+  font-weight: 450;
+  line-height: 1.1;
+  letter-spacing: -.02em;
 }
 
 .tool-standard-panel__intro p {
@@ -46,13 +44,13 @@ body:not(.home):not(.offer) main section.tool-standard-panel {
   grid-row: 1 / span 2;
   max-width: 68ch;
   margin: 0;
-  color: #46556a !important;
-  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  color: var(--text-ink-secondary, #394252) !important;
+  font-size: clamp(1rem, 1.3vw, 1.1rem);
   line-height: 1.72;
 }
 
 .tool-standard-panel__intro p strong {
-  color: #10233d;
+  color: var(--navy, #06264e);
 }
 
 .tool-standard-panel__facts {
@@ -60,10 +58,11 @@ body:not(.home):not(.offer) main section.tool-standard-panel {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 0;
   overflow: hidden;
-  border: 1px solid rgba(16, 35, 61, .14);
-  border-radius: 18px;
-  background: rgba(255, 255, 255, .72);
-  box-shadow: 0 18px 48px rgba(16, 35, 61, .08);
+  border: 1px solid var(--border-light-strong, #c8bfa9);
+  border-top: 2.5px solid var(--navy, #06264e);
+  border-radius: var(--radius-md, 10px);
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(4, 26, 55, .05);
 }
 
 .tool-standard-panel__facts > div {
@@ -72,12 +71,12 @@ body:not(.home):not(.offer) main section.tool-standard-panel {
 }
 
 .tool-standard-panel__facts > div + div {
-  border-left: 1px solid rgba(16, 35, 61, .1);
+  border-left: 1px solid var(--line, #e6e1d3);
 }
 
 .tool-standard-panel__facts dt,
 .tool-standard-panel__card h3 {
-  color: #7a5b19;
+  color: var(--gold-d, #86651f);
   font: 700 .67rem/1.4 "Spline Sans Mono", monospace;
   letter-spacing: .09em;
   text-transform: uppercase;
@@ -85,7 +84,7 @@ body:not(.home):not(.offer) main section.tool-standard-panel {
 
 .tool-standard-panel__facts dd {
   margin: 8px 0 0;
-  color: #10233d;
+  color: var(--navy, #06264e);
   font-weight: 650;
   line-height: 1.45;
   overflow-wrap: anywhere;
@@ -126,14 +125,17 @@ body:not(.home):not(.offer) main section.tool-standard-panel {
 .tool-standard-panel__card {
   min-width: 0;
   padding: clamp(20px, 3vw, 28px);
-  border: 1px solid rgba(16, 35, 61, .13);
-  border-radius: 18px;
-  background: rgba(255, 255, 255, .72);
+  border: 1px solid var(--line, #e6e1d3);
+  border-top: 2.5px solid var(--navy, #06264e);
+  border-radius: var(--radius-md, 10px);
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(4, 26, 55, .04);
 }
 
 .tool-standard-panel__card--boundary {
-  border-color: rgba(122, 91, 25, .34);
-  background: #fffaf0;
+  border-color: rgba(134, 101, 31, .34);
+  border-top-color: var(--gold-d, #86651f);
+  background: #fffdf8;
 }
 
 .tool-standard-panel__card h3 {
@@ -142,7 +144,7 @@ body:not(.home):not(.offer) main section.tool-standard-panel {
 
 .tool-standard-panel__card p {
   margin: 0;
-  color: #4b596c !important;
+  color: var(--text-ink-secondary, #394252) !important;
   line-height: 1.68;
 }
 

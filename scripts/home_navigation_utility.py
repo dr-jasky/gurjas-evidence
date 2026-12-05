@@ -19,12 +19,13 @@ def ensure_stylesheet(document: str) -> str:
 
 
 def restore_compact_site_guide(document: str) -> str:
-    """Require one accessible route helper outside the six-link list."""
-    count = document.count("data-site-guide")
-    if count == 1:
+    """Require one accessible compact route helper outside the six-link list."""
+    guide_count = document.count("data-site-guide")
+    compact_count = document.count("nav-guide--compact")
+    if guide_count == 1 and compact_count == 1:
         return ensure_stylesheet(document)
-    if count != 0:
-        raise RuntimeError("Homepage site-guide control is duplicated")
+    if guide_count != 0 or compact_count != 0:
+        raise RuntimeError("Homepage site-guide control is duplicated or non-compact")
 
     marker = '<div class="nav-trust">'
     if document.count(marker) != 1:

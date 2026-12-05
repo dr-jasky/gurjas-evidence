@@ -30,7 +30,7 @@
 .advisory-network-actions{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;margin-top:2rem}
 .advisory-network-text-link{font-size:.83rem;font-weight:700;letter-spacing:.04em;text-decoration:none;border-bottom:1px solid rgba(6,38,78,.35);padding-bottom:.18rem}
 .advisory-network-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid rgba(6,38,78,.16);border-left:1px solid rgba(6,38,78,.16);background:rgba(255,255,255,.47);box-shadow:0 24px 70px rgba(4,26,55,.08)}
-.advisory-network-grid article{min-height:220px;padding:clamp(1.35rem,3vw,2rem);border-right:1px solid rgba(6,38,78,.16);border-bottom:1px solid rgba(6,38,78,.16);display:flex;flex-direction:column;transition:background .2s,transform .2s}
+.advisory-network-grid article{min-height:0;padding:clamp(1.35rem,2.2vw,1.65rem);border-right:1px solid rgba(6,38,78,.16);border-bottom:1px solid rgba(6,38,78,.16);display:flex;flex-direction:column;transition:background .2s,transform .2s}
 .advisory-network-grid article:hover{background:#fffdf8;transform:translateY(-2px)}
 .advisory-network-index{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;color:var(--gold-d);margin-bottom:auto}
 .advisory-network-grid h3{font-size:1.27rem;margin:1.7rem 0 .55rem}

@@ -50,8 +50,8 @@ def load_contract_map() -> dict[str, dict]:
     standard = load_standard()
     registry = json.loads(CONTRACTS_REGISTRY.read_text(encoding="utf-8"))
     tools = registry.get("tools", [])
-    if len(tools) != 11:
-        raise RuntimeError("The shared disclosure panel requires exactly eleven governed tools")
+    if len(tools) != 18:
+        raise RuntimeError("The shared disclosure panel requires exactly eighteen governed tools")
 
     required = tuple(standard.get("requiredContractFields", ()))
     allowed = set(standard.get("allowedMaturity", ()))
