@@ -6,6 +6,7 @@ const proof = JSON.parse(fs.readFileSync('data/home-proof-system.json', 'utf8'))
 const taxonomy = JSON.parse(fs.readFileSync('data/knowledge-taxonomy.json', 'utf8'));
 const site = JSON.parse(fs.readFileSync('site/data/site.json', 'utf8'));
 const html = fs.readFileSync('_site/index.html', 'utf8');
+const toolsHub = fs.readFileSync('_site/tools/index.html', 'utf8');
 const knowledgeHtml = fs.readFileSync('_site/knowledge/index.html', 'utf8');
 
 assert.equal(contract.version, 1, 'product front door must expose its governed version');
@@ -33,40 +34,26 @@ assert.deepEqual(
 
 assert.ok(html.includes('<main id="main" class="home-main">'), 'generated homepage must expose the unified home-main landmark');
 
-const heroMatch = html.match(/<section class="gj-hero"[\s\S]*?<\/section>/);
-assert.ok(heroMatch, 'generated homepage must contain the opening gj-hero section');
-const hero = heroMatch[0];
+const hero = html.match(/<section class="ih-hero"[\s\S]*?<\/section>/)?.[0] || '';
 assert.ok(hero.includes('Policy meets <em>proof.</em>'), 'hero must preserve the policy-meets-proof proposition');
-assert.ok(hero.includes('data-fact="toolCount">18<'), 'hero eyebrow must expose the governed eighteen-tool count');
-assert.ok(hero.includes('id="gj-precheck-form"'), 'hero instrument card must expose the instant journal pre-check form');
-assert.ok(hero.includes('https://researchid.co/jasky786'), 'hero verification strip must include ResearchID');
+assert.ok(hero.includes('href="#intake"') && hero.includes('href="tools/"'), 'hero must expose its two principal actions');
+assert.equal((hero.match(/<a /g) || []).length, 2, 'no competing profile links or tool forms in the hero');
+assert.ok(!/<form|researchid\.co|scholar\.google/.test(hero));
 
-const toolkitMatch = html.match(/<section[^>]+id="toolkit"[\s\S]*?<\/section>/);
-assert.ok(toolkitMatch, 'generated homepage must contain the #toolkit section');
-const toolkit = toolkitMatch[0];
-assert.ok(toolkit.includes('Eighteen governed tools. No detour.'), 'toolkit section must carry the governed heading');
-assert.ok(toolkit.includes('id="gj-tool-search"'), 'toolkit must expose a progressively enhanced task search');
-assert.ok(toolkit.includes('id="gj-tool-status" role="status" aria-live="polite"'), 'task-search count must be announced accessibly');
-assert.equal((toolkit.match(/class="gj-tool-card"/g) || []).length, 18, 'all eighteen tool cards must be rendered in the homepage toolkit grid');
-
-const decodeAmp = (text) => text.replaceAll('&amp;', '&').replace(/\band\b/gi, '&').toLowerCase();
+const toolkit = html.match(/<section[^>]+id="toolkit"[\s\S]*?<\/section>/)?.[0] || '';
+const featured = ['predatory-journal-checker', 'naac-readiness-scorecard', 'reference-integrity-checker'];
+assert.equal((toolkit.match(/<article>/g) || []).length, featured.length, 'only three tools are promoted on Home');
+for (const slug of featured) {
+  assert.ok(toolkit.includes(`href="tools/${slug}/"`), `featured tool ${slug} links to its canonical route`);
+}
+assert.ok(toolkit.includes('href="tools/"') && toolkit.includes('data-fact="toolCount">18<'), 'full hub is linked with governed count');
 for (const tool of contract.tools) {
-  assert.ok(toolkit.includes(`href="${tool.path}"`), `${tool.id} must be directly actionable from the homepage toolkit`);
-  assert.ok(
-    decodeAmp(toolkit).includes(decodeAmp(tool.label)),
-    `${tool.id} must expose its task-oriented public label`,
-  );
+  assert.ok(toolsHub.includes(`href="/${tool.path}"`) || toolsHub.includes(`href="../${tool.path}"`), `${tool.id} remains actionable in the Tools hub`);
 }
-
-for (const workflowRoute of [
-  'tools/research-design-selector/',
-  'tools/journal-evaluation-workflow/',
-  'tools/evidence-pathway-navigator/',
-]) {
-  assert.ok(toolkit.includes(`href="${workflowRoute}"`), `workflows dock must link ${workflowRoute}`);
+for (const slug of ['research-design-selector', 'journal-evaluation-workflow', 'evidence-pathway-navigator']) {
+  assert.ok(toolsHub.includes(`href="../tools/${slug}/"`), `Tools hub retains beta workflow ${slug}`);
 }
-
-assert.ok(html.includes('href="knowledge/"'), 'homepage must route to the existing Research Library');
+assert.ok(html.includes('href="knowledge/"'), 'homepage routes to the governed Research Library');
 for (const pillar of contract.library.activePillars) {
   assert.ok(
     knowledgeHtml.includes(`href="${pillar.path.replace(/^knowledge\//, '')}"`),
@@ -75,7 +62,7 @@ for (const pillar of contract.library.activePillars) {
 }
 assert.ok(!toolkit.includes('href="library/"'), 'homepage toolkit must not create a duplicate library architecture');
 assert.ok(!html.includes('aria-labelledby="h-tools"'), 'the lower duplicate legacy tool section must remain absent');
-assert.ok(html.indexOf('id="toolkit"') < html.indexOf('id="proof-ledger"'), 'tools must appear before personal academic proof records');
+assert.ok(html.indexOf('id="pathways"') < html.indexOf('id="proof-ledger"') && html.indexOf('id="proof-ledger"') < html.indexOf('id="toolkit"'), 'institutional pathways and open proof must precede tools');
 
 const primaryNav = html.match(/<nav id="nav" class="site-nav" aria-label="Primary">\s*(<ul>[\s\S]*?<\/ul>)/)?.[1] || '';
 assert.ok(primaryNav, 'homepage must expose one deterministic primary-navigation list');
@@ -104,15 +91,11 @@ assert.equal(new Set(proof.signals.map((signal) => signal.id)).size, 4, 'proof s
 const proofLedgerMatch = html.match(/<section[^>]+id="proof-ledger"[\s\S]*?<\/section>/);
 assert.ok(proofLedgerMatch, 'generated homepage must contain the #proof-ledger vault');
 const proofLedger = proofLedgerMatch[0];
-assert.ok((proofLedger.match(/class="gj-kpi-cell"/g) || []).length === 6, 'proof ledger must display six verified academic KPI cells');
-assert.ok(proofLedger.includes('https://doi.org/10.5281/zenodo.20932393'), 'proof ledger must link Global Findex DOI deposit');
-assert.ok(proofLedger.includes('https://doi.org/10.5281/zenodo.20860992'), 'proof ledger must link AUCR India DOI deposit');
-assert.ok(proofLedger.includes('<details class="gj-audit-drawer">'), 'attribution boundary disclosure must use a native expandable drawer');
-assert.ok(!proofLedger.includes('<details class="gj-audit-drawer" open'), 'attribution drawer must remain collapsed by default');
-assert.ok(proofLedger.includes('Pro Bono Chief Consultant'), 'proof attribution must state Pro Bono Chief Consultant');
-assert.ok(proofLedger.includes('href="people/#jaskirat-singh"'), 'proof attribution must link to Dr. Jaskirat Singh profile');
-assert.ok(proofLedger.includes('href="evidence/#claims"'), 'proof attribution must link to Proof Ledger claims');
-assert.ok(proofLedger.includes('not Gurjas organisational client volume or performance metrics'), 'expanded attribution must separate personal metrics from Gurjas performance');
+for (const doi of ['10.5281/zenodo.20932393', '10.5281/zenodo.20860992']) {
+  assert.ok(proofLedger.includes(`https://doi.org/${doi}"`) && proofLedger.includes(`: ${doi}</a>`), `${doi} has a matching full public label and link`);
+}
+assert.ok(proofLedger.includes('href="evidence/"'), 'homepage links to the governed Proof Ledger');
+assert.ok(!/data-fact="metrics\./.test(proofLedger), 'personal academic metrics do not lead the institutional proof');
 
 assert.ok(html.includes(`style.css?v=${site.assetVersion}`), 'homepage must load the shared versioned stylesheet');
 assert.ok(html.includes('assets/site-nav-compact.css?v=1'), 'homepage must load the shared compact route-utility stylesheet');
@@ -124,4 +107,4 @@ for (const claim of contract.prohibitedClaims) {
 }
 assert.ok(!/₹499|pro subscription|five uses per day|5 uses\/day|create an account/i.test(hero + toolkit), 'toolkit must not introduce unvalidated monetisation or account gates');
 
-console.log('Homepage front-door, compact navigation, eighteen-tool console and proof ledger checks passed.');
+console.log('Homepage front-door, compact navigation, featured tools, full hub and proof ledger checks passed.');

@@ -27,48 +27,22 @@ const execution = section("execution");
 const ethics = section("ethics");
 const intake = section("intake");
 
-check(pathways.length > 0 && html.includes('aria-labelledby="pathways-heading"'), "the generated homepage exposes a labelled pathways section");
-check((pathways.match(/class="gj-pathway-col"/g) || []).length === 3, "the pathways ledger renders three audience columns");
-
-for (const route of [
-  "services/research-integrity/",
-  "services/naac-evidence-readiness/",
-  "services/impact-evaluation/",
-  "services/research-methods/",
-  "services/",
-  "knowledge/",
-]) {
+check(pathways.length > 0 && html.includes('aria-labelledby="pathways-heading"'), "the generated homepage exposes labelled institutional pathways");
+check((pathways.match(/class="ih-deliverable"/g) || []).length === 3, "three audiences each get a specific first deliverable");
+for (const route of ["services/naac-evidence-readiness/", "services/impact-evaluation/", "services/research-methods/"]) {
   check(pathways.includes(`href="${route}"`), `the pathways section links to ${route}`);
 }
+check(html.indexOf('id="pathways"') < html.indexOf('id="toolkit"'), "pathways precede featured tools");
+const exampleSection = html.match(/<section[^>]+aria-labelledby="examples-title"[\s\S]*?<\/section>/)?.[0] || "";
+check((exampleSection.match(/<details>/g) || []).length === 3, "all three illustrative deliverables are expandable");
+check(exampleSection.includes("not client case studies"), "samples are not presented as client results");
 
-check(execution.length > 0 && html.includes('id="execution-heading"'), "the execution section has a stable section heading");
-check(
-  /<ol class="gj-rail-grid"/.test(execution) &&
-  (execution.match(/class="gj-phase-dot">0[1-4]</g) || []).length === 4,
-  "the four-phase execution sequence is represented as one ordered milestone rail"
-);
-
-check(ethics.length > 0 && ethics.includes('href="ethics-charter/"'), "the homepage ethics anchor links to the Ethics Charter");
-
-check(intake.length > 0 && html.includes('id="intake-heading"'), "the intake section has a stable section heading");
-check(
-  /<ol class="gj-checklist"/.test(intake) &&
-  (intake.match(/class="gj-check-num">0[1-4]</g) || []).length === 4,
-  "the scoping checklist renders four ordered intake requirements"
-);
-for (const route of ["contact/", "services/"]) {
-  check(intake.includes(`href="${route}"`), `the intake section links to ${route}`);
-}
-
-const requiredIdeas = [
-  "decision, accreditation, or publication at stake",
-  "data or institutional records already exist",
-  "deadline and review audience",
-  "confidentiality or governance constraints",
-  "two working days",
-];
-for (const idea of requiredIdeas) {
-  check(intake.toLowerCase().includes(idea.toLowerCase()), `the intake journey preserves: ${idea}`);
+check(execution.includes('id="execution-heading"'), "the execution section retains a stable heading");
+check((execution.match(/<li>/g) || []).length === 4, "the four-phase execution sequence is ordered");
+check(ethics.includes('href="ethics-charter/"') && !/engagements declined/.test(html), "the ethics section links to the charter without a declined-engagement counter");
+check(intake.includes('id="intake-heading"') && intake.includes('href="contact/"'), "the intake links to the unchanged contact form");
+for (const idea of ["decision", "evidence gap", "deadline", "confidentiality or governance constraints"]) {
+  check(intake.toLowerCase().includes(idea), `the intake preserves: ${idea}`);
 }
 
 const engagementScope = [pathways, execution, ethics, intake].join("\n");

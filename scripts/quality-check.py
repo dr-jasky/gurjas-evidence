@@ -279,7 +279,6 @@ resources_page = (ROOT / "resources/index.html").read_text(encoding="utf-8")
 publications_page = (ROOT / "publications/index.html").read_text(encoding="utf-8")
 verification_article = (ROOT / "insights/verify-a-journal-2026/index.html").read_text(encoding="utf-8")
 fact_bindings = {
-    "homepage checker signal count": (home_page, 'data-fact="predatoryCheckerSignals"'),
     "journal-verification article signal count": (verification_article, 'data-fact="predatoryCheckerSignals"'),
     "resource-centre SSRN paper count": (resources_page, 'data-fact="metrics.ssrnPublicPapers"'),
     "resource-centre SSRN views": (resources_page, 'data-fact="metrics.ssrnViews"'),
@@ -605,8 +604,6 @@ if 'class="home-main"' in homepage:
     ]:
         if required_profile not in homepage:
             errors.append(f"index.html: missing authoritative verification profile: {required_profile}")
-    if "pro bono chief consultant" not in homepage.lower():
-        errors.append("index.html: Pro Bono Chief Consultant framing is required")
     for forbidden_identity in [
         "0000-0002-8242-6320",
         "7iI8g4AAAAAJ",
@@ -653,51 +650,27 @@ if 'class="home-main"' in homepage:
                     errors.append(f"index.html: <head> JSON-LD must not duplicate {node.get('@type')} injected by base.html")
         except Exception:
             pass
-    if 'id="gj-precheck-form"' not in homepage or 'action="tools/predatory-journal-checker/"' not in homepage:
-        errors.append("index.html: hero journal pre-check form must target tools/predatory-journal-checker/")
-    if 'id="gj-tool-status"' not in homepage or 'aria-live="polite"' not in homepage[homepage.find('id="gj-tool-status"'):homepage.find('id="gj-tool-status"') + 120]:
-        errors.append("index.html: #gj-tool-status must expose aria-live=\"polite\"")
-    if 'id="gj-expand-wrap"' not in homepage or "hidden" not in homepage[homepage.find('id="gj-expand-wrap"'):homepage.find('id="gj-expand-wrap"') + 80]:
-        errors.append("index.html: #gj-expand-wrap must be hidden by default for no-JS readability")
-    tools_start = homepage.find('id="home-tool-grid"')
-    tools_end = homepage.find('id="gj-tools-empty"', tools_start)
-    tools_grid = homepage[tools_start:tools_end] if tools_start >= 0 and tools_end > tools_start else ""
-    if tools_grid.count('class="gj-tool-card"') != 18:
-        errors.append("index.html: #home-tool-grid must render exactly eighteen .gj-tool-card items")
-    first_card_start = tools_grid.find('class="gj-tool-card"')
-    first_href_start = tools_grid.rfind("<a ", 0, first_card_start) if first_card_start >= 0 else -1
-    if first_href_start < 0 or 'href="tools/predatory-journal-checker/"' not in tools_grid[first_href_start:first_card_start]:
-        errors.append("index.html: Predatory Journal Checker must be the first featured tool in #home-tool-grid")
+    featured = re.search(r'<section[^>]+id="toolkit"[^>]*>(.*?)</section>', homepage, re.S)
+    featured_html = featured.group(1) if featured else ""
+    if featured_html.count("<article>") != 3:
+        errors.append("index.html: #toolkit must showcase exactly three featured tools")
+    for route in ["tools/predatory-journal-checker/", "tools/naac-readiness-scorecard/", "tools/reference-integrity-checker/", "tools/"]:
+        if f'href="{route}"' not in featured_html:
+            errors.append(f"index.html: missing featured or hub route: {route}")
+    if 'data-fact="toolCount"' not in featured_html:
+        errors.append("index.html: missing governed count in the Tools hub link")
+    if homepage.find('id="pathways"') < 0 or homepage.find('id="pathways"') > homepage.find('id="toolkit"'):
+        errors.append("index.html: institutional pathways must precede the featured tools")
+    hub = (ROOT / "tools/index.html").read_text(encoding="utf-8")
     for slug in tool_routes:
-        tool_path = f"tools/{slug}/"
-        if tool_path not in tools_grid:
-            errors.append(f"index.html: missing tool route in #home-tool-grid: {tool_path}")
-    for workflow_path in [
-        "tools/research-design-selector/",
-        "tools/journal-evaluation-workflow/",
-        "tools/evidence-pathway-navigator/",
-    ]:
-        if workflow_path not in homepage:
-            errors.append(f"index.html: missing beta workflow route: {workflow_path}")
-    for required_fact in [
-        "toolCount",
-        "predatoryCheckerSignals",
-        "metrics.journalArticles",
-        "metrics.bookChapters",
-        "metrics.googleScholarCitations",
-        "metrics.hIndex",
-        "metrics.i10Index",
-        "metrics.wosPeerReviewRecords",
-    ]:
-        if f'data-fact="{required_fact}"' not in homepage:
-            errors.append(f"index.html: missing required data-fact binding: {required_fact}")
+        if f'href="../tools/{slug}/"' not in hub and f'href="/tools/{slug}/"' not in hub:
+            errors.append(f"tools/index.html: missing complete hub route: {slug}")
+    if not re.search(r'id="tool-filter-empty"[^>]*\bhidden\b', hub):
+        errors.append("tools/index.html: no-match message must be hidden until a search returns no matches")
     if '<section class="gj-band-parchment gj-advisory-section" id="advisory"' in homepage:
         errors.append("index.html: retired #advisory section must not return")
     if "eleven governed tools" in homepage.lower():
         errors.append("index.html: stale 'Eleven governed tools' wording must not return")
-    homepage_plain = " ".join(re.sub(r"<[^>]+>", " ", homepage).split())
-    if "Eighteen governed tools. No detour." not in homepage_plain and "18 governed tools. No detour." not in homepage_plain:
-        errors.append("index.html: Band 03 heading must reflect 18 / Eighteen governed tools. No detour.")
     people_page = (ROOT / "people/index.html").read_text(encoding="utf-8")
     if "pro bono chief consultant" not in people_page.lower():
         errors.append("people/index.html: Pro Bono Chief Consultant framing is required")
