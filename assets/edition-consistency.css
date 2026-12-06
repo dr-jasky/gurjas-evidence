@@ -1,0 +1,159 @@
+/* Gurjas Evidence Desk typography and surface contract.
+   The site contains page-local and inline legacy styling. Load this last, and
+   normalize by content role, not by route. Status colors, tables, figures,
+   article citations and the approved Home display title retain their role. */
+:root {
+  --ed-display: "Gurjas Fraunces", Fraunces, Georgia, serif;
+  --ed-reading: "Gurjas Archivo", Archivo, system-ui, sans-serif;
+  --ed-title: 3.5rem;
+  --ed-section: 2.15rem;
+  --ed-subhead: 1.37rem;
+  --ed-box-title: 1.31rem;
+  --ed-intro: 1.125rem;
+  --ed-copy: 1rem;
+  --ed-article: 1.0625rem;
+  --ed-note: .875rem;
+  --ed-card-padding: 1.5rem;
+  --ed-card-radius: 6px;
+  --ed-card-border: #d9dce1;
+  --ed-card-accent: #a2844c;
+  --ed-card-background: #fff;
+}
+
+@media screen {
+  body main h1:not(#hero-heading) {
+    font-family: var(--ed-display) !important;
+    font-size: var(--ed-title) !important;
+    font-weight: 450 !important;
+    line-height: 1.07 !important;
+    letter-spacing: -.026em;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  body main h2 {
+    font-family: var(--ed-display) !important;
+    font-size: var(--ed-section) !important;
+    font-weight: 500 !important;
+    line-height: 1.16 !important;
+    letter-spacing: -.018em;
+    overflow-wrap: anywhere;
+  }
+  body main :is(h3,h4) {
+    font-family: var(--ed-display) !important;
+    font-size: var(--ed-subhead) !important;
+    font-weight: 510 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -.01em;
+    overflow-wrap: anywhere;
+  }
+  body main :is(.lede,.gj-section-lead,.hero-lead,.experience-hero-copy) {
+    font-family: var(--ed-reading) !important;
+    font-size: var(--ed-intro) !important;
+    font-weight: 400 !important;
+    line-height: 1.65 !important;
+    font-style: normal !important;
+  }
+  body main p:not([id],[role],.lede,.gj-section-lead,.hero-lead,.experience-hero-copy,.form-note,.tool-copy-status,.crumbs,.byline,.eyebrow,.gj-eyebrow,.label,.num,.evidence-note,.gj-register-stat,.gj-kpi-value,.gh-count,.gj-metric-value) {
+    font-family: var(--ed-reading) !important;
+    font-size: var(--ed-copy) !important;
+    font-weight: 400 !important;
+    line-height: 1.6 !important;
+  }
+  body main :is(.prose,.library-entry-body) > :is(p,ul,ol) {
+    font-family: var(--ed-reading) !important;
+    font-size: var(--ed-article) !important;
+    line-height: 1.7 !important;
+    font-weight: 400;
+  }
+  body main :is(.prose,.library-entry-body) > :is(ul,ol) li {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+  }
+  body.tool-page main p[id]:not([role="status"],[aria-live],.tool-copy-status,.form-note) {
+    font-family: var(--ed-reading) !important;
+    font-size: var(--ed-copy) !important;
+    font-weight: 400 !important;
+    line-height: 1.6 !important;
+  }
+  body main :is(.form-note,.tool-copy-status,.crumbs,.byline,figcaption,p[role="status"],p[aria-live]) {
+    font-family: var(--ed-reading) !important;
+    font-size: var(--ed-note) !important;
+    line-height: 1.48 !important;
+  }
+  body main :is(.btn,.gj-btn-gold,.gj-btn-obsidian,.gj-btn-paper-outline,.gj-btn-dark-outline,.library-cta,.library-action,.offer-primary) {
+    font-family: var(--ed-reading) !important;
+    font-size: .875rem !important;
+    line-height: 1.27 !important;
+    font-weight: 660 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    border-radius: 4px !important;
+    min-height: 44px;
+  }
+
+  body main :is(
+    .card:not([style*="background"],.tool-status-badge),.form-card,.reach-card,.person,
+    .gj-tool-card,.library-card,.library-side-panel,.side-panel,.offer-panel,.flow-step,
+    .gj-checklist-card,.tool-evidence-loop__card,.decision-tool__next-card,
+    .experience-pattern-card,.experience-flow-card,.tool-standard-panel__card,
+    .contextual-knowledge__card,.product-front-door__card,.pillar-card:not(.pillar-card--planned),
+    .library-boundary,.library-worked-example,.library-direct-answer,.spec-record.trail
+  ) :is(h2,h3,h4,.gj-tool-title) {
+    font-family: var(--ed-display) !important;
+    font-size: var(--ed-box-title) !important;
+    font-weight: 520 !important;
+    line-height: 1.24 !important;
+    letter-spacing: -.012em;
+    text-transform: none;
+  }
+  body main :is(
+    .card:not([style*="background"],.tool-status-badge),.form-card,.reach-card,.person,
+    .gj-tool-card,.library-card,.library-side-panel,.side-panel,.offer-panel,.flow-step,
+    .gj-checklist-card,.tool-evidence-loop__card,.decision-tool__next-card,
+    .experience-pattern-card,.experience-flow-card,.tool-standard-panel__card,
+    .contextual-knowledge__card,.product-front-door__card,.pillar-card:not(.pillar-card--planned),
+    .library-boundary,.library-worked-example,.library-direct-answer,.spec-record.trail
+  ) p:not(.form-note,.tool-copy-status,.eyebrow,.lede,.gj-section-lead,.evidence-note,.byline,.foot-meta,[role="status"],[id]) {
+    font-family: var(--ed-reading) !important;
+    font-size: var(--ed-copy) !important;
+    font-weight: 400 !important;
+    line-height: 1.6 !important;
+  }
+}
+@media screen and (forced-colors: none) {
+  body main :is(
+    .card:not([style*="background"],.tool-status-badge),.form-card,.reach-card,.person,
+    .gj-tool-card,.library-card,.library-side-panel,.side-panel,.offer-panel,.flow-step,
+    .gj-checklist-card,.tool-evidence-loop__card,.decision-tool__next-card,
+    .experience-pattern-card,.experience-flow-card,.tool-standard-panel__card,
+    .contextual-knowledge__card,.product-front-door__card,.pillar-card:not(.pillar-card--planned),
+    .library-boundary,.library-worked-example,.library-direct-answer,.spec-record.trail
+  ) {
+    background: var(--ed-card-background) !important;
+    border: 1px solid var(--ed-card-border) !important;
+    border-radius: var(--ed-card-radius) !important;
+    box-shadow: none !important;
+    padding: var(--ed-card-padding) !important;
+  }
+  body main :is(.form-card,.tool-input-surface,.edition-lookup,.tool-standard-panel__card--boundary,.library-boundary,.library-direct-answer,.spec-record.trail) {
+    border-top: 1px solid var(--ed-card-accent) !important;
+  }
+  body main :is(.gj-tool-card,.library-card,.person,.side-panel,.offer-panel):is(:hover,:focus-visible) {
+    transform: none;
+    border-color: #a5916c !important;
+    box-shadow: none !important;
+  }
+  body main .spec-record.trail{padding-bottom:.5rem !important}
+}
+@media screen and (max-width:767px){
+  :root {
+    --ed-title: 2.16rem;
+    --ed-section: 1.72rem;
+    --ed-subhead: 1.31rem;
+    --ed-box-title: 1.23rem;
+    --ed-intro: 1.0625rem;
+    --ed-article: 1.0625rem;
+    --ed-card-padding: 1.125rem;
+  }
+}

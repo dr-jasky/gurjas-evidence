@@ -5,52 +5,132 @@
     "strapline": "Evidence & Policy Analytics",
     "footerLine": "Evidence-led decisions for institutions, policy and impact."
   },
-  "assetVersion": "32",
-  "navigationVersion": 2,
+  "assetVersion": "36",
+  "navigationVersion": 3,
   "navigation": [
-    {"label": "About", "path": "about/", "section": "about"},
-    {"label": "Services", "path": "services/", "section": "services"},
-    {"label": "Tools", "path": "tools/", "section": "tools"},
-    {"label": "Library", "path": "knowledge/", "section": "knowledge"},
-    {"label": "Insights", "path": "insights/", "section": "insights"},
-    {"label": "Contact", "path": "contact/", "section": "contact", "cta": true}
+    {
+      "label": "Research",
+      "path": "research/",
+      "section": "research"
+    },
+    {
+      "label": "Tools",
+      "path": "tools/",
+      "section": "tools"
+    },
+    {
+      "label": "Library",
+      "path": "library/",
+      "section": "library"
+    },
+    {
+      "label": "About",
+      "path": "about/",
+      "section": "about"
+    },
+    {
+      "label": "Contact",
+      "path": "contact/",
+      "section": "contact",
+      "cta": true
+    }
   ],
   "verificationProfiles": [
-    {"label": "ORCID", "url": "https://orcid.org/0000-0003-0337-7885"},
-    {"label": "Google Scholar", "url": "https://scholar.google.com/citations?user=d8Kd4ywAAAAJ"},
-    {"label": "ResearchID", "url": "https://researchid.co/jasky786"},
-    {"label": "Web of Science", "url": "https://www.webofscience.com/wos/author/record/IQW-3142-2023"}
+    {
+      "label": "ORCID",
+      "url": "https://orcid.org/0000-0003-0337-7885"
+    },
+    {
+      "label": "Google Scholar",
+      "url": "https://scholar.google.com/citations?user=d8Kd4ywAAAAJ"
+    },
+    {
+      "label": "ResearchID",
+      "url": "https://researchid.co/jasky786"
+    },
+    {
+      "label": "Web of Science",
+      "url": "https://www.webofscience.com/wos/author/record/IQW-3142-2023"
+    }
   ],
   "footerColumns": [
     {
       "heading": "Practice",
       "links": [
-        {"label": "About", "path": "about/"},
-        {"label": "Services", "path": "services/"},
-        {"label": "Methodology", "path": "methods/"},
-        {"label": "Research", "path": "research/"},
-        {"label": "Publications", "path": "publications/"},
-        {"label": "Research Tools", "path": "tools/"}
+        {
+          "label": "About",
+          "path": "about/"
+        },
+        {
+          "label": "Services",
+          "path": "services/"
+        },
+        {
+          "label": "Methodology",
+          "path": "methods/"
+        },
+        {
+          "label": "Research",
+          "path": "research/"
+        },
+        {
+          "label": "Publications",
+          "path": "publications/"
+        },
+        {
+          "label": "Research Tools",
+          "path": "tools/"
+        }
       ]
     },
     {
       "heading": "Organisation",
       "links": [
-        {"label": "People", "path": "people/"},
-        {"label": "Founder-Led Experience", "path": "experience/"},
-        {"label": "Resource Centre", "path": "resources/"},
-        {"label": "Proof Ledger", "path": "evidence/"},
-        {"label": "Contact", "path": "contact/"}
+        {
+          "label": "People",
+          "path": "people/"
+        },
+        {
+          "label": "Founder-Led Experience",
+          "path": "experience/"
+        },
+        {
+          "label": "Resource Centre",
+          "path": "resources/"
+        },
+        {
+          "label": "Proof Ledger",
+          "path": "evidence/"
+        },
+        {
+          "label": "Contact",
+          "path": "contact/"
+        }
       ]
     },
     {
       "heading": "Governance",
       "links": [
-        {"label": "Ethics & Governance", "path": "governance/"},
-        {"label": "Ethics Charter", "path": "ethics-charter/"},
-        {"label": "FAQ", "path": "faq/"},
-        {"label": "Privacy Policy", "path": "privacy/"},
-        {"label": "Terms of Use", "path": "terms/"}
+        {
+          "label": "Ethics & Governance",
+          "path": "governance/"
+        },
+        {
+          "label": "Ethics Charter",
+          "path": "ethics-charter/"
+        },
+        {
+          "label": "FAQ",
+          "path": "faq/"
+        },
+        {
+          "label": "Privacy Policy",
+          "path": "privacy/"
+        },
+        {
+          "label": "Terms of Use",
+          "path": "terms/"
+        }
       ]
     }
   ],

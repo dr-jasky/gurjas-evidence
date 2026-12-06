@@ -64,11 +64,26 @@ try {
   const staticPage = await noScript.newPage();
   await visit(staticPage, "people/");
   const staticNav = staticPage.getByRole("navigation", { name: "Primary", exact: true });
-  assert.equal(await staticNav.getByRole("link").count(), 6, "Six primary destinations are visible without JavaScript");
+  const approvedDestinations = ["Research", "Tools", "Library", "About", "Contact"];
+  const primaryLinks = staticNav.getByRole("link");
+  assert.deepEqual((await primaryLinks.allTextContents()).map((label) => label.trim()), approvedDestinations,
+    "The five reviewed destinations remain available without JavaScript");
+  for (const label of approvedDestinations) {
+    assert.ok(await staticNav.getByRole("link", { name: label, exact: true }).isVisible(),
+      `${label} must be visible without JavaScript`);
+  }
   await staticNav.getByRole("link", { name: "Tools", exact: true }).click();
   assert.equal(staticPage.url(), route("tools/"));
-  await staticPage.getByRole("link", { name: "Browse the tools" }).click();
+  await staticPage.getByRole("link", { name: "Find a tool", exact: true }).click();
   assert.equal(staticPage.url(), route("tools/#tool-list-title"));
+  const toolMap = staticPage.locator("#research-tool-map");
+  for (const summary of await toolMap.locator("summary").all()) await summary.click();
+  const toolLinks = toolMap.locator(".gwt-branch li a");
+  assert.equal(await toolLinks.count(), 18, "All eighteen tool-map links are present without JavaScript");
+  assert.equal(new Set(await toolLinks.evaluateAll((links) => links.map((link) => link.href))).size, 18,
+    "Every map entry leads to a different tool");
+  const sample = toolMap.getByRole("link", { name: /Survey Sample Size & Power Explorer/ });
+  assert.ok(await sample.isVisible(), "Tool map entries become visible when their branch opens");
   const privacy = staticPage.locator(".tool-hub-privacy");
   await privacy.locator("summary").click();
   assert.match(await privacy.locator("p").innerText(), /only when you press their action button/);

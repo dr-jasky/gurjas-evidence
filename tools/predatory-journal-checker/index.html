@@ -35,6 +35,7 @@
 <link rel="preload" as="style" href="../../style.css?v=30">
 <link rel="stylesheet" href="../../style.css?v=30">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://gurjas.org/#org", "name": "Gurjas Evidence and Policy Analytics", "alternateName": "Gurjas", "url": "https://gurjas.org/", "logo": {"@type": "ImageObject", "url": "https://gurjas.org/assets/gurjas-logo.png"}, "email": "support@gurjas.org", "foundingDate": "2026-06-29", "founder": {"@type": "Person", "name": "Gurpreet Kaur"}, "address": {"@type": "PostalAddress", "addressLocality": "Patiala", "addressRegion": "Punjab", "addressCountry": "IN"}, "identifier": {"@type": "PropertyValue", "propertyID": "Udyam Registration Number", "value": "UDYAM-PB-17-0132009"}, "description": "An independent, women-led research and policy analytics practice providing evidence synthesis, impact evaluation, policy analysis and institutional advisory.", "knowsAbout": ["Financial inclusion", "Digital public infrastructure", "Impact evaluation", "Policy analysis", "Urban poverty", "Research methodology"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://gurjas.org/"}, {"@type": "ListItem", "position": 2, "name": "Journal Evidence Checker", "item": "https://gurjas.org/tools/predatory-journal-checker/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/home-proof-edition.css?v=4">
 </head>
 <body class="tool-page">
 <canvas class="evidence-field" aria-hidden="true"></canvas>
@@ -60,10 +61,10 @@
 </header>
 <main id="main">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Journal Evidence Checker","url":"https://gurjas.org/tools/predatory-journal-checker/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","softwareVersion":"2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@id":"https://gurjas.org/#org"},"description":"A source-labelled journal identity and registry evidence dossier using OpenAlex, Crossref, DOAJ and dated local snapshots. It does not calculate a legitimacy probability or render a verdict."}</script>
-<div class="hero">
+<div class="hero edition-journal-hero">
   <div class="wrap">
     <span class="eyebrow">Free Tool</span>
-    <h1>Journal Evidence Checker</h1>
+    <h1>Journal Evidence <em>Checker</em></h1>
     <p class="lede">Type a journal name or ISSN. The checker assembles identity, registration, indexing-snapshot and clone-alert signals from six named sources, then shows what remains unverified. It does not calculate a legitimacy probability or issue an automatic verdict.</p>
   </div>
 </div>
@@ -71,7 +72,7 @@
 <section aria-labelledby="journal-assessment-title">
   <div class="wrap" style="max-width:900px">
     <h2 id="journal-assessment-title" class="sr-only">Journal risk assessment</h2>
-    <div class="card" style="gap:1rem">
+    <div class="card edition-lookup" style="gap:1rem">
       <h3 style="margin:0">Step 1 · Live database check</h3>
       <div style="display:flex;gap:.8rem;flex-wrap:wrap">
         <label for="jn" class="sr-only">Journal name or ISSN</label>
@@ -449,6 +450,33 @@ document.getElementById("copy-embed").addEventListener("click",function(){
 })();
 </script>
 
+<div class="gh-feature">
+<section class="specimen" aria-labelledby="specimen-title">
+ <div class="wrap spec-grid">
+  <div class="spec-intro">
+   <div class="section-kicker">WORKED EXAMPLE · DOAJ RECORD</div>
+   <h2 id="specimen-title">A match is evidence.<br> <em>Not a verdict.</em></h2>
+   <p>Follow this journal check from the public record to what it confirms, and see where the evidence stops.</p>
+   <a class="spec-action" href="#journal-assessment-title">Go to the live lookup <svg class="icon" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9l6-6m-5 0h5v5" stroke-width="1.2"/></svg></a>
+  </div>
+  <div class="spec-record trail" data-trail>
+  <div class="record-head"><span>JOURNAL CHECK · WORKED EXAMPLE</span><span class="record-id">ISSN 1548-7660</span></div>
+  <h3>Journal of Statistical Software</h3>
+  <div role="tablist" aria-label="Evidence trail" class="trail-tabs">
+    <button type="button" id="tab-source" role="tab" aria-selected="true" aria-controls="panel-source"><span>01</span> Source</button>
+    <button type="button" id="tab-finding" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-finding"><span>02</span> Finding</button>
+    <button type="button" id="tab-limit" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-limit"><span>03</span> Limit</button>
+  </div>
+  <div class="trail-body">
+    <section class="trail-panel" id="panel-source" role="tabpanel" aria-labelledby="tab-source" tabindex="0"><span class="trail-kicker">WHERE WE LOOKED</span><h4>Start with the directory.</h4><p>Look up the journal by its online ISSN in the Directory of Open Access Journals.</p><a href="https://doaj.org/toc/1548-7660">View the DOAJ <span class="keep">record <span aria-hidden="true">→</span></span></a></section>
+    <section class="trail-panel" id="panel-finding" role="tabpanel" aria-labelledby="tab-finding" tabindex="0"><span class="trail-kicker">WHAT WE FOUND</span><h4>The title and ISSN match.</h4><p>DOAJ lists <i>Journal of Statistical Software</i> under online ISSN <span class="keep">1548-7660.</span></p><p class="evidence-note">Evidence: one directory listing.</p></section>
+    <section class="trail-panel" id="panel-limit" role="tabpanel" aria-labelledby="tab-limit" tabindex="0"><span class="trail-kicker">WHAT THIS DOESN’T PROVE</span><h4>A listing is not a recommendation.</h4><p>This record does not establish Scopus coverage or whether the journal fits your paper.</p><p class="evidence-note">Next step: check the index you actually need.</p></section>
+  </div>
+  <div class="trail-footer"><span class="status" aria-hidden="true"></span> PUBLIC SOURCE <b>·</b> NO SCORE OR ENDORSEMENT</div>
+</div>
+ </div>
+</section>
+  </div>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-grid">
@@ -478,5 +506,6 @@ document.getElementById("copy-embed").addEventListener("click",function(){
   </div>
 </footer>
 <script src="../../script.js?v=30" defer></script>
+<script src="../../assets/home-proof-edition.js?v=1" defer></script>
 </body>
 </html>

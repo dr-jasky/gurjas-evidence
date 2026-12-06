@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 390" fill="none">
+<rect x="1" y="1" width="638" height="388" rx="5" fill="#10243e" stroke="#8b795b"/>
+<defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#afbed0" opacity=".22"/></pattern></defs>
+<rect x="18" y="18" width="604" height="354" rx="3" fill="url(#dots)"/>
+<path d="M320 128v65m0 0H166v64m154-64h154v64" stroke="#efd092" stroke-width="2"/>
+<circle cx="320" cy="193" r="6" fill="#efd092"/>
+<g stroke="#bca374" fill="#10243e"><rect x="201" y="60" width="238" height="68" rx="4"/><rect x="50" y="256" width="232" height="78" rx="4"/><rect x="358" y="256" width="232" height="78" rx="4"/></g>
+<g font-family="Georgia, serif" text-anchor="middle" fill="#fff" font-size="27"><text x="320" y="103">Research request</text><text x="166" y="296">Support</text><text x="474" y="296">Decline</text></g>
+<g font-family="Arial, sans-serif" text-anchor="middle" fill="#efd092" font-size="15"><text x="166" y="318">Work you can defend</text><text x="474" y="318">Work that deceives</text></g>
+</svg>

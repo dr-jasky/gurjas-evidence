@@ -314,11 +314,15 @@ def check() -> list[str]:
         if route not in sitemap_paths:
             errors.append(f"Priority offer missing from sitemap: {route}")
 
-    expected_sitemap_paths = {
-        route_for(page.relative_to(OUTPUT))
-        for page in built_pages
-        if page.name != "404.html"
-    }
+    expected_sitemap_paths = set()
+    for page in built_pages:
+        if page.name == "404.html":
+            continue
+        document = page.read_text(encoding="utf-8")
+        robots = re.search(r'<meta\s+name=["\']robots["\']\s+content=["\']([^"\']+)["\']', document, re.I)
+        if robots and re.search(r"\bnoindex\b", robots[1], re.I):
+            continue
+        expected_sitemap_paths.add(route_for(page.relative_to(OUTPUT)))
     for route in sorted(expected_sitemap_paths - sitemap_paths):
         errors.append(f"Indexable canonical route missing from sitemap: {route}")
     for route in sorted(sitemap_paths - expected_sitemap_paths):

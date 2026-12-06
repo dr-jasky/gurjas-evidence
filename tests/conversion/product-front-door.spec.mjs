@@ -79,13 +79,12 @@ assert.ok(html.indexOf('id="toolkit"') < html.indexOf('id="proof-ledger"'), 'too
 
 const primaryNav = html.match(/<nav id="nav" class="site-nav" aria-label="Primary">\s*(<ul>[\s\S]*?<\/ul>)/)?.[1] || '';
 assert.ok(primaryNav, 'homepage must expose one deterministic primary-navigation list');
-assert.equal((primaryNav.match(/<li>/g) || []).length, 6, 'homepage navigation must contain exactly six clean top-level destinations');
+assert.equal((primaryNav.match(/<li>/g) || []).length, 5, 'homepage navigation must contain exactly five clean top-level destinations');
 for (const [path, label] of [
   ['about/', 'About'],
-  ['services/', 'Services'],
+  ['research/', 'Research'],
   ['tools/', 'Tools'],
-  ['knowledge/', 'Library'],
-  ['insights/', 'Insights'],
+  ['library/', 'Library'],
   ['contact/', 'Contact'],
 ]) {
   assert.ok(primaryNav.includes(`href="${path}"`), `${label} must remain directly available in the homepage navigation`);
@@ -95,7 +94,7 @@ assert.ok(!primaryNav.includes('Find your route'), 'homepage navigation list mus
 assert.ok(!primaryNav.includes('Research Library'), 'homepage navigation must use the concise Library label');
 assert.equal((html.match(/data-site-guide/g) || []).length, 1, 'homepage must preserve exactly one governed route helper');
 assert.ok(html.includes('class="nav-guide nav-guide--compact"'), 'route helper must render as a separate compact utility');
-assert.ok(html.indexOf('</ul>') < html.indexOf('nav-guide--compact'), 'compact route helper must sit outside the six-link navigation list');
+assert.ok(html.indexOf('</ul>') < html.indexOf('nav-guide--compact'), 'compact route helper must sit outside the five-link navigation list');
 
 assert.equal(proof.version, 1, 'homepage proof system must expose its governed version');
 assert.equal(proof.status, 'pilot', 'proof-system refinement must remain explicitly classified as a pilot');

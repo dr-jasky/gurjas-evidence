@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="550" height="430" viewBox="0 0 550 430">
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#67819b" stroke-width=".55"/></pattern><radialGradient id="v"><stop stop-color="#233d56"/><stop offset="1" stop-color="#0b1b31"/></radialGradient><linearGradient id="g" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#967644"/><stop offset=".5" stop-color="#ead197"/><stop offset="1" stop-color="#ad8a50"/></linearGradient></defs>
+<path fill="url(#v)" d="M0 0h550v430H0z"/>
+<path d="M29 28h492v374H29z" fill="url(#grid)" opacity=".24"/>
+<g fill="none" stroke="url(#g)" stroke-width="1" transform="translate(275 214)">
+<ellipse rx="186" ry="140" transform="rotate(-19)" opacity=".35"/><ellipse rx="171" ry="126" transform="rotate(-19)" opacity=".6"/><ellipse rx="155" ry="112" transform="rotate(-19)" opacity=".45"/>
+<ellipse rx="141" ry="99" transform="rotate(-19)" opacity=".65"/><ellipse rx="126" ry="87" transform="rotate(-19)" opacity=".52"/>
+<path d="M-222 0h444M0-164v328" stroke="#73859a" stroke-dasharray="2 6" opacity=".62"/>
+</g>
+<circle cx="275" cy="214" r="83" fill="#10243b" stroke="#bf9d60" stroke-width="1.3"/>
+<circle cx="275" cy="214" r="74" fill="none" stroke="#bf9d60" stroke-width=".65" opacity=".72"/>
+<text x="275" y="239" text-anchor="middle" fill="#edce8f" font-size="66" font-family="Georgia,serif" letter-spacing="-4">JS</text>
+<g fill="#f1d598"><circle cx="109" cy="248" r="3"/><circle cx="417" cy="162" r="3"/><circle cx="275" cy="50" r="2.5"/><circle cx="275" cy="378" r="2.5"/></g>
+<g fill="none" stroke="#9b855e" stroke-width="1"><path d="M29 48V28h20m452 0h20v20M29 382v20h20m452 0h20v-20"/></g>
+</svg>
