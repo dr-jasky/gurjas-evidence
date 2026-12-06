@@ -6,8 +6,8 @@
   const typeSelect = form.querySelector('#publication-type');
   const resetButton = form.querySelector('[data-publication-reset]');
   const status = document.querySelector('[data-publication-status]');
-  const sections = ['journal-articles', 'book-chapters', 'working-papers']
-    .map((id) => document.getElementById(id)?.closest('section'))
+  const sections = ['journal-articles', 'book-chapters', 'working-papers', 'publication-corrections']
+    .map((id) => document.getElementById(id))
     .filter(Boolean);
 
   const normalize = (value) => value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -18,12 +18,11 @@
     let visible = 0;
     let total = 0;
 
-    sections.forEach((section) => {
-      const heading = section.querySelector('h2[id]');
+    sections.forEach((heading) => {
       const sectionType = heading?.id || '';
       const list = heading?.nextElementSibling?.matches('ol.pub-list')
         ? heading.nextElementSibling
-        : section.querySelector('ol.pub-list');
+        : null;
       if (!list) return;
 
       [...list.children].forEach((item) => {

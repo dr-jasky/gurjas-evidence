@@ -11,7 +11,7 @@ assert.equal(release.schemaVersion, 1, 'release manifest schema must remain gove
 assert.equal(release.site, 'https://gurjas.org/', 'release manifest must identify the canonical site');
 assert.match(release.sourceCommit, /^[0-9a-f]{40}$/, 'release manifest must expose a full source commit');
 assert.ok(release.sourceDate, 'release manifest must expose the source commit date');
-assert.equal(release.navigationVersion, 2, 'release manifest must bind the governed navigation version');
+assert.equal(release.navigationVersion, 3, 'release manifest must bind the governed navigation version');
 
 const pagesWorkflow = fs.readFileSync('.github/workflows/pages.yml', 'utf8');
 assert.match(pagesWorkflow, /scripts\/verify_production\.py/, 'Pages deployment must run the reusable production verifier');

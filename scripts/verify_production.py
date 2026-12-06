@@ -17,7 +17,7 @@ from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
 PRODUCTION_ORIGIN = "https://gurjas.org"
-EXPECTED_NAVIGATION = (
+LEGACY_NAVIGATION = (
     ("About", "/about/"),
     ("Services", "/services/"),
     ("Tools", "/tools/"),
@@ -25,6 +25,8 @@ EXPECTED_NAVIGATION = (
     ("Insights", "/insights/"),
     ("Contact", "/contact/"),
 )
+REVIEWED_NAVIGATION = (("Research", "/research/"), ("Tools", "/tools/"),
+                       ("Library", "/library/"), ("About", "/about/"), ("Contact", "/contact/"))
 PRIORITY_ROUTES = (
     ("/", None),
     ("/services/", None),
@@ -169,6 +171,7 @@ def audit_html_route(
     required_phrase: str | None,
     token: str,
     timeout: int,
+    expected_navigation: tuple[tuple[str, str], ...],
 ) -> None:
     url = urljoin(base_url, route.lstrip("/")) if route != "/" else base_url
     body, headers, final_url = fetch_text(url, token, timeout)
@@ -199,7 +202,7 @@ def audit_html_route(
         url,
     )
     add_check(checks, f"{route} route helper", parser.site_guide_count == 1, f"count={parser.site_guide_count}", url)
-    add_check(checks, f"{route} primary item count", parser.nav_li_count == 6, f"count={parser.nav_li_count}", url)
+    add_check(checks, f"{route} primary item count", parser.nav_li_count == len(expected_navigation), f"count={parser.nav_li_count}", url)
     add_check(checks, f"{route} obsolete dropdown", "Our Work" not in body, "no obsolete Our Work label", url)
 
     labels = [label for label, _, _ in parser.nav_links]
@@ -207,14 +210,14 @@ def audit_html_route(
     add_check(
         checks,
         f"{route} navigation labels",
-        labels == [label for label, _ in EXPECTED_NAVIGATION],
+        labels == [label for label, _ in expected_navigation],
         f"found {labels}",
         url,
     )
     add_check(
         checks,
         f"{route} navigation paths",
-        paths == [path for _, path in EXPECTED_NAVIGATION],
+        paths == [path for _, path in expected_navigation],
         f"found {paths}",
         url,
     )
@@ -239,10 +242,13 @@ def audit_html_route(
 def audit_once(base_url: str, canonical_origin: str, expected_sha: str, timeout: int) -> list[Check]:
     checks: list[Check] = []
     release_url = urljoin(base_url, "release.json")
+    version = None
     try:
         release_body, release_headers, final_url = fetch_text(release_url, expected_sha, timeout)
         release = json.loads(release_body)
         actual_sha = str(release.get("sourceCommit", ""))
+        version = release.get("navigationVersion")
+        add_check(checks, "supported navigation version", version in (2, 3), f"navigationVersion={version}", release_url)
         add_check(checks, "release manifest transport", urlsplit(final_url).scheme in {"http", "https"}, final_url, release_url)
         add_check(checks, "release manifest schema", release.get("schemaVersion") == 1, f"schemaVersion={release.get('schemaVersion')}", release_url)
         add_check(checks, "release manifest site", release.get("site") == "https://gurjas.org/", f"site={release.get('site')}", release_url)
@@ -266,9 +272,11 @@ def audit_once(base_url: str, canonical_origin: str, expected_sha: str, timeout:
     except (HTTPError, URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
         add_check(checks, "release manifest", False, f"{type(exc).__name__}: {exc}", release_url)
 
-    for route, phrase in PRIORITY_ROUTES:
+    nav = REVIEWED_NAVIGATION if version == 3 else LEGACY_NAVIGATION
+    additional = (("/research/", None), ("/library/", None), ("/people/jaskirat-singh/", None)) if version == 3 else ()
+    for route, phrase in PRIORITY_ROUTES + additional:
         try:
-            audit_html_route(checks, base_url, canonical_origin, route, phrase, expected_sha, timeout)
+            audit_html_route(checks, base_url, canonical_origin, route, phrase, expected_sha, timeout, nav)
         except (HTTPError, URLError, TimeoutError, OSError) as exc:
             url = urljoin(base_url, route.lstrip("/")) if route != "/" else base_url
             add_check(checks, f"{route} fetch", False, f"{type(exc).__name__}: {exc}", url)

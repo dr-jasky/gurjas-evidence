@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import os
 import re
@@ -36,11 +37,10 @@ PRIMARY_NAV_RE = re.compile(
     re.IGNORECASE,
 )
 EXPECTED_NAVIGATION = (
-    ("about/", "About"),
-    ("services/", "Services"),
+    ("research/", "Research"),
     ("tools/", "Tools"),
-    ("knowledge/", "Library"),
-    ("insights/", "Insights"),
+    ("library/", "Library"),
+    ("about/", "About"),
     ("contact/", "Contact"),
 )
 
@@ -108,7 +108,7 @@ def publish_registered_composition(output: Path) -> None:
 
 
 def publish_sitewide_navigation(output: Path) -> None:
-    """Enforce one six-link header and one compact route helper on every public page."""
+    """Enforce one five-link header and one compact route helper on every public page."""
     checked = 0
     for target in sorted(output.rglob("*.html")):
         source = target.read_text(encoding="utf-8")
@@ -123,8 +123,8 @@ def publish_sitewide_navigation(output: Path) -> None:
 
         if "has-sub" in items or "subnav" in items or "Our Work" in items:
             raise RuntimeError(f"{target.relative_to(output)}: obsolete dropdown navigation remains")
-        if len(re.findall(r"<li(?:\s|>)", items)) != 6:
-            raise RuntimeError(f"{target.relative_to(output)}: primary navigation must contain six list items")
+        if len(re.findall(r"<li(?:\s|>)", items)) != len(EXPECTED_NAVIGATION):
+            raise RuntimeError(f"{target.relative_to(output)}: primary navigation must contain five list items")
         for path, label in EXPECTED_NAVIGATION:
             link = re.compile(
                 rf'<a href="(?:\.\./)*{re.escape(path)}"[^>]*>{re.escape(label)}</a>',
@@ -149,7 +149,17 @@ def publish_sitewide_navigation(output: Path) -> None:
 
     if checked == 0:
         raise RuntimeError("No generated pages exposed the governed site header")
-    print(f"Published one governed six-link navigation across {checked} generated pages")
+    print(f"Published one governed five-link navigation across {checked} generated pages")
+
+
+def publish_editorial_media(output: Path) -> None:
+    """Decode reviewed source artwork into normal first-party WebP assets."""
+    for name in ("charter", "governance", "library", "tools", "methods", "about", "digital-money"):
+        encoded = (ROOT / "site" / "media" / f"{name}.webp.b64").read_text(encoding="ascii")
+        image = base64.b64decode("".join(encoded.split()), validate=True)
+        if len(image) > 160_000 or image[:4] != b"RIFF" or image[8:12] != b"WEBP":
+            raise ValueError(f"Editorial artwork {name} must be a compact WebP")
+        (output / "assets" / f"editorial-{name}.webp").write_bytes(image)
 
 
 def git_value(*args: str) -> str:
@@ -183,6 +193,7 @@ def main() -> None:
     output = resolved_output(sys.argv[1:])
     publish_registered_composition(output)
     publish_sitewide_navigation(output)
+    publish_editorial_media(output)
     publish_release_manifest(output)
 
 
