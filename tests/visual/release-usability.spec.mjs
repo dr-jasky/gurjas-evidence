@@ -29,6 +29,24 @@ try {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     assert.ok(overflow <= 1, `${path} overflows by ${overflow}px at 320px`);
   }
+  // The profile uses a dark gradient that automated contrast tools may skip.
+  for (const width of [320, 390, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    await visit(page, "people/jaskirat-singh/");
+    const title = page.getByRole("heading", { name: "Dr. Jaskirat Singh", exact: true });
+    assert.ok(await title.isVisible());
+    assert.equal(await title.evaluate((element) => getComputedStyle(element).color), "rgb(250, 248, 242)",
+      `The profile name must use ivory on the navy hero at ${width}px`);
+    const publications = page.getByRole("link", { name: "View publications", exact: true });
+    assert.ok(await publications.isVisible());
+    const colors = await publications.evaluate((element) => {
+      const style = getComputedStyle(element);
+      return [style.color, style.backgroundColor];
+    });
+    assert.deepEqual(colors, ["rgb(20, 38, 65)", "rgb(239, 208, 146)"],
+      `The publications action must pair navy text with gold at ${width}px`);
+    assert.equal(await publications.getAttribute("href"), "/publications/");
+  }
   await page.setViewportSize({ width: 650, height: 300 });
   await visit(page, "");
   const decline = page.locator('[data-consent="denied"]');
