@@ -3922,3 +3922,14 @@ html{scroll-padding-block-start:var(--edition-mast-height)}
 
 body.section-hub,body.field-notes,body.profile-page{--ink:var(--gw-ink);--paper:var(--gw-paper);--muted:#40536e;--serif:var(--gw-title);--sans:var(--gw-body);--rule:#b8c3d0;--navy:var(--gw-navy);--gold:var(--gw-gold)}
 main .edition-citation details,main .edition-citation details :is(summary,p,a){background:#fdfcf9!important;color:#142641!important} main .edition-citation details{border:1px solid #a3aebe;border-radius:4px;padding:.25rem .9rem;margin-block:1.1rem} main .edition-citation summary{min-height:44px;align-content:center;cursor:pointer}
+
+/* Pair editorial foreground tokens with their intended reading surfaces.
+   Scope both surfaces so legacy forms, tables and dark hero artwork stay intact. */
+body.section-hub main#main,
+body.profile-page main#main {
+  background-color: #fdfcf9;
+}
+.gw-tools-privacy-panel .gj-instrument-card {
+  background: #10243e;
+  color: #f6f3ec;
+}
