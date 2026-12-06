@@ -3929,7 +3929,20 @@ body.section-hub main#main,
 body.profile-page main#main {
   background-color: #fdfcf9;
 }
-.gw-tools-privacy-panel .gj-instrument-card {
-  background: #10243e;
-  color: #f6f3ec;
+/* The toolkit privacy note sits on the light Tools canvas, not in the navy hero. */
+.gw-tools-privacy-panel .gj-instrument-title {
+  color: #10243e;
+}
+.gw-tools-privacy-panel :is(.gj-instrument-desc, .gj-metric-lbl, .gj-instrument-foot) {
+  color: #40536e;
+}
+.gw-tools-privacy-panel :is(.gj-eyebrow, .gj-metric-val, .gj-instrument-foot a) {
+  color: #75572c;
+}
+.gw-tools-privacy-panel .gj-instrument-foot a {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.gw-tools-privacy-panel .gj-instrument-foot a:is(:hover, :focus-visible) {
+  color: #10243e;
 }
