@@ -3946,3 +3946,17 @@ body.profile-page main#main {
 .gw-tools-privacy-panel .gj-instrument-foot a:is(:hover, :focus-visible) {
   color: #10243e;
 }
+
+/* Profile hero needs explicit ink even when shared styles target headings and links. */
+body.profile-page .profile-hero h1{color:#faf8f2}
+body.profile-page .profile-hero .hero-route .button.gold{
+  display:inline-flex;align-items:center;min-height:44px;padding:.55rem .95rem;
+  color:#142641;background-color:#efd092;border:1px solid #efd092;border-radius:4px;
+  font-weight:700;text-decoration:none;
+}
+body.profile-page .profile-hero .hero-route .button.gold:hover{
+  color:#142641;background-color:#f8e1ab;
+}
+body.profile-page .profile-hero .hero-route a:focus-visible{
+  outline:2px solid #faf8f2;outline-offset:4px;
+}
