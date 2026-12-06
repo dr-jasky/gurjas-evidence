@@ -84,8 +84,9 @@ async function auditDynamicStates(page, axeSource, route, viewport) {
   const results = [];
 
   if (route === "/") {
-    const doiLink = page.locator(".gj-instrument-desc a");
-    const [colour, decoration] = await doiLink.evaluate((link) => {
+    const hero = page.locator(".ih-hero");
+    const secondary = hero.getByRole("link", { name: "Explore the free tools" });
+    const [colour, decoration] = await secondary.evaluate((link) => {
       const style = getComputedStyle(link);
       return [style.color, style.textDecorationLine];
     });
@@ -94,33 +95,16 @@ async function auditDynamicStates(page, axeSource, route, viewport) {
       return s <= .04045 ? s / 12.92 : ((s + .055) / 1.055) ** 2.4;
     }).reduce((total, v, i) => total + v * [.2126, .7152, .0722][i], 0);
     const foreground = luminance(colour.match(/\d+/g).slice(0, 3).map(Number));
-    // Conservative lighter navy bound for the dark gradient. Axe can leave
-    // contrast over a background image unresolved instead of failing.
-    const background = luminance([22, 56, 92]);
-    assert.ok((foreground + .05) / (background + .05) >= 4.5, "Home DOI link needs readable contrast on navy");
-    assert.match(decoration, /underline/, "Home DOI link needs a non-colour affordance");
+    const background = luminance([23, 51, 79]);
+    assert.ok((foreground + .05) / (background + .05) >= 4.5, "Home secondary link needs readable contrast on the lightest navy");
+    assert.match(decoration, /underline/, "Home secondary link must not rely on colour alone");
+    assert.equal(await hero.getByRole("link").count(), 2);
+    assert.equal(await secondary.getAttribute("href"), "tools/");
 
-    const finder = page.getByRole("search", { name: "Quick tool finder" });
-    if (viewport.name === "mobile") {
-      const field = finder.getByRole("searchbox", { name: "Find a research tool" });
-      const box = await field.boundingBox();
-      assert.ok(box && box.y + box.height <= viewport.height, "Mobile quick finder must be visible in the first viewport");
-      const address = page.url();
-      await field.fill("PRISMA");
-      await field.press("Enter");
-      const prisma = page.locator('.gj-tool-card[href="tools/prisma-flow-builder/"]');
-      await prisma.waitFor({ state: "visible" });
-      assert.equal(await page.locator(".gj-tool-card:not(.is-hidden)").count(), 1);
-      assert.equal(await page.evaluate(() => document.activeElement.id), "toolkit-heading");
-      assert.equal(page.url(), address, "Tool-finder queries must remain local");
-      results.push(await runAxe(page, axeSource, route, viewport, "quick-tool-search-results"));
-      const consoleSearch = page.locator("#gj-tool-search");
-      await consoleSearch.press("Escape");
-      assert.equal(await consoleSearch.inputValue(), "");
-      await page.evaluate(() => window.scrollTo(0, 0));
-    } else {
-      assert.equal(await finder.count(), 0, "Desktop should not display two competing search controls");
-    }
+    await page.locator(".ih-example-list summary").first().click();
+    results.push(await runAxe(page, axeSource, route, viewport, "sample-deliverable-open"));
+    await page.locator(".ih-example-list summary").first().click();
+    await page.evaluate(() => window.scrollTo(0, 0));
 
     const guide = page.locator("[data-site-guide]");
     if (!(await guide.isVisible()) && viewport.name === "mobile") {
@@ -146,6 +130,25 @@ async function auditDynamicStates(page, axeSource, route, viewport) {
         await deny.click();
       }
     }
+  }
+
+  if (route === "/tools/") {
+    const search = page.locator("#tool-filter-q");
+    const empty = page.locator("#tool-filter-empty");
+    const address = page.url();
+    await empty.waitFor({ state: "hidden" });
+    await search.fill("PRISMA");
+    const prisma = page.locator(".tool-group").getByRole("link", { name: /PRISMA 2020 Screening/ });
+    await prisma.waitFor({ state: "visible" });
+    assert.equal(await page.locator(".tool-group .card[data-mode]:not([hidden])").count(), 1);
+    assert.equal(page.url(), address, "Tools search queries stay in the page");
+    results.push(await runAxe(page, axeSource, route, viewport, "tool-search-results"));
+    await search.fill("sample-no-tool-matches-this");
+    await empty.waitFor({ state: "visible" });
+    results.push(await runAxe(page, axeSource, route, viewport, "tool-search-empty"));
+    await search.press("Escape");
+    await empty.waitFor({ state: "hidden" });
+    assert.equal(await search.inputValue(), "");
   }
 
   if (route === "/services/") {

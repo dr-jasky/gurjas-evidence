@@ -1,0 +1,123 @@
+/* Institutional homepage. Shared production navigation and footer remain unmodified. */
+@font-face{font-family:Gurjas Institutional Fraunces;src:url(home-proof-fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Gurjas Institutional Fraunces;src:url(home-proof-fonts/fraunces-i.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:Gurjas Institutional Archivo;src:url(home-proof-fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+body.home #main .institutional-home{--navy:#0b1b31;--ink:#142641;--muted:#40536e;--gold:#efd092;--gold-ink:#75572c;--ivory:#faf8f2;--paper:#fffefa;--rule:#c7c5be;--display:"Gurjas Institutional Fraunces",Georgia,serif;--body:"Gurjas Institutional Archivo",system-ui,sans-serif;background:var(--paper);color:var(--ink);font:1rem/1.6 var(--body)}
+body.home #main .institutional-home *,
+body.home #main .institutional-home *::before,
+body.home #main .institutional-home *::after {box-sizing:border-box}
+body.home #main .institutional-home img {display:block;max-width:100%;height:auto}
+body.home #main .institutional-home a {color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
+body.home #main .institutional-home a:hover {text-decoration-thickness:2px}
+body.home #main .institutional-home :focus-visible {outline:3px solid #987137;outline-offset:4px}
+body.home #main .institutional-home .ih-hero :focus-visible,
+body.home #main .institutional-home .ih-proof :focus-visible,
+body.home #main .institutional-home .ih-scope :focus-visible {outline-color:var(--gold)}
+body.home #main .institutional-home .ih-wrap {width:min(1160px,calc(100% - 48px));margin-inline:auto}
+body.home #main #intake{scroll-margin-top:84px}
+body.home #main .institutional-home .ih-hero,
+body.home #main .institutional-home .ih-proof,
+body.home #main .institutional-home .ih-scope {background:radial-gradient(ellipse at 75% 45%,#17334f,var(--navy) 69%);color:var(--ivory)}
+body.home #main .institutional-home .ih-hero-grid {display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(25px,6vw,90px);align-items:center;padding-block:clamp(54px,8vw,115px)}
+body.home #main .institutional-home h1,
+body.home #main .institutional-home h2,
+body.home #main .institutional-home h3 {font-family:var(--display);font-weight:530;line-height:1.05;letter-spacing:-.025em;margin:0}
+body.home #main .institutional-home h1 {font-size:clamp(3.2rem,7vw,6.8rem);max-width:10ch}
+body.home #main .institutional-home h1 em {color:var(--gold);font-weight:490}
+body.home #main .institutional-home h2 {font-size:clamp(2.25rem,4.4vw,4rem);max-width:21ch}
+body.home #main .institutional-home h3 {font-size:clamp(1.35rem,2vw,1.85rem);line-height:1.16}
+body.home #main .institutional-home .ih-hero-deck {margin:1.2rem 0 .55rem;font-size:clamp(1.15rem,2.15vw,1.55rem);line-height:1.34;font-weight:630;max-width:28ch}
+body.home #main .institutional-home .ih-hero-note {margin:.5rem 0;color:#dce6f2;max-width:46ch}
+body.home #main .institutional-home .ih-kicker,
+body.home #main .institutional-home .ih-eyebrow {font-size:.875rem;font-weight:700;letter-spacing:.095em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 .7rem}
+body.home #main .institutional-home .ih-gold-text,
+body.home #main .institutional-home .ih-proof .ih-eyebrow {color:var(--gold)}
+body.home #main .institutional-home .ih-hero figure {margin:0;min-width:0}
+body.home #main .institutional-home .ih-hero figcaption {display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;border-top:1px solid #617189;padding-top:10px;color:#dce6f2;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+body.home #main .institutional-home .ih-hero figcaption span:first-child {color:var(--gold);font-weight:650}
+body.home #main .institutional-home .ih-actions {display:flex;align-items:center;gap:.65rem 1.15rem;flex-wrap:wrap;margin-top:1.4rem}
+body.home #main .institutional-home .ih-button,
+body.home #main .institutional-home .ih-text-link {display:inline-flex;align-items:center;justify-content:center;min-height:46px;font-weight:700}
+body.home #main .institutional-home .ih-button {padding:.55rem 1.05rem;text-decoration:none;border:1px solid transparent;border-radius:4px;line-height:1.3}
+body.home #main .institutional-home .ih-button-gold {background:#e8bf74;color:#102239;border-color:var(--gold)}
+body.home #main .institutional-home .ih-button-gold:hover {background:#f6dba3}
+body.home #main .institutional-home .ih-button-navy {background:var(--navy);color:white}
+body.home #main .institutional-home .ih-button-navy:hover {background:#213c5a}
+body.home #main .institutional-home .ih-section {padding-block:clamp(44px,7vw,92px)}
+body.home #main .institutional-home .ih-section-head {margin-bottom:clamp(24px,4vw,46px)}
+body.home #main .institutional-home .ih-section-head>p:not(.ih-kicker) {max-width:55ch;color:var(--muted);margin:.8rem 0 0}
+body.home #main .institutional-home .ih-columns {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,38px)}
+body.home #main .institutional-home .ih-columns article {min-width:0;border-top:2px solid #a98a4e;padding:1rem 0 .8rem;display:flex;flex-direction:column;align-items:flex-start}
+body.home #main .institutional-home .ih-columns article>p:not(.ih-eyebrow) {color:var(--muted)}
+body.home #main .institutional-home .ih-columns article a,
+body.home #main .institutional-home .ih-proof-records a,
+body.home #main .institutional-home .ih-boundary a {font-weight:680;display:inline-flex;align-items:center;min-height:44px}
+body.home #main .institutional-home .ih-columns article a {margin-top:auto}
+body.home #main .institutional-home .ih-deliverable {width:100%;border-top:1px solid var(--rule);padding:.8rem 0 0;margin-top:auto}
+body.home #main .institutional-home .ih-deliverable strong {display:block;color:var(--ink)}
+body.home #main .institutional-home .ih-proof-grid,
+body.home #main .institutional-home .ih-scope-grid {display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:28px clamp(28px,6vw,88px)}
+body.home #main .institutional-home .ih-proof .ih-section-head {margin:0}
+body.home #main .institutional-home .ih-proof .ih-section-head>p:not(.ih-kicker),
+body.home #main .institutional-home .ih-proof-records article>p:not(.ih-eyebrow),
+body.home #main .institutional-home .ih-scope p:not(.ih-kicker) {color:#dce6f2}
+body.home #main .institutional-home .ih-proof-records article {padding:1rem 0 1.2rem;border-top:1px solid #7d8ba1}
+body.home #main .institutional-home .ih-proof-records article p {margin:.6rem 0}
+body.home #main .institutional-home .ih-proof-records .ih-eyebrow {margin:0 0 .55rem}
+body.home #main .institutional-home .ih-proof-records a {color:var(--gold)}
+body.home #main .institutional-home .ih-example-list {border-top:1px solid var(--rule)}
+body.home #main .institutional-home .ih-example-list details {border-bottom:1px solid var(--rule)}
+body.home #main .institutional-home .ih-example-list summary {min-height:50px;cursor:pointer;padding:.7rem 0;font-weight:680;color:var(--navy)}
+body.home #main .institutional-home .ih-example-list dl {margin:0 0 1rem;padding:1rem 1.15rem;background:#f5f1e7;display:grid;grid-template-columns:1fr 1fr 1fr;gap:.65rem 1.1rem}
+body.home #main .institutional-home .ih-example-list dt {font-weight:700}
+body.home #main .institutional-home .ih-example-list dd {margin:.25rem 0 0;color:var(--muted)}
+body.home #main .institutional-home .ih-tools {background:#f6f3eb;border-block:1px solid #e0d8c9}
+body.home #main .institutional-home .ih-tools-grid article {background:#fffefa;border:1px solid #ded6c4;border-top:2px solid #a98a4e;border-radius:3px;padding:1rem 1.1rem}
+body.home #main .institutional-home .ih-tools .ih-button {margin-top:1.25rem}
+body.home #main .institutional-home .ih-timeline {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem;padding:0;margin:0;list-style:none}
+body.home #main .institutional-home .ih-timeline li {border-top:2px solid #8d764b;padding-top:.65rem}
+body.home #main .institutional-home .ih-timeline strong,
+body.home #main .institutional-home .ih-timeline span {display:block}
+body.home #main .institutional-home .ih-timeline span {color:var(--muted);margin-top:.25rem}
+body.home #main .institutional-home .ih-boundary {margin-top:2rem;padding-top:1rem;border-top:1px solid var(--rule)}
+body.home #main .institutional-home .ih-boundary p {margin:.15rem 0;color:var(--muted)}
+body.home #main .institutional-home .ih-scope-grid {grid-template-columns:1fr auto;align-items:center}
+body.home #main .institutional-home .ih-scope h2 {max-width:24ch}
+body.home #main .institutional-home .ih-scope p:not(.ih-kicker) {margin-bottom:0;max-width:49ch}
+@media(max-width:780px){
+body.home #main .institutional-home .ih-hero-grid,
+body.home #main .institutional-home .ih-proof-grid,
+body.home #main .institutional-home .ih-scope-grid {grid-template-columns:1fr}
+body.home #main .institutional-home .ih-hero-grid {padding-block:40px 30px}
+body.home #main .institutional-home .ih-hero figure {max-width:510px}
+body.home #main .institutional-home .ih-hero figure img {width:100%;max-height:290px;object-fit:contain}
+body.home #main .institutional-home .ih-columns {grid-template-columns:1fr;gap:1.15rem}
+body.home #main .institutional-home .ih-columns article {padding-bottom:.2rem}
+body.home #main .institutional-home .ih-tools-grid article {padding-bottom:.75rem}
+body.home #main .institutional-home .ih-deliverable {margin-top:.25rem}
+body.home #main .institutional-home .ih-timeline {grid-template-columns:repeat(2,minmax(0,1fr))}
+body.home #main .institutional-home .ih-scope .ih-button {justify-self:start}
+body.home #main .institutional-home .ih-example-list dl {grid-template-columns:1fr}
+}
+@media(max-width:460px){
+body.home #main .institutional-home .ih-wrap {width:calc(100% - 34px)}
+body.home #main .institutional-home h1 {font-size:clamp(3.18rem,13vw,4.05rem)}
+body.home #main .institutional-home .ih-hero-grid {gap:27px}
+body.home #main .institutional-home .ih-hero figure img {max-height:228px}
+body.home #main .institutional-home .ih-hero figcaption {font-size:.73rem}
+body.home #main .institutional-home .ih-actions {gap:.45rem .8rem}
+}
+body.home #main .institutional-home .ih-hero h1,
+body.home #main .institutional-home .ih-proof h2,
+body.home #main .institutional-home .ih-proof h3,
+body.home #main .institutional-home .ih-scope h2{color:var(--ivory)}
+body.home #main .institutional-home .ih-boundary h3{font-size:1.3rem;margin-bottom:.45rem}
+body.home #main .institutional-home .ih-tools a[data-fact]{white-space:normal}
+body.home #main .institutional-home .ih-tools .ih-button span{margin-inline:.25ch}
+body.home #main .institutional-home :is(#pathways,#proof-ledger,#toolkit,#execution,#ethics,#intake,#proof-deposits){scroll-margin-top:88px}
+/* Outer bands provide the surface, while the inner grid provides spacing. */
+body.home #main .institutional-home > :is(.ih-hero,.ih-proof,.ih-tools,.ih-scope){padding-block:0}
+body.home #main .institutional-home .ih-hero p.ih-hero-deck{
+  font:630 clamp(1.15rem,2.15vw,1.55rem)/1.34 var(--body)
+}
+body.home #main .institutional-home .ih-proof-records a{overflow-wrap:anywhere}
