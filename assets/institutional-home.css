@@ -121,3 +121,67 @@ body.home #main .institutional-home .ih-hero p.ih-hero-deck{
   font:630 clamp(1.15rem,2.15vw,1.55rem)/1.34 var(--body)
 }
 body.home #main .institutional-home .ih-proof-records a{overflow-wrap:anywhere}
+
+/* Static metallic accents: the main action, evidence plate, and ethics boundary. */
+@media screen {
+  body.home #main .institutional-home .ih-hero {
+    background:radial-gradient(ellipse at 79% 22%,#31486b72,transparent 57%),
+      radial-gradient(ellipse at 13% 71%,#98704423,transparent 51%),#0b1424;
+  }
+  body.home #main .institutional-home .ih-hero h1 em {
+    color:#f2d59a;
+    background:linear-gradient(168deg,#fff0c8 8%,#eed199 50%,#c19a5d 100%);
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 14px #e1b36430);
+  }
+  body.home #main .institutional-home .ih-hero figure {
+    position:relative;
+    padding:clamp(10px,1.65vw,20px);
+    border:1px solid #998363;
+    border-radius:6px;
+    outline:1px solid #c1a47245;
+    outline-offset:-5px;
+    background:radial-gradient(ellipse at 10% 0%,#ddbc7c20,transparent 61%),linear-gradient(145deg,#1d2c42,#0d182a 76%);
+    box-shadow:0 14px 32px #03071055,inset 0 0 22px #d1ac6512;
+  }
+  body.home #main .institutional-home .ih-hero figure::before {
+    content:"";
+    position:absolute;
+    inset:-1px 7% auto;
+    height:1px;
+    pointer-events:none;
+    background:linear-gradient(90deg,transparent,#ffefb8 24%,#c4a67579 60%,transparent);
+    filter:drop-shadow(0 0 5px #ffe1a6);
+  }
+  body.home #main .institutional-home .ih-hero .ih-button-gold {
+    color:#151e2c;
+    border-color:#ead19b;
+    background:#e8be76 linear-gradient(111deg,#bf9658,#d9b879 25%,#fff1c9 53%,#e0c184 70%,#c7a36a);
+    box-shadow:0 0 19px #e5b66a30,inset 0 0 0 1px #fff1c75e;
+  }
+  body.home #main .institutional-home .ih-hero .ih-button-gold:hover {box-shadow:0 0 20px #e5b66a50,inset 0 0 0 1px #fff1c75e}
+  body.home #main .institutional-home .ih-boundary {
+    padding:clamp(16px,3vw,28px);
+    border:1px solid #635b4d;
+    border-inline-start:3px solid #ffe3a2;
+    border-radius:5px;
+    color:var(--ivory);
+    background:radial-gradient(ellipse at 0 0,#d7a76e29,transparent 67%),linear-gradient(118deg,#202e42,#111c2d 78%);
+    box-shadow:-5px 0 18px #d4a45a35,inset 0 1px 0 #e5c6972e;
+  }
+  body.home #main .institutional-home .ih-boundary h3 {color:var(--ivory)}
+  body.home #main .institutional-home .ih-boundary p {margin:.5rem 0 .15rem;color:#dce6f2}
+  body.home #main .institutional-home .ih-boundary a {color:var(--gold)}
+  body.home #main .institutional-home .ih-boundary :focus-visible {outline-color:var(--gold)}
+}
+@media (forced-colors:active) {
+  body.home #main .institutional-home .ih-hero h1 em {background:none;-webkit-text-fill-color:currentColor;filter:none}
+}
+@media screen {
+  body.home #main .institutional-home .ih-hero h1 {max-width:none;font-size:clamp(3rem,6.1vw,5.8rem)}
+  body.home #main .institutional-home .ih-hero h1 em {display:block}
+}
+@media screen and (max-width:780px) {
+  body.home #main .institutional-home .ih-hero h1 {font-size:clamp(2.65rem,12vw,5rem)}
+}
