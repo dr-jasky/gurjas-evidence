@@ -3960,3 +3960,41 @@ body.profile-page .profile-hero .hero-route .button.gold:hover{
 body.profile-page .profile-hero .hero-route a:focus-visible{
   outline:2px solid #faf8f2;outline-offset:4px;
 }
+
+/* Proof Ledger: a quiet gold-lit opening; records and contracts stay on paper. */
+@media screen {
+  body.proof-ledger-page main .proof-ledger-hero {
+    background:
+      radial-gradient(ellipse at 86% 20%,#334a6b77,transparent 57%),
+      radial-gradient(ellipse at 6% 90%,#9c6d3433,transparent 51%),#0b1424;
+    border-block-end:1px solid #827154;
+    padding-block:clamp(42px,7vw,90px);
+  }
+  body.proof-ledger-page main .proof-ledger-hero::after {
+    inset:0 0 0 auto;
+    width:min(60%,780px);
+    background:url("assets/home-proof-contours.svg") center right / cover no-repeat;
+    opacity:.72;
+    mask-image:linear-gradient(90deg,transparent,#000 46%);
+  }
+  body.proof-ledger-page main .proof-ledger-hero h1 {max-width:21ch;color:#faf8f2}
+  body.proof-ledger-page main .proof-ledger-hero h1 em {color:#efd092;font-weight:inherit}
+  body.proof-ledger-page main .proof-ledger-hero .eyebrow {color:#efd092}
+  body.proof-ledger-page main .proof-ledger-hero .lede {max-width:61ch;color:#e3eaf2}
+  body.proof-ledger-page main .proof-ledger-hero .cta-row {flex-wrap:wrap;gap:12px}
+  body.proof-ledger-page main .proof-ledger-hero .btn {min-height:44px}
+  body.proof-ledger-page main .proof-ledger-hero .btn-solid {
+    color:#151e2c;border-color:#ead19b;
+    background:#e8be76 linear-gradient(111deg,#bf9658,#d9b879 25%,#fff1c9 53%,#e0c184 70%,#c7a36a);
+    box-shadow:0 0 19px #e5b66a30,inset 0 0 0 1px #fff1c75e;
+  }
+  body.proof-ledger-page main .proof-ledger-hero .btn-ghost {color:#f3dfac;border-color:#ab966e;background:#101c30}
+  body.proof-ledger-page main .proof-ledger-hero a:focus-visible {outline:3px solid #f4d99c;outline-offset:4px}
+  body.proof-ledger-page main :is(#claims,#contracts) {scroll-margin-block-start:1rem}
+  @media (max-width:660px){
+    body.proof-ledger-page main .proof-ledger-hero::after {width:100%;opacity:.24;mask-image:linear-gradient(110deg,transparent 22%,#000)}
+  }
+}
+
+/* The shared .card display rule must not override the ledger filter's hidden state. */
+body.proof-ledger-page #contracts-grid > [hidden] {display:none}
