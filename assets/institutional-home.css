@@ -344,3 +344,74 @@ body.home #main .institutional-home .ih-proof-records .ih-proof-links {display:f
   }
   body.home #main .institutional-home .ih-proof-records .ih-proof-archive {margin-bottom:0}
 }
+
+/* First-view shortcuts: no ticker, wait, fixed overlay, or script. */
+body.home #main .institutional-home .ih-glance {
+  color:var(--ivory);
+  background:linear-gradient(110deg,#1b3049,#11223a 72%);
+  border-block-end:1px solid #766142;
+}
+body.home #main .institutional-home .ih-glance-inner {display:flex;align-items:center;gap:clamp(12px,2.2vw,30px)}
+body.home #main .institutional-home .ih-glance-label {
+  flex:none;
+  color:var(--gold);
+  margin:0;
+  font:720 .72rem/1.2 var(--body);
+  letter-spacing:.10em;
+  text-transform:uppercase;
+}
+body.home #main .institutional-home .ih-glance ul {
+  flex:1;
+  min-width:0;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+body.home #main .institutional-home .ih-glance li {
+  min-width:0;
+  margin:0;
+  border-inline-start:1px solid #a8b8ca38;
+}
+body.home #main .institutional-home .ih-glance a {
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:.1rem .45rem;
+  align-content:center;
+  min-height:58px;
+  padding:.45rem clamp(8px,1.35vw,18px);
+  color:var(--ivory);
+  text-decoration:none;
+  font:650 .9rem/1.18 var(--body);
+}
+body.home #main .institutional-home .ih-glance a small {
+  grid-row:2;
+  color:#cbd8e7;
+  font-weight:460;
+  font-size:.77rem;
+}
+body.home #main .institutional-home .ih-glance a::after {
+  content:"";
+  grid-column:2;
+  grid-row:1 / 3;
+  align-self:center;
+  width:.64rem;
+  height:.64rem;
+  background:var(--gold);
+  clip-path:polygon(0 45%,75% 45%,46% 16%,55% 7%,100% 52%,55% 97%,46% 88%,75% 59%,0 59%);
+}
+body.home #main .institutional-home .ih-glance a:is(:hover,:focus-visible) {
+  background:#29435e;
+  color:#fff2cd;
+}
+body.home #main .institutional-home .ih-glance a:focus-visible {z-index:1;outline-color:var(--gold);outline-offset:-3px}
+@media screen and (max-width:780px) {
+  body.home #main .institutional-home .ih-glance-label {display:none}
+  body.home #main .institutional-home .ih-glance ul {grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.home #main .institutional-home .ih-glance li:nth-child(odd) {border-inline-start:0}
+  body.home #main .institutional-home .ih-glance li:nth-child(n+3) {border-top:1px solid #a8b8ca38}
+  body.home #main .institutional-home .ih-glance a {min-height:46px;font-size:.81rem;padding:.34rem .54rem}
+  body.home #main .institutional-home .ih-glance a small {font-size:.69rem}
+}
