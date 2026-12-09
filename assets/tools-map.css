@@ -84,6 +84,7 @@
   gap: .44rem;
   padding: .64rem;
 }
+.gw-tools-main .gwt-branch:not([open]) > ul { display: none; }
 .gw-tools-main .gwt-branch li { border: 0; }
 .gwt-branch li a {
   padding: .63rem .7rem;
