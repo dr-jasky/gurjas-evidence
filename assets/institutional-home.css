@@ -453,3 +453,81 @@ body.home #main .institutional-home .ih-tools-strip-link {
 @media screen and (max-width:500px) {
   body.home #main .institutional-home .ih-tools-strip-detail {display:block;margin:.2rem 0 0}
 }
+
+/* On a phone the homepage reads as one editorial column, not a stack of panels. */
+@media screen and (max-width:640px) {
+  body.home #main .institutional-home .ih-wrap {width:calc(100% - 36px)}
+  body.home #main .institutional-home .ih-section {padding-block:36px}
+  body.home #main .institutional-home .ih-section-head,
+  body.home #main .institutional-home #pathways .ih-section-head {margin-bottom:19px}
+  body.home #main .institutional-home .ih-section-head>p:not(.ih-kicker) {margin-top:.55rem}
+  body.home #main .institutional-home .ih-hero-grid {gap:18px}
+  body.home #main .institutional-home .ih-hero .ih-actions {display:flex;gap:0}
+  /* The full catalogue already has a dedicated strip and the primary menu link. */
+  body.home #main .institutional-home .ih-hero .ih-actions .ih-text-link {display:none}
+  body.home #main .institutional-home .ih-hero .ih-highlights {
+    margin-top:1rem;
+    padding:.1rem 0 .24rem;
+    border:0;
+    border-block:1px solid #b08f5470;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
+  }
+  body.home #main .institutional-home .ih-hero .ih-highlights-head {border:0}
+  body.home #main .institutional-home .ih-hero .ih-highlights-list a {padding-top:0}
+  body.home #main .institutional-home .ih-hero figure {padding:8px;box-shadow:none}
+  body.home #main .institutional-home .ih-hero figcaption {
+    margin-top:5px;padding-top:6px;gap:1px 8px;font-size:.64rem
+  }
+  body.home #main .institutional-home #pathways .ih-offers,
+  body.home #main .institutional-home .ih-tools-grid {gap:0}
+  body.home #main .institutional-home #pathways .ih-offers article,
+  body.home #main .institutional-home .ih-tools-grid article {
+    padding:.88rem 0 .45rem;
+    border:0;
+    border-top:1px solid #b7aa90;
+    border-radius:0;
+    background:transparent;
+  }
+  body.home #main .institutional-home #pathways .ih-offer-label {margin-bottom:.55rem}
+  body.home #main .institutional-home #pathways .ih-offer-index {
+    width:1.56rem;height:1.56rem;border:0;background:#eae3d3;color:#243952;
+  }
+  body.home #main .institutional-home #pathways .ih-offers article > p:not(.ih-deliverable) {margin:.42rem 0 .65rem}
+  body.home #main .institutional-home #pathways .ih-deliverable {
+    margin:0;padding:.38rem 0 .38rem .63rem;background:transparent;
+  }
+  body.home #main .institutional-home .ih-proof .ih-section-head {margin:0}
+  body.home #main .institutional-home .ih-proof-records .ih-proof-archive {
+    padding:.85rem 0 .45rem;
+    margin:0;
+    border:0;
+    border-top:1px solid #7d8ba1;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
+  }
+  body.home #main .institutional-home .ih-proof-records .ih-records-list {margin-top:.5rem}
+  body.home #main .institutional-home .ih-proof-records .ih-records-list li {padding:.56rem 0 .12rem}
+  body.home #main .institutional-home .ih-proof-records .ih-proof-methods {padding:.85rem 0 0}
+  body.home #main .institutional-home .ih-tools-strip {
+    background:#edf2f6;
+    border:0;
+    border-inline-start:2px solid #365575;
+    border-radius:0;
+    padding:.58rem .7rem .2rem;
+    margin-bottom:21px;
+    gap:0 .8rem;
+  }
+  body.home #main .institutional-home .ih-tools-strip-detail {display:none}
+  body.home #main .institutional-home .ih-tools-grid article>p:not(.ih-eyebrow) {margin:.38rem 0 .12rem}
+  body.home #main .institutional-home .ih-tools-grid .ih-eyebrow {margin-bottom:.35rem}
+  body.home #main .institutional-home .ih-timeline {display:block}
+  body.home #main .institutional-home .ih-timeline li {
+    border-top:1px solid #b7aa90;
+    padding:.55rem 0;
+  }
+  body.home #main .institutional-home .ih-boundary {margin-top:1.15rem;box-shadow:none}
+  body.home #main .institutional-home .ih-scope-grid {gap:1rem}
+}
