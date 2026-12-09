@@ -218,3 +218,78 @@ body.home #main .institutional-home .ih-proof-records a{overflow-wrap:anywhere}
     justify-items:start;
   }
 }
+
+/* Three stable starting points. Keep scope links visible without any script. */
+body.home #main .institutional-home #pathways .ih-section-head {margin-bottom:clamp(20px,3.25vw,38px)}
+body.home #main .institutional-home #pathways .ih-offers {gap:clamp(12px,2vw,23px)}
+body.home #main .institutional-home #pathways .ih-offers article {
+  align-items:stretch;
+  padding:clamp(16px,2.15vw,26px);
+  border:1px solid #ded6c3;
+  border-top:2px solid #9e7c42;
+  border-radius:5px;
+  background:linear-gradient(150deg,#f7f2e6,#fffefa 45%);
+}
+body.home #main .institutional-home #pathways .ih-offer-label {
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  margin-bottom:.95rem;
+}
+body.home #main .institutional-home #pathways .ih-offer-label .ih-eyebrow {
+  margin:0;
+  font-size:.75rem;
+  line-height:1.25;
+  letter-spacing:.074em;
+}
+body.home #main .institutional-home #pathways .ih-offer-index {
+  flex:none;
+  display:grid;
+  place-items:center;
+  width:2rem;
+  height:2rem;
+  border:1px solid #c2a672;
+  border-radius:3px;
+  color:#f1d59d;
+  background:#142641;
+  font:700 .72rem/1 var(--mono,monospace);
+}
+body.home #main .institutional-home #pathways .ih-offers article > p:not(.ih-deliverable) {
+  margin:.62rem 0 1rem;
+}
+body.home #main .institutional-home #pathways .ih-deliverable {
+  margin: auto 0 .45rem;
+  padding:.65rem .8rem;
+  border:0;
+  border-inline-start:2px solid #a58143;
+  background:#f3eddf;
+  color:var(--ink);
+  font-size:.93rem;
+  line-height:1.4;
+}
+body.home #main .institutional-home #pathways .ih-deliverable strong {
+  margin-bottom:.15rem;
+  color:#6e5129;
+  font-size:.72rem;
+  text-transform:uppercase;
+  letter-spacing:.085em;
+}
+body.home #main .institutional-home #pathways .ih-offer-links {display:flex;flex-direction:column;align-items:flex-start}
+body.home #main .institutional-home #pathways .ih-offer-links a {
+  display:inline-flex;
+  align-items:center;
+  gap:.4rem;
+  min-height:44px;
+  margin:0;
+  color:var(--ink);
+  text-decoration-color:#9e7c42;
+}
+body.home #main .institutional-home #pathways .ih-offer-links a:hover {color:#63481f}
+body.home #main .institutional-home #pathways .ih-offer-links a::after {
+  content:"";
+  flex:none;
+  width:.66rem;
+  height:.66rem;
+  background:currentColor;
+  clip-path:polygon(0 45%,75% 45%,46% 16%,55% 7%,100% 52%,55% 97%,46% 88%,75% 59%,0 59%);
+}
