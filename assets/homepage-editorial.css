@@ -243,3 +243,9 @@ body.home #main .institutional-home .ih-proof-records article {border-top-color:
   body.home #main .institutional-home .ih-service .ih-inline-links {column-gap:.7rem}
   body.home #main .institutional-home .ih-service .ih-inline-links a {font-size:.93rem}
 }
+body.home #main .institutional-home .ih-tools {padding:0}
+@media (min-width:1000px) {
+  body.home #main .institutional-home .ih-scope .ih-close-lead {grid-row:auto}
+  body.home #main .institutional-home .ih-close-support {grid-column:2}
+  body.home #main .institutional-home .ih-close-support .ih-boundary {margin-top:.9rem}
+}
