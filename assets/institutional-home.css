@@ -293,3 +293,6 @@ body.home #main .institutional-home #pathways .ih-offer-links a::after {
   background:currentColor;
   clip-path:polygon(0 45%,75% 45%,46% 16%,55% 7%,100% 52%,55% 97%,46% 88%,75% 59%,0 59%);
 }
+@media screen and (min-width:781px) {
+  body.home #main .institutional-home #pathways .ih-offer-links {min-height:88px}
+}
