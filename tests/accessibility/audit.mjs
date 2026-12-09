@@ -146,9 +146,38 @@ async function auditDynamicStates(page, axeSource, route, viewport) {
     await search.fill("sample-no-tool-matches-this");
     await empty.waitFor({ state: "visible" });
     results.push(await runAxe(page, axeSource, route, viewport, "tool-search-empty"));
-    await search.press("Escape");
+    const local = page.locator('[data-tool-mode="local"]');
+    const all = page.locator('[data-tool-mode="all"]');
+    const visibleCards = page.locator(".tool-group .card[data-mode]:visible");
+    await local.click();
+    const reset = empty.getByRole("button", { name: "Clear search and filters" });
+    await reset.focus();
+    await page.keyboard.press("Enter");
     await empty.waitFor({ state: "hidden" });
     assert.equal(await search.inputValue(), "");
+    assert.equal(await all.getAttribute("aria-pressed"), "true");
+    assert.equal(await visibleCards.count(), 21);
+    assert.ok(await search.evaluate((element) => element === document.activeElement));
+
+    for (const [term, routes] of [
+      ["predatory journal", ["predatory-journal-checker"]],
+      ["SEM", ["sem-sample-size-calculator"]],
+      ["sample-size", ["sample-size-calculator", "sem-sample-size-calculator"]],
+    ]) {
+      await search.fill(term);
+      const slugs = await visibleCards.locator("h3 a").evaluateAll((links) =>
+        links.map((link) => new URL(link.href).pathname.split("/").filter(Boolean).at(-1)));
+      assert.deepEqual(slugs.sort(), routes, `Tools search: ${term}`);
+    }
+    await search.fill("Crossref");
+    await local.click();
+    assert.equal(await visibleCards.count(), 0);
+    await all.click();
+    assert.equal(await search.inputValue(), "Crossref");
+    assert.equal(await visibleCards.count(), 2);
+    await search.press("Escape");
+    assert.equal(await search.inputValue(), "");
+    assert.equal(await visibleCards.count(), 21);
   }
 
   if (route === "/services/") {

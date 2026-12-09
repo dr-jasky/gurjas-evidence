@@ -91,7 +91,7 @@
         <button type="button" class="gj-tab-btn" data-tool-mode="beta" aria-pressed="false">Beta workflows <span class="gj-tab-count">3</span></button>
       </div>
     </div>
-    <p id="tool-filter-empty" class="note" hidden>No tools or workflows matched that filter. Clear the search box or switch back to <strong>All (21)</strong>.</p>
+    <p id="tool-filter-empty" class="note" hidden>No tools or workflows matched. <button type="button" id="tool-filter-reset" class="gj-tab-btn">Clear search and filters</button></p>
   </div>
 </section>
 
@@ -112,7 +112,7 @@
     <div class="grid g3">
       <div class="card card-feature" data-mode="local"><span class="num">Start here · Triage</span><h3><a href="../tools/research-readiness-triage/">Research Readiness Triage</a></h3><p>Turn eight self-reported evidence-control states into a gap register and next-control plan—without an invented readiness score.</p></div>
       <div class="card" data-mode="local"><span class="num">Plan</span><h3><a href="../tools/phd-timeline-planner/">PhD Timeline Planner</a></h3><p>Registration date in, milestone plan out — aligned to the UGC PhD Regulations 2022 timeframes, printable, with the honest sequencing most scholars discover too late.</p></div>
-      <div class="card" data-mode="local"><span class="num">Design</span><h3><a href="../tools/sem-sample-size-calculator/">SEM Planning Bounds Explorer</a></h3><p>Compare three disclosed planning approximations—and see why none is automatically a model-specific SEM power analysis.</p></div>
+      <div class="card" data-mode="local" data-search-aliases="sample size"><span class="num">Design</span><h3><a href="../tools/sem-sample-size-calculator/">SEM Planning Bounds Explorer</a></h3><p>Compare three disclosed planning approximations—and see why none is automatically a model-specific SEM power analysis.</p></div>
       <div class="card" data-mode="local"><span class="num">Validate</span><h3><a href="../tools/reliability-validity-kit/">Reliability &amp; Convergent Validity Calculator</a></h3><p>Calculate CR, AVE and Cronbach's alpha with explicit data checks, assumptions and non-universal reference markers.</p></div>
       <div class="card" data-mode="local"><span class="num">Plan · Survey</span><h3><a href="../tools/sample-size-calculator/">Survey Sample Size &amp; Power Explorer</a></h3><p>Compare Cochran, finite-population, Yamane, design-effect and non-response adjusted survey targets with a 3×3 precision table.</p></div>
       <div class="card" data-mode="local"><span class="num">Validate · Discriminant</span><h3><a href="../tools/htmt-discriminant-validity-checker/">HTMT &amp; Fornell–Larcker Checker</a></h3><p>Verify Fornell–Larcker square-root AVE boundaries and HTMT 0.85/0.90 ratios across construct pairs with exportable APA summaries.</p></div>
@@ -126,7 +126,7 @@
   <div class="wrap">
     <div class="tool-group-head"><span>02 · Publish safely</span><div><h2 id="publishing-title">Journal selection &amp; publication integrity</h2><p>Find candidate journals, verify identity and indexing, check your reference list's registry record, format verified DOIs, draft submission disclosures, and triage a proposed article-processing charge before submitting or paying.</p></div></div>
     <div class="grid g3">
-      <div class="card card-feature" data-mode="api"><span class="num">Most used · Verify</span><h3><a href="../tools/predatory-journal-checker/">Journal Evidence Checker</a></h3><p>Assemble source-labelled identity, registration, indexing-snapshot and clone-alert signals without an unsupported legitimacy score.</p></div>
+      <div class="card card-feature" data-mode="api" data-search-aliases="predatory journal"><span class="num">Most used · Verify</span><h3><a href="../tools/predatory-journal-checker/">Journal Evidence Checker</a></h3><p>Assemble source-labelled identity, registration, indexing-snapshot and clone-alert signals without an unsupported legitimacy score.</p></div>
       <div class="card" data-mode="api"><span class="num">Beta · Discover</span><h3><a href="../tools/journal-finder/">Literature-neighbour Journal Shortlist</a></h3><p>Find related journal-type, ISSN-bearing OpenAlex sources as a shortlist to investigate—not an endorsement or submission recommendation.</p></div>
       <div class="card" data-mode="api"><span class="num">New · Verify citations</span><h3><a href="../tools/reference-integrity-checker/">Reference &amp; DOI Integrity Checker</a></h3><p>Check each reference's DOI against Crossref — title, author and year comparison, plus any recorded retraction or correction.</p></div>
       <div class="card" data-mode="api"><span class="num">Inspect cost</span><h3><a href="../tools/apc-checker/">Recorded APC Lookup</a></h3><p>Inspect APC and open-access fields recorded in OpenAlex without treating missing data or directory status as payment advice.</p></div>
@@ -142,7 +142,7 @@
     <div class="tool-group-head"><span>03 · Institutions &amp; funding</span><div><h2 id="institutional-title">Institutional readiness &amp; research funding</h2><p>Turn broad requirements into a documented readiness conversation, structure compliant multi-year grant budgets, and keep official funding calls visible.</p></div></div>
     <div class="grid g3">
       <div class="card" data-mode="local"><span class="num">Legacy RAF · Readiness</span><h3><a href="../tools/naac-readiness-scorecard/">Institutional Evidence Readiness</a></h3><p>Review present, partial and missing records across the legacy seven-criteria structure—without generating an unofficial NAAC score.</p></div>
-      <div class="card" data-mode="local"><span class="num">Funding</span><h3><a href="../tools/grant-deadline-tracker/">Grant Deadline Tracker</a></h3><p>ICSSR, ANRF and allied funding calls for Indian researchers on one page, reviewed monthly, with every row linked to its official source.</p></div>
+      <div class="card" data-mode="local"><span class="num">Funding</span><h3><a href="../tools/grant-deadline-tracker/">Grant Deadline Tracker</a></h3><p>A dated register of selected Indian funding schemes, with official links to verify current deadlines.</p></div>
       <div class="card" data-mode="local"><span class="num">Budget · Compliance</span><h3><a href="../tools/research-grant-budget-planner/">Research Grant Budget &amp; Compliance Planner</a></h3><p>Structure 1–3 year grant budgets across staff, fieldwork, equipment and overhead caps with compliance flags and CSV/JSON export.</p></div>
     </div>
     <p class="note">These tools support planning and evidence review; they do not replace study-specific methodological judgement, current official requirements or formal advice. Inspect every tool's processing, outbound requests, sources and decision boundary in the <a href="../evidence/#contracts">public tool-contract registry</a>. Suggestions welcome at <a href="mailto:support@gurjas.org">support@gurjas.org</a>.</p>
@@ -183,20 +183,29 @@
   var qInput = document.getElementById("tool-filter-q");
   var status = document.getElementById("tool-filter-status");
   var emptyMsg = document.getElementById("tool-filter-empty");
+  var reset = document.getElementById("tool-filter-reset");
   var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-tool-mode]"));
   if (!qInput || !status || !buttons.length) return;
   var groups = Array.prototype.slice.call(document.querySelectorAll("section.tool-group"));
   var cards = Array.prototype.slice.call(document.querySelectorAll("section.tool-group .card[data-mode]"));
   var activeMode = "all";
+  function normalize(value) {
+    return value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  }
+  var searchable = new Map(cards.map(function (card) {
+    var fields = Array.from(card.querySelectorAll(".num, h3, p"), function (field) { return field.textContent; });
+    fields.push(card.getAttribute("data-search-aliases") || "");
+    return [card, " " + normalize(fields.join(" "))];
+  }));
   function apply() {
-    var q = qInput.value.trim().toLowerCase();
+    var q = normalize(qInput.value);
     var shown = 0;
     groups.forEach(function (group) {
       var groupCards = Array.prototype.slice.call(group.querySelectorAll(".card[data-mode]"));
       var visibleInGroup = 0;
       groupCards.forEach(function (card) {
         var modeOk = activeMode === "all" || card.getAttribute("data-mode") === activeMode;
-        var textOk = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+        var textOk = !q || searchable.get(card).includes(" " + q);
         var show = modeOk && textOk;
         card.hidden = !show;
         if (show) {
@@ -211,14 +220,23 @@
       ? "Showing 18 established tools and 3 public-beta workflows."
       : ("Showing " + shown + " of " + cards.length + " tools and workflows.");
   }
+  function setMode(mode) {
+    activeMode = mode;
+    buttons.forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.getAttribute("data-tool-mode") === mode));
+    });
+  }
   buttons.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      activeMode = btn.getAttribute("data-tool-mode") || "all";
-      buttons.forEach(function (b) {
-        b.setAttribute("aria-pressed", String(b === btn));
-      });
+      setMode(btn.getAttribute("data-tool-mode") || "all");
       apply();
     });
+  });
+  if (reset) reset.addEventListener("click", function () {
+    qInput.value = "";
+    setMode("all");
+    apply();
+    qInput.focus();
   });
   qInput.addEventListener("input", apply);
   qInput.addEventListener("keydown", function (e) {
