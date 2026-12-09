@@ -345,73 +345,73 @@ body.home #main .institutional-home .ih-proof-records .ih-proof-links {display:f
   body.home #main .institutional-home .ih-proof-records .ih-proof-archive {margin-bottom:0}
 }
 
-/* First-view shortcuts: no ticker, wait, fixed overlay, or script. */
-body.home #main .institutional-home .ih-glance {
-  color:var(--ivory);
-  background:linear-gradient(110deg,#1b3049,#11223a 72%);
-  border-block-end:1px solid #766142;
+/* Gold editorial rail. With no script, all three links stay visible. */
+body.home #main .institutional-home .ih-highlights {
+  max-width:36rem;
+  margin:.95rem 0 0;
+  padding:.12rem .62rem .36rem;
+  border:1px solid #eed39c;
+  border-radius:4px;
+  background:linear-gradient(105deg,#d1a967,#f2d9a7 30%,#f9e7bf 62%,#ddb979);
+  color:#16273b;
+  box-shadow:0 0 18px #e2af5722,inset 0 0 0 1px #fcf2d362;
 }
-body.home #main .institutional-home .ih-glance-inner {display:flex;align-items:center;gap:clamp(12px,2.2vw,30px)}
-body.home #main .institutional-home .ih-glance-label {
-  flex:none;
-  color:var(--gold);
+body.home #main .institutional-home .ih-highlights-head {
+  min-height:35px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  column-gap:.35rem;
+  border-bottom:1px solid #80633655;
+}
+body.home #main .institutional-home .ih-highlights-head p {
   margin:0;
-  font:720 .72rem/1.2 var(--body);
-  letter-spacing:.10em;
+  font:750 .69rem/1.2 var(--body);
+  letter-spacing:.085em;
   text-transform:uppercase;
 }
-body.home #main .institutional-home .ih-glance ul {
-  flex:1;
-  min-width:0;
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  list-style:none;
-  margin:0;
-  padding:0;
+body.home #main .institutional-home [data-highlight-count] {margin-inline-start:.22rem;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+body.home #main .institutional-home .ih-highlights-controls:not([hidden]) {display:flex;align-items:center;gap:2px}
+body.home #main .institutional-home .ih-highlights-controls button {
+  min-width:44px;
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.2rem;
+  background:transparent;
+  padding:0 .38rem;
+  border:0;
+  border-radius:3px;
+  color:#16273b;
+  cursor:pointer;
+  font:710 .76rem/1.2 var(--body);
 }
-body.home #main .institutional-home .ih-glance li {
-  min-width:0;
-  margin:0;
-  border-inline-start:1px solid #a8b8ca38;
+body.home #main .institutional-home .ih-highlights-controls [hidden] {display:none}
+body.home #main .institutional-home .ih-highlights-controls button:hover {background:#72501b22}
+body.home #main .institutional-home .ih-highlights :is(a,button):focus-visible {
+  outline:2px solid #182e48;
+  outline-offset:-2px;
 }
-body.home #main .institutional-home .ih-glance a {
-  position:relative;
-  display:grid;
-  grid-template-columns:minmax(0,1fr) auto;
-  gap:.1rem .45rem;
-  align-content:center;
-  min-height:58px;
-  padding:.45rem clamp(8px,1.35vw,18px);
-  color:var(--ivory);
-  text-decoration:none;
-  font:650 .9rem/1.18 var(--body);
+body.home #main .institutional-home .ih-highlights-list {list-style:none;margin:0;padding:0}
+body.home #main .institutional-home .ih-highlights-list li {margin:0;min-width:0}
+body.home #main .institutional-home .ih-highlights-list a {
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  padding:.28rem 0;
+  color:#14263b;
+  font:705 .94rem/1.28 var(--body);
 }
-body.home #main .institutional-home .ih-glance a small {
-  grid-row:2;
-  color:#cbd8e7;
-  font-weight:460;
-  font-size:.77rem;
-}
-body.home #main .institutional-home .ih-glance a::after {
-  content:"";
-  grid-column:2;
-  grid-row:1 / 3;
-  align-self:center;
-  width:.64rem;
-  height:.64rem;
-  background:var(--gold);
-  clip-path:polygon(0 45%,75% 45%,46% 16%,55% 7%,100% 52%,55% 97%,46% 88%,75% 59%,0 59%);
-}
-body.home #main .institutional-home .ih-glance a:is(:hover,:focus-visible) {
-  background:#29435e;
-  color:#fff2cd;
-}
-body.home #main .institutional-home .ih-glance a:focus-visible {z-index:1;outline-color:var(--gold);outline-offset:-3px}
-@media screen and (max-width:780px) {
-  body.home #main .institutional-home .ih-glance-label {display:none}
-  body.home #main .institutional-home .ih-glance ul {grid-template-columns:repeat(2,minmax(0,1fr))}
-  body.home #main .institutional-home .ih-glance li:nth-child(odd) {border-inline-start:0}
-  body.home #main .institutional-home .ih-glance li:nth-child(n+3) {border-top:1px solid #a8b8ca38}
-  body.home #main .institutional-home .ih-glance a {min-height:46px;font-size:.81rem;padding:.34rem .54rem}
-  body.home #main .institutional-home .ih-glance a small {font-size:.69rem}
+body.home #main .institutional-home .ih-highlights[data-rotator] .ih-highlights-list {display:grid}
+body.home #main .institutional-home .ih-highlights[data-rotator] li {grid-area:1/1}
+body.home #main .institutional-home .ih-highlights[data-rotator] li:not([data-current]) {visibility:hidden}
+body.home #main .institutional-home .ih-highlights-status {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:no-preference) {
+  body.home #main .institutional-home .ih-highlights[data-rotator] li[data-current] {animation:ih-note-roll .36s ease-out both}
+  @keyframes ih-note-roll {
+    from {transform:translateY(6px);opacity:.45}
+    to {transform:translateY(0);opacity:1}
+  }
 }
