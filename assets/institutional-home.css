@@ -142,9 +142,19 @@ body.home #main .institutional-home .ih-proof-records a{overflow-wrap:anywhere}
     border-radius:6px;
     outline:1px solid #c1a47245;
     outline-offset:-5px;
-    background:radial-gradient(ellipse at 10% 0%,#ddbc7c20,transparent 61%),linear-gradient(145deg,#1d2c42,#0d182a 76%);
+    background:
+      radial-gradient(ellipse at 13% 0%,#ddbc7c20,transparent 62%),
+      repeating-linear-gradient(90deg,#d5b77815 0 1px,transparent 1px 16px),
+      repeating-linear-gradient(0deg,#d5b77815 0 1px,transparent 1px 16px),
+      linear-gradient(145deg,#1d2c42,#0d182a 76%);
     box-shadow:0 14px 32px #03071055,inset 0 0 22px #d1ac6512;
   }
+  body.home #main .institutional-home .ih-hero figure img {
+    border:1px solid #b89d6c8c;
+    border-radius:3px;
+    background:#101c2c;
+  }
+  body.home #main .institutional-home .ih-hero figcaption {margin-top:9px}
   body.home #main .institutional-home .ih-hero figure::before {
     content:"";
     position:absolute;
@@ -184,4 +194,27 @@ body.home #main .institutional-home .ih-proof-records a{overflow-wrap:anywhere}
 }
 @media screen and (max-width:780px) {
   body.home #main .institutional-home .ih-hero h1 {font-size:clamp(2.65rem,12vw,5rem)}
+}
+
+
+/* Keep the headline, proposition and two actions together on a phone. */
+@media screen and (max-width: 780px) {
+  body.home #main .institutional-home .ih-hero-grid {
+    grid-template-columns:minmax(0,1fr);
+    padding-block:clamp(23px,4.5vw,36px) 28px;
+    gap:clamp(16px,3.8vw,25px);
+  }
+  body.home #main .institutional-home .ih-hero .ih-kicker {margin-block-end:.5rem}
+  body.home #main .institutional-home .ih-hero p.ih-hero-deck {margin-block:.78rem .45rem}
+  body.home #main .institutional-home .ih-hero p.ih-hero-note {margin-block:.25rem 0}
+  body.home #main .institutional-home .ih-actions {margin-top:.85rem;gap:.15rem .9rem}
+  body.home #main .institutional-home .ih-hero :is(.ih-button,.ih-text-link) {font-size:.9rem}
+  body.home #main .institutional-home .ih-hero .ih-button {padding-inline:.8rem}
+  body.home #main .institutional-home .ih-hero figure img {max-height:none}
+}
+@media screen and (max-width: 379px) {
+  body.home #main .institutional-home .ih-hero .ih-actions {
+    display:grid;
+    justify-items:start;
+  }
 }
