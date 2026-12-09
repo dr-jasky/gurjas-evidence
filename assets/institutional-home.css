@@ -331,3 +331,16 @@ body.home #main .institutional-home .ih-proof-records .ih-proof-links {display:f
 @media screen and (max-width: 780px) {
   body.home #main .institutional-home .ih-proof-grid {gap:1rem}
 }
+@media screen and (min-width: 781px) {
+  body.home #main .institutional-home .ih-proof-grid {
+    grid-template-columns:minmax(0,1fr);
+    gap:1.2rem;
+  }
+  body.home #main .institutional-home .ih-proof-records {
+    display:grid;
+    grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);
+    gap:clamp(20px,4vw,58px);
+    align-items:start;
+  }
+  body.home #main .institutional-home .ih-proof-records .ih-proof-archive {margin-bottom:0}
+}
