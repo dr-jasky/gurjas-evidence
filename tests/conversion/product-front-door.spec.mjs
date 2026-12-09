@@ -37,7 +37,15 @@ assert.ok(html.includes('<main id="main" class="home-main">'), 'generated homepa
 const hero = html.match(/<section class="ih-hero"[\s\S]*?<\/section>/)?.[0] || '';
 assert.ok(hero.includes('Policy meets <em>proof.</em>'), 'hero must preserve the policy-meets-proof proposition');
 assert.ok(hero.includes('href="#intake"') && hero.includes('href="tools/"'), 'hero must expose its two principal actions');
-assert.equal((hero.match(/<a /g) || []).length, 2, 'no competing profile links or tool forms in the hero');
+const [heroActions, evidenceNotes = ''] = hero.split('<div class="ih-highlights"');
+assert.deepEqual([...heroActions.matchAll(/<a [^>]*href="([^"]+)"/g)].map((match) => match[1]),
+  ['#intake', 'tools/'], 'the hero retains only its two principal actions');
+assert.deepEqual([...evidenceNotes.matchAll(/<a [^>]*href="([^"]+)"/g)].map((match) => match[1]), [
+  'insights/phd-publication-requirement-india-2026/',
+  'research/field-notes/',
+  'insights/verify-a-journal-2026/',
+], 'Evidence Notes can link only to the three reviewed editorial destinations');
+assert.ok(!html.includes('class="ih-glance"'), 'Evidence Notes replaces the previous homepage shortcut strip');
 assert.ok(!/<form|researchid\.co|scholar\.google/.test(hero));
 
 const toolkit = html.match(/<section[^>]+id="toolkit"[\s\S]*?<\/section>/)?.[0] || '';
