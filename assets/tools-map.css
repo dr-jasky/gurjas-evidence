@@ -62,7 +62,7 @@
 }
 .gwt-branch summary .gwt-group-copy { grid-column: 1 / -1; }
 .gwt-branch summary strong { font-size: 1.08rem; }
-.gwt-branch .gwt-count::after { content: none; }
+.gwt-branch .gwt-count::after, .gwt-branch[open] .gwt-count::after { content: none; }
 .gwt-branch .gwt-count { grid-row: 3; grid-column: 1; }
 .gwt-branch .gwt-toggle {
   display: grid;
