@@ -296,3 +296,38 @@ body.home #main .institutional-home #pathways .ih-offer-links a::after {
 @media screen and (min-width:781px) {
   body.home #main .institutional-home #pathways .ih-offer-links {min-height:88px}
 }
+
+/* Homepage evidence: distinguish the two deposits without adding new actions. */
+body.home #main .institutional-home .ih-proof-records .ih-proof-archive {
+  padding:clamp(16px,2.6vw,27px);
+  margin-bottom:.85rem;
+  border:1px solid #71664f;
+  border-inline-start:2px solid #e6c181;
+  border-radius:5px;
+  background:linear-gradient(135deg,#1b354e,#11263d 72%);
+  box-shadow:inset 0 1px #f4d49d20;
+}
+body.home #main .institutional-home .ih-proof-records .ih-records-list {list-style:none;margin:.55rem 0 0;padding:0}
+body.home #main .institutional-home .ih-proof-records .ih-records-list li {
+  border-top:1px solid #8192a273;
+  padding:.78rem 0 .22rem;
+  margin:0;
+}
+body.home #main .institutional-home .ih-proof-records .ih-records-list h4 {
+  margin:0 0 .25rem;
+  color:var(--ivory);
+  font:700 1rem/1.3 var(--body);
+}
+body.home #main .institutional-home .ih-proof-records .ih-records-list p {margin:0;color:#dce6f2;font-size:.94rem;line-height:1.52}
+body.home #main .institutional-home .ih-proof-records a {
+  display:inline-flex;
+  align-items:center;
+  max-width:100%;
+  min-height:44px;
+  overflow-wrap:anywhere;
+  line-height:1.35;
+}
+body.home #main .institutional-home .ih-proof-records .ih-proof-links {display:flex;flex-wrap:wrap;gap:0 1rem}
+@media screen and (max-width: 780px) {
+  body.home #main .institutional-home .ih-proof-grid {gap:1rem}
+}
