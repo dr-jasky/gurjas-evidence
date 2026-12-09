@@ -99,4 +99,10 @@ assert.ok(indexHtml.includes('Answers that show their evidence.'), 'library inde
 assert.ok(indexHtml.includes('Twelve substantive entries are live.'), 'library index must state the bounded twelve-entry corpus');
 assert.ok(!indexHtml.includes('<input'), 'the twelve-entry release must not add premature search controls');
 
+const landing = fs.readFileSync('_site/library/index.html', 'utf8');
+assert.match(landing, /href="\/knowledge\/#entries-title"/, 'full reference index stays one tap away');
+assert.match(landing, /href="\/knowledge\/library\/sem-sample-size-planning\/"/, 'featured methods guidance is reachable');
+assert.match(landing, /href="\/resources\/#sample-templates-title"/, 'sample templates are reachable from the Library');
+assert.match(fs.readFileSync('_site/resources/index.html', 'utf8'), /id="sample-templates-title"/, 'sample templates have a landing anchor');
+
 console.log('Research Library contract passed for twelve governed entries and eight reciprocal practical evidence routes.');
