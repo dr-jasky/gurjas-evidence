@@ -155,6 +155,31 @@ try {
     assert.ok(await page.locator("main h1").isVisible());
   }
 
+  for (const width of [320, 390, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    await visit(page, "research/");
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0,
+      `Research must not overflow at ${width}px`);
+    const papers = page.locator("#papers");
+    assert.equal(await papers.getByRole("link", { name: "Fintech and livelihood pathways in urban informal settlements", exact: true })
+      .getAttribute("href"), "https://doi.org/10.1016/j.techfore.2025.124369");
+    assert.equal(await papers.getByRole("link", { name: /^Publisher correction/ }).getAttribute("href"),
+      "https://doi.org/10.1016/j.techfore.2025.124463");
+    const records = page.locator("#methods");
+    assert.equal(await records.getByRole("link", { name: /^Global Findex household resilience/ }).getAttribute("href"),
+      "https://doi.org/10.5281/zenodo.20932393");
+    const aucr = records.getByRole("link", { name: /^AUCR DPI–Inclusion Benchmark/ });
+    await aucr.focus();
+    await page.keyboard.press("Enter");
+    await page.waitForURL(route("research/benchmarks/aucr-dpi-inclusion/"));
+    assert.equal(await page.getByRole("link", { name: "10.5281/zenodo.20860992", exact: true }).getAttribute("href"),
+      "https://doi.org/10.5281/zenodo.20860992");
+    assert.ok(await page.getByRole("heading", { name: "Method registered; comparative results withheld" }).isVisible());
+    await visit(page, "research/");
+    await papers.getByRole("link", { name: "Dr. Jaskirat Singh’s research profile", exact: true }).click();
+    await page.waitForURL(route("people/jaskirat-singh/"));
+  }
+
   const checker = "tools/predatory-journal-checker/";
   for (const suffix of ["#q=Malformed%2", "#q=Journal%20Fixture"]) {
     const errors = [];
