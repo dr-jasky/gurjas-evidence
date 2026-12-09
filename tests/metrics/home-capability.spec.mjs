@@ -7,6 +7,7 @@ const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const json = (file) => JSON.parse(read(file));
 
 const html = read("index.html");
+const publicationsHtml = read("publications/index.html");
 const experienceHtml = read("experience/index.html");
 const evidenceHtml = read("evidence/index.html");
 const facts = json("data/site-facts.json");
@@ -121,19 +122,14 @@ check(
   "the homepage proof vault links the AUCR India DOI deposit"
 );
 
-const renderedKpis = model.supportingRecord.factPaths.filter((factPath) => html.includes(`data-fact="${factPath}"`));
-check(
-  renderedKpis.length >= 5,
-  `supporting academic KPIs bind to central site facts on the homepage (${renderedKpis.length} bound)`
-);
+check(!model.supportingRecord.factPaths.some((factPath) => html.includes(`data-fact="${factPath}"`)),
+  "personal bibliometrics do not appear on the institutional homepage");
 for (const factPath of model.supportingRecord.factPaths) {
   check(valueAt(facts, factPath) !== undefined, `supporting record fact ${factPath} exists`);
 }
-check(
-  html.includes("Pro Bono Chief Consultant") &&
-  html.includes("not Gurjas organisational client volume or performance metrics"),
-  "the homepage academic metrics remain attributed to the Pro Bono Chief Consultant and separated from organisational performance"
-);
+check(publicationsHtml.includes('data-fact="metrics.hIndex"') && publicationsHtml.includes("Pro Bono Chief Consultant"),
+  "academic citation metrics remain on the attributed publications page");
+check(html.includes('href="evidence/"'), "the homepage retains the independently inspectable Proof Ledger");
 
 check(
   analytics.includes('track("capability_metric_click"'),

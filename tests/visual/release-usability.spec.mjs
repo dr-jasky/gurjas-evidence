@@ -60,6 +60,45 @@ try {
   assert.equal(await menu.getAttribute("aria-expanded"), "false");
   assert.ok(await menu.evaluate((element) => document.activeElement === element), "Escape restores focus to the menu button");
 
+  const templates = [
+    ["Criterion-wise evidence gap register", "Source-to-Claim Traceability Matrix", "source-to-claim-traceability-matrix"],
+    ["Scoped evaluation blueprint", "Impact Evaluation Indicator Matrix", "impact-evaluation-indicator-matrix"],
+    ["Research design and methods review", "Methods Design Decision Memo", "methods-design-decision-memo"],
+  ];
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const [example, title, slug] of templates) {
+      await visit(page, "");
+      const disclosure = page.locator(".ih-example-list details").filter({ has: page.getByText(example, { exact: true }) });
+      const summary = disclosure.locator("summary");
+      const link = disclosure.getByRole("link", { name: title, exact: true });
+      assert.equal(await summary.evaluate((node) => node.parentElement.open), false, "Examples stay collapsed by default");
+      assert.equal(await link.isVisible(), false, "The template is hidden inside the closed disclosure");
+      await summary.focus();
+      await page.keyboard.press("Enter");
+      assert.ok(await link.isVisible(), `${example} opens by keyboard at ${width}px`);
+      await page.keyboard.press("Tab");
+      assert.ok(await link.evaluate((node) => node === document.activeElement));
+      await page.keyboard.press("Enter");
+      await page.waitForURL(route(`resources/#${slug}`));
+      const target = page.locator(`article[id="${slug}"]`);
+      const heading = target.getByRole("heading", { level: 3, name: title, exact: true });
+      await heading.waitFor({ state: "visible" });
+      await page.waitForFunction(({ slug }) => {
+        const heading = document.getElementById(slug)?.querySelector("h3");
+        const header = document.querySelector("body > header.site-head");
+        if (!heading || !header) return false;
+        const { top, bottom } = heading.getBoundingClientRect();
+        return top >= Math.max(0, header.getBoundingClientRect().bottom) - 1 && bottom <= innerHeight;
+      }, { slug });
+      const download = target.locator("a[download]");
+      const file = await download.evaluate((node) => node.href);
+      assert.equal(file, route(`assets/samples/${slug}.md`));
+      assert.ok((await page.request.get(file)).ok(), `${title} download is present in the build`);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0);
+    }
+  }
+
   const checker = "tools/predatory-journal-checker/";
   for (const suffix of ["#q=Malformed%2", "#q=Journal%20Fixture"]) {
     const errors = [];
