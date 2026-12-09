@@ -2,7 +2,7 @@
 @font-face{font-family:Gurjas Institutional Fraunces;src:url(home-proof-fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Gurjas Institutional Fraunces;src:url(home-proof-fonts/fraunces-i.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
 @font-face{font-family:Gurjas Institutional Archivo;src:url(home-proof-fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
-body.home #main .institutional-home{--navy:#0b1b31;--ink:#142641;--muted:#40536e;--gold:#efd092;--gold-ink:#75572c;--ivory:#faf8f2;--paper:#fffefa;--rule:#c7c5be;--display:"Gurjas Institutional Fraunces",Georgia,serif;--body:"Gurjas Institutional Archivo",system-ui,sans-serif;background:var(--paper);color:var(--ink);font:1rem/1.6 var(--body)}
+body.home #main .institutional-home{--navy:#0b1b31;--ink:#142641;--muted:#40536e;--gold:#efd092;--gold-ink:#75572c;--ivory:#ffffff;--paper:#ffffff;--rule:#c5cdd6;--display:"Gurjas Institutional Fraunces",Georgia,serif;--body:"Gurjas Institutional Archivo",system-ui,sans-serif;background:var(--paper);color:var(--ink);font:1rem/1.6 var(--body)}
 body.home #main .institutional-home *,
 body.home #main .institutional-home *::before,
 body.home #main .institutional-home *::after {box-sizing:border-box}
@@ -17,7 +17,7 @@ body.home #main .institutional-home .ih-wrap {width:min(1160px,calc(100% - 48px)
 body.home #main #intake{scroll-margin-top:84px}
 body.home #main .institutional-home .ih-hero,
 body.home #main .institutional-home .ih-proof,
-body.home #main .institutional-home .ih-scope {background:radial-gradient(ellipse at 75% 45%,#17334f,var(--navy) 69%);color:var(--ivory)}
+body.home #main .institutional-home .ih-scope {background:var(--navy);color:var(--ivory)}
 body.home #main .institutional-home .ih-hero-grid {display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(25px,6vw,90px);align-items:center;padding-block:clamp(54px,8vw,115px)}
 body.home #main .institutional-home h1,
 body.home #main .institutional-home h2,
@@ -39,8 +39,8 @@ body.home #main .institutional-home .ih-actions {display:flex;align-items:center
 body.home #main .institutional-home .ih-button,
 body.home #main .institutional-home .ih-text-link {display:inline-flex;align-items:center;justify-content:center;min-height:46px;font-weight:700}
 body.home #main .institutional-home .ih-button {padding:.55rem 1.05rem;text-decoration:none;border:1px solid transparent;border-radius:4px;line-height:1.3}
-body.home #main .institutional-home .ih-button-gold {background:#e8bf74;color:#102239;border-color:var(--gold)}
-body.home #main .institutional-home .ih-button-gold:hover {background:#f6dba3}
+body.home #main .institutional-home .ih-button-gold {background:#e7c17d linear-gradient(112deg,#d9b16f,#f0d59e 54%,#dfb875);color:var(--navy);border-color:#f0d59e}
+body.home #main .institutional-home .ih-button-gold:hover {background:#f2d8a4;color:var(--navy);border-color:#f8e5bb}
 body.home #main .institutional-home .ih-button-navy {background:var(--navy);color:white}
 body.home #main .institutional-home .ih-button-navy:hover {background:#213c5a}
 body.home #main .institutional-home .ih-section {padding-block:clamp(44px,7vw,92px)}
@@ -68,11 +68,11 @@ body.home #main .institutional-home .ih-proof-records a {color:var(--gold)}
 body.home #main .institutional-home .ih-example-list {border-top:1px solid var(--rule)}
 body.home #main .institutional-home .ih-example-list details {border-bottom:1px solid var(--rule)}
 body.home #main .institutional-home .ih-example-list summary {min-height:50px;cursor:pointer;padding:.7rem 0;font-weight:680;color:var(--navy)}
-body.home #main .institutional-home .ih-example-list dl {margin:0 0 1rem;padding:1rem 1.15rem;background:#f5f1e7;display:grid;grid-template-columns:1fr 1fr 1fr;gap:.65rem 1.1rem}
+body.home #main .institutional-home .ih-example-list dl {margin:0 0 1rem;padding:1rem 1.15rem;background:#fff;border-inline-start:2px solid var(--navy);display:grid;grid-template-columns:1fr 1fr 1fr;gap:.65rem 1.1rem}
 body.home #main .institutional-home .ih-example-list dt {font-weight:700}
 body.home #main .institutional-home .ih-example-list dd {margin:.25rem 0 0;color:var(--muted)}
-body.home #main .institutional-home .ih-tools {background:#f6f3eb;border-block:1px solid #e0d8c9}
-body.home #main .institutional-home .ih-tools-grid article {background:#fffefa;border:1px solid #ded6c4;border-top:2px solid #a98a4e;border-radius:3px;padding:1rem 1.1rem}
+body.home #main .institutional-home .ih-tools {background:var(--navy);color:#fff}
+body.home #main .institutional-home .ih-tools-grid article {background:transparent;border:1px solid #6e8299;border-top:2px solid #a98a4e;border-radius:3px;padding:1rem 1.1rem}
 body.home #main .institutional-home .ih-tools .ih-button {margin-top:1.25rem}
 body.home #main .institutional-home .ih-timeline {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem;padding:0;margin:0;list-style:none}
 body.home #main .institutional-home .ih-timeline li {border-top:2px solid #8d764b;padding-top:.65rem}
@@ -125,8 +125,7 @@ body.home #main .institutional-home .ih-proof-records a{overflow-wrap:anywhere}
 /* Static metallic accents: the main action, evidence plate, and ethics boundary. */
 @media screen {
   body.home #main .institutional-home .ih-hero {
-    background:radial-gradient(ellipse at 79% 22%,#31486b72,transparent 57%),
-      radial-gradient(ellipse at 13% 71%,#98704423,transparent 51%),#0b1424;
+    background:var(--navy);
   }
   body.home #main .institutional-home .ih-hero h1 em {
     color:#f2d59a;
@@ -142,9 +141,19 @@ body.home #main .institutional-home .ih-proof-records a{overflow-wrap:anywhere}
     border-radius:6px;
     outline:1px solid #c1a47245;
     outline-offset:-5px;
-    background:radial-gradient(ellipse at 10% 0%,#ddbc7c20,transparent 61%),linear-gradient(145deg,#1d2c42,#0d182a 76%);
+    background:
+      radial-gradient(ellipse at 13% 0%,#ddbc7c20,transparent 62%),
+      repeating-linear-gradient(90deg,#d5b77815 0 1px,transparent 1px 16px),
+      repeating-linear-gradient(0deg,#d5b77815 0 1px,transparent 1px 16px),
+      linear-gradient(145deg,#1d2c42,#0d182a 76%);
     box-shadow:0 14px 32px #03071055,inset 0 0 22px #d1ac6512;
   }
+  body.home #main .institutional-home .ih-hero figure img {
+    border:1px solid #b89d6c8c;
+    border-radius:3px;
+    background:#101c2c;
+  }
+  body.home #main .institutional-home .ih-hero figcaption {margin-top:9px}
   body.home #main .institutional-home .ih-hero figure::before {
     content:"";
     position:absolute;
@@ -154,26 +163,19 @@ body.home #main .institutional-home .ih-proof-records a{overflow-wrap:anywhere}
     background:linear-gradient(90deg,transparent,#ffefb8 24%,#c4a67579 60%,transparent);
     filter:drop-shadow(0 0 5px #ffe1a6);
   }
-  body.home #main .institutional-home .ih-hero .ih-button-gold {
-    color:#151e2c;
-    border-color:#ead19b;
-    background:#e8be76 linear-gradient(111deg,#bf9658,#d9b879 25%,#fff1c9 53%,#e0c184 70%,#c7a36a);
-    box-shadow:0 0 19px #e5b66a30,inset 0 0 0 1px #fff1c75e;
-  }
-  body.home #main .institutional-home .ih-hero .ih-button-gold:hover {box-shadow:0 0 20px #e5b66a50,inset 0 0 0 1px #fff1c75e}
   body.home #main .institutional-home .ih-boundary {
     padding:clamp(16px,3vw,28px);
-    border:1px solid #635b4d;
-    border-inline-start:3px solid #ffe3a2;
+    border:1px solid #b7c4d4;
+    border-inline-start:3px solid var(--navy);
     border-radius:5px;
-    color:var(--ivory);
-    background:radial-gradient(ellipse at 0 0,#d7a76e29,transparent 67%),linear-gradient(118deg,#202e42,#111c2d 78%);
-    box-shadow:-5px 0 18px #d4a45a35,inset 0 1px 0 #e5c6972e;
+    color:var(--ink);
+    background:#fff;
+    box-shadow:none;
   }
-  body.home #main .institutional-home .ih-boundary h3 {color:var(--ivory)}
-  body.home #main .institutional-home .ih-boundary p {margin:.5rem 0 .15rem;color:#dce6f2}
-  body.home #main .institutional-home .ih-boundary a {color:var(--gold)}
-  body.home #main .institutional-home .ih-boundary :focus-visible {outline-color:var(--gold)}
+  body.home #main .institutional-home .ih-boundary h3 {color:var(--ink)}
+  body.home #main .institutional-home .ih-boundary p {margin:.5rem 0 .15rem;color:var(--muted)}
+  body.home #main .institutional-home .ih-boundary a {color:var(--navy)}
+  body.home #main .institutional-home .ih-boundary :focus-visible {outline-color:var(--navy)}
 }
 @media (forced-colors:active) {
   body.home #main .institutional-home .ih-hero h1 em {background:none;-webkit-text-fill-color:currentColor;filter:none}
@@ -185,3 +187,348 @@ body.home #main .institutional-home .ih-proof-records a{overflow-wrap:anywhere}
 @media screen and (max-width:780px) {
   body.home #main .institutional-home .ih-hero h1 {font-size:clamp(2.65rem,12vw,5rem)}
 }
+
+
+/* Keep the headline, proposition and two actions together on a phone. */
+@media screen and (max-width: 780px) {
+  body.home #main .institutional-home .ih-hero-grid {
+    grid-template-columns:minmax(0,1fr);
+    padding-block:clamp(23px,4.5vw,36px) 28px;
+    gap:clamp(16px,3.8vw,25px);
+  }
+  body.home #main .institutional-home .ih-hero .ih-kicker {margin-block-end:.5rem}
+  body.home #main .institutional-home .ih-hero p.ih-hero-deck {margin-block:.78rem .45rem}
+  body.home #main .institutional-home .ih-hero p.ih-hero-note {margin-block:.25rem 0}
+  body.home #main .institutional-home .ih-actions {margin-top:.85rem;gap:.15rem .9rem}
+  body.home #main .institutional-home .ih-hero :is(.ih-button,.ih-text-link) {font-size:.9rem}
+  body.home #main .institutional-home .ih-hero .ih-button {padding-inline:.8rem}
+  body.home #main .institutional-home .ih-hero figure img {max-height:none}
+}
+@media screen and (max-width: 379px) {
+  body.home #main .institutional-home .ih-hero .ih-actions {
+    display:grid;
+    justify-items:start;
+  }
+}
+
+/* Three stable starting points. Keep scope links visible without any script. */
+body.home #main .institutional-home #pathways .ih-section-head {margin-bottom:clamp(20px,3.25vw,38px)}
+body.home #main .institutional-home #pathways .ih-offers {gap:clamp(12px,2vw,23px)}
+body.home #main .institutional-home #pathways .ih-offers article {
+  align-items:stretch;
+  padding:clamp(16px,2.15vw,26px);
+  border:1px solid #ded6c3;
+  border-top:2px solid #9e7c42;
+  border-radius:5px;
+  background:#fff;
+}
+body.home #main .institutional-home #pathways .ih-offer-label {
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  margin-bottom:.95rem;
+}
+body.home #main .institutional-home #pathways .ih-offer-label .ih-eyebrow {
+  margin:0;
+  font-size:.75rem;
+  line-height:1.25;
+  letter-spacing:.074em;
+}
+body.home #main .institutional-home #pathways .ih-offer-index {
+  flex:none;
+  display:grid;
+  place-items:center;
+  width:2rem;
+  height:2rem;
+  border:1px solid #c2a672;
+  border-radius:3px;
+  color:#f1d59d;
+  background:#142641;
+  font:700 .72rem/1 var(--mono,monospace);
+}
+body.home #main .institutional-home #pathways .ih-offers article > p:not(.ih-deliverable) {
+  margin:.62rem 0 1rem;
+}
+body.home #main .institutional-home #pathways .ih-deliverable {
+  margin: auto 0 .45rem;
+  padding:.65rem .8rem;
+  border:0;
+  border-inline-start:2px solid #a58143;
+  background:#fff;
+  color:var(--ink);
+  font-size:.93rem;
+  line-height:1.4;
+}
+body.home #main .institutional-home #pathways .ih-deliverable strong {
+  margin-bottom:.15rem;
+  color:#6e5129;
+  font-size:.72rem;
+  text-transform:uppercase;
+  letter-spacing:.085em;
+}
+body.home #main .institutional-home #pathways .ih-offer-links {display:flex;flex-direction:column;align-items:flex-start}
+body.home #main .institutional-home #pathways .ih-offer-links a {
+  display:inline-flex;
+  align-items:center;
+  gap:.4rem;
+  min-height:44px;
+  margin:0;
+  color:var(--ink);
+  text-decoration-color:#9e7c42;
+}
+body.home #main .institutional-home #pathways .ih-offer-links a:hover {color:#63481f}
+body.home #main .institutional-home #pathways .ih-offer-links a::after {
+  content:"";
+  flex:none;
+  width:.66rem;
+  height:.66rem;
+  background:currentColor;
+  clip-path:polygon(0 45%,75% 45%,46% 16%,55% 7%,100% 52%,55% 97%,46% 88%,75% 59%,0 59%);
+}
+@media screen and (min-width:781px) {
+  body.home #main .institutional-home #pathways .ih-offer-links {min-height:88px}
+}
+
+/* Homepage evidence: distinguish the two deposits without adding new actions. */
+body.home #main .institutional-home .ih-proof-records .ih-proof-archive {
+  padding:clamp(16px,2.6vw,27px);
+  margin-bottom:.85rem;
+  border:1px solid #71664f;
+  border-inline-start:2px solid #e6c181;
+  border-radius:5px;
+  background:linear-gradient(135deg,#1b354e,#11263d 72%);
+  box-shadow:inset 0 1px #f4d49d20;
+}
+body.home #main .institutional-home .ih-proof-records .ih-records-list {list-style:none;margin:.55rem 0 0;padding:0}
+body.home #main .institutional-home .ih-proof-records .ih-records-list li {
+  border-top:1px solid #8192a273;
+  padding:.78rem 0 .22rem;
+  margin:0;
+}
+body.home #main .institutional-home .ih-proof-records .ih-records-list h4 {
+  margin:0 0 .25rem;
+  color:var(--ivory);
+  font:700 1rem/1.3 var(--body);
+}
+body.home #main .institutional-home .ih-proof-records .ih-records-list p {margin:0;color:#dce6f2;font-size:.94rem;line-height:1.52}
+body.home #main .institutional-home .ih-proof-records a {
+  display:inline-flex;
+  align-items:center;
+  max-width:100%;
+  min-height:44px;
+  overflow-wrap:anywhere;
+  line-height:1.35;
+}
+body.home #main .institutional-home .ih-proof-records .ih-proof-links {display:flex;flex-wrap:wrap;gap:0 1rem}
+@media screen and (max-width: 780px) {
+  body.home #main .institutional-home .ih-proof-grid {gap:1rem}
+}
+@media screen and (min-width: 781px) {
+  body.home #main .institutional-home .ih-proof-grid {
+    grid-template-columns:minmax(0,1fr);
+    gap:1.2rem;
+  }
+  body.home #main .institutional-home .ih-proof-records {
+    display:grid;
+    grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);
+    gap:clamp(20px,4vw,58px);
+    align-items:start;
+  }
+  body.home #main .institutional-home .ih-proof-records .ih-proof-archive {margin-bottom:0}
+}
+
+/* Navy announcements with gold link text. No script: show all three links. */
+body.home #main .institutional-home .ih-highlights {
+  max-width:36rem;
+  margin:.95rem 0 0;
+  padding:.12rem .62rem .36rem;
+  border:1px solid #7b6b51;
+  border-inline-start:2px solid #dfba7a;
+  border-radius:4px;
+  background:linear-gradient(110deg,#192f49,#112137 74%);
+  color:#e9edf4;
+  box-shadow:inset 0 1px #acbcd019;
+}
+body.home #main .institutional-home .ih-highlights-head {
+  min-height:35px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  column-gap:.35rem;
+  border-bottom:1px solid #9eabbd44;
+}
+body.home #main .institutional-home .ih-highlights-head p {
+  margin:0;
+  font:750 .68rem/1.2 var(--body);
+  letter-spacing:.085em;
+  text-transform:uppercase;
+}
+body.home #main .institutional-home [data-highlight-count] {margin-inline-start:.22rem;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+body.home #main .institutional-home .ih-highlights-controls:not([hidden]) {display:flex;align-items:center;gap:2px}
+body.home #main .institutional-home .ih-highlights-controls button {
+  min-width:44px;
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.2rem;
+  background:transparent;
+  padding:0 .38rem;
+  border:0;
+  border-radius:3px;
+  color:#e9edf4;
+  cursor:pointer;
+  font:710 .76rem/1.2 var(--body);
+}
+body.home #main .institutional-home .ih-highlights-controls [hidden] {display:none}
+body.home #main .institutional-home .ih-highlights-controls button:hover {background:#aab9c426}
+body.home #main .institutional-home .ih-highlights :is(a,button):focus-visible {
+  outline:2px solid #f1ce8d;
+  outline-offset:-2px;
+}
+body.home #main .institutional-home .ih-highlights-list {list-style:none;margin:0;padding:0}
+body.home #main .institutional-home .ih-highlights-list li {margin:0;min-width:0}
+body.home #main .institutional-home .ih-highlights-list a {
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  padding:.28rem 0;
+  color:#f3d89f;
+  font:705 .94rem/1.28 var(--body);
+}
+body.home #main .institutional-home .ih-highlights[data-rotator] .ih-highlights-list {display:grid;overflow:hidden}
+body.home #main .institutional-home .ih-highlights[data-rotator] li {grid-area:1/1}
+body.home #main .institutional-home .ih-highlights[data-rotator] li:not([data-current]) {visibility:hidden}
+body.home #main .institutional-home .ih-highlights-status {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:no-preference) {
+  body.home #main .institutional-home .ih-highlights[data-rotator] li[data-current] {animation:ih-note-roll .66s cubic-bezier(.2,.7,.25,1) both}
+  @keyframes ih-note-roll {
+    from {transform:translateX(24px);opacity:.5}
+    to {transform:translateX(0);opacity:1}
+  }
+}
+
+/* The tools catalogue gets its own quiet, static strip. */
+body.home #main .institutional-home .ih-tools-strip {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:.45rem 1rem;
+  margin:0 0 clamp(22px,3.2vw,40px);
+  padding:.74rem clamp(12px,2.2vw,22px);
+  border:1px solid #b5c3d1;
+  border-inline-start:3px solid #233f5b;
+  border-radius:4px;
+  background:#fff;
+  color:#142841;
+}
+body.home #main .institutional-home .ih-tools-strip p {margin:0;line-height:1.35}
+body.home #main .institutional-home .ih-tools-strip .ih-tools-strip-label {
+  margin-bottom:.18rem;
+  color:#405779;
+  font-size:.72rem;
+  font-weight:740;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+body.home #main .institutional-home .ih-tools-strip-detail {display:inline-block;margin-inline-start:.55rem;color:#344c66;font-size:.92rem}
+body.home #main .institutional-home .ih-tools-strip-link {
+  display:inline-flex;
+  align-items:center;
+  gap:.45rem;
+  min-height:44px;
+  color:#142841;
+  font-weight:720;
+}
+@media screen and (max-width:500px) {
+  body.home #main .institutional-home .ih-tools-strip-detail {display:block;margin:.2rem 0 0}
+}
+
+/* On a phone the homepage reads as one editorial column, not a stack of panels. */
+@media screen and (max-width:640px) {
+  body.home #main .institutional-home .ih-wrap {width:calc(100% - 36px)}
+  body.home #main .institutional-home .ih-section {padding-block:36px}
+  body.home #main .institutional-home .ih-section-head,
+  body.home #main .institutional-home #pathways .ih-section-head {margin-bottom:19px}
+  body.home #main .institutional-home .ih-section-head>p:not(.ih-kicker) {margin-top:.55rem}
+  body.home #main .institutional-home .ih-hero-grid {gap:18px}
+  body.home #main .institutional-home .ih-hero .ih-actions {display:flex;gap:0}
+  /* The full catalogue already has a dedicated strip and the primary menu link. */
+  body.home #main .institutional-home .ih-hero .ih-actions .ih-text-link {display:none}
+  body.home #main .institutional-home .ih-hero .ih-highlights {
+    margin-top:1rem;
+    padding:.1rem 0 .24rem;
+    border:0;
+    border-block:1px solid #b08f5470;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
+  }
+  body.home #main .institutional-home .ih-hero .ih-highlights-head {border:0}
+  body.home #main .institutional-home .ih-hero .ih-highlights-list a {padding-top:0}
+  body.home #main .institutional-home .ih-hero figure {padding:8px;box-shadow:none}
+  body.home #main .institutional-home .ih-hero figcaption {
+    margin-top:5px;padding-top:6px;gap:1px 8px;font-size:.64rem
+  }
+  body.home #main .institutional-home #pathways .ih-offers,
+  body.home #main .institutional-home .ih-tools-grid {gap:0}
+  body.home #main .institutional-home #pathways .ih-offers article,
+  body.home #main .institutional-home .ih-tools-grid article {
+    padding:.88rem 0 .45rem;
+    border:0;
+    border-top:1px solid #b7aa90;
+    border-radius:0;
+    background:transparent;
+  }
+  body.home #main .institutional-home #pathways .ih-offer-label {margin-bottom:.55rem}
+  body.home #main .institutional-home #pathways .ih-offer-index {
+    width:1.56rem;height:1.56rem;border:0;background:var(--navy);color:#fff;
+  }
+  body.home #main .institutional-home #pathways .ih-offers article > p:not(.ih-deliverable) {margin:.42rem 0 .65rem}
+  body.home #main .institutional-home #pathways .ih-deliverable {
+    margin:0;padding:.38rem 0 .38rem .63rem;background:transparent;
+  }
+  body.home #main .institutional-home .ih-proof .ih-section-head {margin:0}
+  body.home #main .institutional-home .ih-proof-records .ih-proof-archive {
+    padding:.85rem 0 .45rem;
+    margin:0;
+    border:0;
+    border-top:1px solid #7d8ba1;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
+  }
+  body.home #main .institutional-home .ih-proof-records .ih-records-list {margin-top:.5rem}
+  body.home #main .institutional-home .ih-proof-records .ih-records-list li {padding:.56rem 0 .12rem}
+  body.home #main .institutional-home .ih-proof-records .ih-proof-methods {padding:.85rem 0 0}
+  body.home #main .institutional-home .ih-tools-strip {
+    background:#fff;
+    border:0;
+    border-inline-start:2px solid #365575;
+    border-radius:0;
+    padding:.58rem .7rem .2rem;
+    margin-bottom:21px;
+    gap:0 .8rem;
+  }
+  body.home #main .institutional-home .ih-tools-strip-detail {display:none}
+  body.home #main .institutional-home .ih-tools-grid article>p:not(.ih-eyebrow) {margin:.38rem 0 .12rem}
+  body.home #main .institutional-home .ih-tools-grid .ih-eyebrow {margin-bottom:.35rem}
+  body.home #main .institutional-home .ih-timeline {display:block}
+  body.home #main .institutional-home .ih-timeline li {
+    border-top:1px solid #b7aa90;
+    padding:.55rem 0;
+  }
+  body.home #main .institutional-home .ih-boundary {margin-top:1.15rem;box-shadow:none}
+  body.home #main .institutional-home .ih-scope-grid {gap:1rem}
+}
+
+
+/* The homepage alternates navy and white. Gold is type and detail, never a fill. */
+body.home #main .institutional-home .ih-tools :is(h2,h3) {color:#fff}
+body.home #main .institutional-home .ih-tools :is(.ih-kicker,.ih-eyebrow,.ih-tools-grid a) {color:var(--gold)}
+body.home #main .institutional-home .ih-tools .ih-section-head>p:not(.ih-kicker),
+body.home #main .institutional-home .ih-tools .ih-tools-grid article>p:not(.ih-eyebrow) {color:#dce6f2}
+body.home #main .institutional-home .ih-tools .ih-tools-grid a:focus-visible {outline-color:var(--gold)}
+body.home #main .institutional-home .ih-tools .ih-tools-strip a:focus-visible {outline-color:var(--navy)}

@@ -1,0 +1,251 @@
+@font-face{font-family:Gurjas Institutional Fraunces;src:url(home-proof-fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Gurjas Institutional Fraunces;src:url(home-proof-fonts/fraunces-i.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:Gurjas Institutional Archivo;src:url(home-proof-fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* Navy announcements with gold link text. No script: show all three links. */
+body.home #main .institutional-home .ih-highlights {
+  max-width:36rem;
+  margin:1rem 0 0;
+  padding:.06rem 0 .24rem;
+  border:0;
+  border-block:1px solid #a98a5c73;
+  
+  border-radius:0;
+  background:transparent;
+  color:#e9edf4;
+  
+}
+body.home #main .institutional-home .ih-highlights-head {
+  min-height:35px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  column-gap:.35rem;
+  
+}
+body.home #main .institutional-home .ih-highlights-head p {
+  margin:0;
+  font:750 .68rem/1.2 var(--body);
+  letter-spacing:.085em;
+  text-transform:uppercase;
+}
+body.home #main .institutional-home [data-highlight-count] {margin-inline-start:.22rem;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+body.home #main .institutional-home .ih-highlights-controls:not([hidden]) {display:flex;align-items:center;gap:2px}
+body.home #main .institutional-home .ih-highlights-controls button {
+  min-width:44px;
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.2rem;
+  background:transparent;
+  padding:0 .38rem;
+  border:0;
+  border-radius:3px;
+  color:#e9edf4;
+  cursor:pointer;
+  font:710 .76rem/1.2 var(--body);
+}
+body.home #main .institutional-home .ih-highlights-controls [hidden] {display:none}
+body.home #main .institutional-home .ih-highlights-controls button:hover {background:#aab9c426}
+body.home #main .institutional-home .ih-highlights :is(a,button):focus-visible {
+  outline:2px solid #f1ce8d;
+  outline-offset:-2px;
+}
+body.home #main .institutional-home .ih-highlights-list {list-style:none;margin:0;padding:0}
+body.home #main .institutional-home .ih-highlights-list li {margin:0;min-width:0}
+body.home #main .institutional-home .ih-highlights-list a {
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  padding:.28rem 0;
+  color:#f3d89f;
+  font:705 .94rem/1.28 var(--body);
+}
+body.home #main .institutional-home .ih-highlights[data-rotator] .ih-highlights-list {display:grid;overflow:hidden}
+body.home #main .institutional-home .ih-highlights[data-rotator] li {grid-area:1/1}
+body.home #main .institutional-home .ih-highlights[data-rotator] li:not([data-current]) {visibility:hidden}
+body.home #main .institutional-home .ih-highlights-status {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:no-preference) {
+  body.home #main .institutional-home .ih-highlights[data-rotator] li[data-current] {animation:ih-note-roll .66s cubic-bezier(.2,.7,.25,1) both}
+  @keyframes ih-note-roll {
+    from {transform:translateX(24px);opacity:.5}
+    to {transform:translateX(0);opacity:1}
+  }
+}
+
+
+/* One visual system for five homepage sections; shared navigation is untouched. */
+body.home #main .institutional-home {
+  --navy:#0b1b31;--ink:#142841;--muted:#41536b;--gold:#efd092;--gold-ink:#70532a;
+  --white:#fff;--line:#aebbc8;--dark-line:#667b93;--soft:#dce6f2;
+  --display:"Gurjas Institutional Fraunces",Georgia,serif;
+  --body:"Gurjas Institutional Archivo",system-ui,sans-serif;
+  background:var(--white);color:var(--ink);font:1rem/1.55 var(--body);
+}
+.home #main .institutional-home *, .home #main .institutional-home *::before,.home #main .institutional-home *::after {box-sizing:border-box}
+body.home #main .institutional-home .ih-wrap {width:min(1140px,calc(100% - 44px));margin-inline:auto}
+body.home #main .institutional-home a {text-decoration-thickness:1px;text-underline-offset:.2em}
+body.home #main .institutional-home a:hover {text-decoration-thickness:2px}
+body.home #main .institutional-home :focus-visible {outline:2px solid #264c76;outline-offset:3px}
+body.home #main .institutional-home :is(.ih-hero,.ih-proof,.ih-scope) :focus-visible {outline-color:var(--gold)}
+body.home #main .institutional-home :is(.ih-hero,.ih-proof,.ih-scope) {padding:0;background:var(--navy);color:var(--white)}
+body.home #main .institutional-home .ih-section {padding-block:clamp(43px,6.3vw,82px)}
+body.home #main .institutional-home :is(#pathways,#proof-ledger,#proof-deposits,#toolkit,#intake,#execution,#ethics) {scroll-margin-top:90px}
+body.home #main .institutional-home :is(h1,h2,h3) {font-family:var(--display);font-weight:530;line-height:1.07;letter-spacing:-.03em;color:inherit;margin:0}
+body.home #main .institutional-home h1 {font-size:clamp(3rem,6.9vw,6.3rem)}
+body.home #main .institutional-home h1 em {display:block;color:var(--gold)}
+body.home #main .institutional-home h2 {font-size:clamp(2.02rem,4.3vw,3.95rem);max-width:24ch}
+body.home #main .institutional-home h3 {font-size:clamp(1.35rem,2vw,1.83rem)}
+body.home #main .institutional-home :is(.ih-kicker,.ih-eyebrow,.ih-example-kicker) {
+  color:var(--gold-ink);margin:0 0 .4rem;text-transform:uppercase;
+  font:730 .75rem/1.25 var(--body);letter-spacing:.095em;
+}
+body.home #main .institutional-home :is(.ih-proof,.ih-scope) :is(.ih-kicker,.ih-eyebrow) {color:var(--gold)}
+body.home #main .institutional-home .ih-section-head {margin:0 0 clamp(17px,3vw,31px)}
+body.home #main .institutional-home .ih-section-head>p:not(.ih-kicker) {margin:.52rem 0 0;max-width:60ch;color:var(--muted)}
+body.home #main .institutional-home :is(.ih-proof,.ih-scope) .ih-section-head>p:not(.ih-kicker) {color:var(--soft)}
+body.home #main .institutional-home .ih-hero-grid {display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:clamp(23px,6vw,78px);padding-block:clamp(40px,6.4vw,88px)}
+body.home #main .institutional-home .ih-hero p.ih-hero-deck {margin:.8rem 0 .3rem;font:650 clamp(1.05rem,2vw,1.4rem)/1.35 var(--body);color:#fff}
+body.home #main .institutional-home .ih-hero p.ih-hero-note {color:var(--soft);margin:.36rem 0 0;max-width:45ch}
+body.home #main .institutional-home .ih-actions {display:flex;align-items:center;gap:.25rem 1.05rem;flex-wrap:wrap;margin-top:1rem}
+body.home #main .institutional-home :is(.ih-button,.ih-text-link) {display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+body.home #main .institutional-home .ih-button-gold {
+  justify-content:center;padding:.59rem .93rem;border:1px solid #f1d49c;border-radius:4px;
+  background:#e7c17d linear-gradient(112deg,#d9b16f,#f0d59e 54%,#dfb875);
+  color:var(--navy);text-decoration:none;
+}
+body.home #main .institutional-home .ih-button-gold:hover {background:#f2d8a4;color:var(--navy)}
+body.home #main .institutional-home .ih-hero .ih-text-link {color:#fff}
+body.home #main .institutional-home .ih-hero figure {
+  margin:0;padding:13px;border:1px solid #9d855e;min-width:0;border-radius:4px;
+  background:repeating-linear-gradient(90deg,#b5c4d116 0 1px,transparent 1px 16px),repeating-linear-gradient(0deg,#b5c4d116 0 1px,transparent 1px 16px),var(--navy)
+}
+body.home #main .institutional-home .ih-hero figure img {display:block;width:100%;height:auto}
+body.home #main .institutional-home .ih-hero figcaption {display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;margin-top:.45rem;color:var(--soft);font:.67rem/1.35 var(--body);text-transform:uppercase;letter-spacing:.065em}
+body.home #main .institutional-home .ih-hero figcaption span:first-child {color:var(--gold)}
+body.home #main .institutional-home .ih-service-list {border-bottom:1px solid var(--line)}
+body.home #main .institutional-home .ih-service {display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(1rem,4.7vw,4rem);border-top:1px solid var(--line);padding-block:clamp(14px,2.25vw,23px)}
+body.home #main .institutional-home .ih-service-title {display:grid;grid-template-columns:auto minmax(0,1fr);gap:.75rem;align-items:start}
+body.home #main .institutional-home .ih-index {color:var(--gold-ink);font:730 .76rem/1.4 var(--body);font-variant-numeric:tabular-nums}
+body.home #main .institutional-home .ih-service-title p:not(.ih-eyebrow) {margin:.48rem 0 0;color:var(--muted)}
+body.home #main .institutional-home .ih-example-kicker {margin-bottom:0;font-size:.67rem;letter-spacing:.075em}
+body.home #main .institutional-home .ih-example-list details {border-bottom:1px solid var(--line)}
+body.home #main .institutional-home :is(.ih-example-list,.ih-process) summary {min-height:44px;padding:.62rem 0;cursor:pointer;font-weight:710}
+body.home #main .institutional-home .ih-example-list summary::marker {color:var(--gold-ink)}
+body.home #main .institutional-home .ih-example-list dl {margin:0 0 .45rem;padding:.12rem 0 .05rem .75rem;border-inline-start:1px solid var(--line)}
+body.home #main .institutional-home .ih-example-list dt {font-weight:700}
+body.home #main .institutional-home .ih-example-list dd {margin:0 0 .45rem;color:var(--muted)}
+body.home #main .institutional-home .ih-example-list details p {margin:.3rem 0 .65rem}
+body.home #main .institutional-home .ih-inline-links {display:flex;flex-wrap:wrap;column-gap:1rem}
+body.home #main .institutional-home :is(.ih-inline-links,.ih-proof-records,.ih-boundary) a {
+  display:inline-flex;align-items:center;min-height:44px;font-weight:680;color:inherit;overflow-wrap:anywhere
+}
+body.home #main .institutional-home .ih-proof a {color:var(--gold)}
+body.home #main .institutional-home .ih-proof-records {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(15px,4vw,46px)}
+body.home #main .institutional-home .ih-proof-records article {padding-top:.85rem;border-top:1px solid var(--dark-line);min-width:0}
+body.home #main .institutional-home .ih-proof-records article>p:not(.ih-eyebrow) {margin:.48rem 0;color:var(--soft)}
+body.home #main .institutional-home .ih-proof-links {margin-top:1rem;border-top:1px solid var(--dark-line)}
+body.home #main .institutional-home .ih-tools-strip {display:flex;align-items:center;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap;padding:.3rem .8rem;background:var(--navy);color:#fff}
+body.home #main .institutional-home .ih-tools-strip a {display:inline-flex;align-items:center;gap:.4rem;min-height:44px;color:var(--gold);font-weight:700}
+body.home #main .institutional-home .ih-tools-strip a:focus-visible {outline-color:var(--gold)}
+body.home #main .institutional-home .ih-tools-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.6vw,31px);margin-top:.1rem}
+body.home #main .institutional-home .ih-tools-grid article {padding:.8rem 0;border-bottom:1px solid var(--line)}
+body.home #main .institutional-home .ih-tools-grid article h3 a {display:inline-flex;align-items:center;gap:.35rem;min-height:44px;color:var(--ink);text-decoration-thickness:1px}
+body.home #main .institutional-home .ih-tools-grid article h3 a span {font:700 .85rem var(--body);color:var(--gold-ink)}
+body.home #main .institutional-home .ih-tools-grid p {margin:.08rem 0 .3rem;color:var(--muted)}
+body.home #main .institutional-home .ih-close-lead {display:flex;justify-content:space-between;align-items:center;gap:1rem 2rem;flex-wrap:wrap}
+body.home #main .institutional-home .ih-close-lead .ih-section-head {margin:0}
+body.home #main .institutional-home .ih-process {margin-top:1.25rem;border-block:1px solid var(--dark-line)}
+body.home #main .institutional-home .ih-process summary::marker {color:var(--gold)}
+body.home #main .institutional-home .ih-timeline {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem 1.6rem;margin:0 0 .9rem;padding-inline-start:1.15rem;color:var(--soft)}
+body.home #main .institutional-home .ih-boundary {display:flex;align-items:baseline;gap:0 .65rem;flex-wrap:wrap;margin-top:.5rem}
+body.home #main .institutional-home .ih-boundary h3 {font:750 .91rem/1.38 var(--body);letter-spacing:0}
+body.home #main .institutional-home .ih-boundary p {margin:0;font-size:.91rem;color:var(--soft)}
+body.home #main .institutional-home .ih-boundary a {color:var(--gold);font-size:.91rem}
+@media (max-width:780px) {
+  body.home #main .institutional-home .ih-wrap {width:calc(100% - 36px)}
+  body.home #main .institutional-home .ih-section {padding-block:34px}
+  body.home #main .institutional-home .ih-hero-grid {grid-template-columns:minmax(0,1fr);padding-block:28px;gap:16px}
+  body.home #main .institutional-home h1 {font-size:clamp(2.7rem,12.1vw,4.8rem)}
+  body.home #main .institutional-home .ih-highlights {max-width:none}
+  body.home #main .institutional-home .ih-hero .ih-actions .ih-text-link {display:none}
+  body.home #main .institutional-home .ih-hero figure {padding:5px}
+  body.home #main .institutional-home .ih-hero figure img {height:clamp(135px,39vw,205px);object-fit:contain}
+  body.home #main .institutional-home .ih-hero figcaption {padding-inline:.32rem;font-size:.62rem}
+  body.home #main .institutional-home :is(.ih-service,.ih-proof-records,.ih-tools-grid,.ih-timeline) {grid-template-columns:minmax(0,1fr);gap:.5rem}
+  body.home #main .institutional-home .ih-service-next {padding-inline-start:1.55rem}
+  body.home #main .institutional-home .ih-proof-records article {padding-top:.7rem}
+  body.home #main .institutional-home .ih-proof-records article>p:not(.ih-eyebrow) {margin:.35rem 0 .05rem}
+  body.home #main .institutional-home .ih-tools-grid article {padding-block:.4rem .55rem}
+}
+
+/* Keep the native disclosure behaviour with a quiet, consistent indicator. */
+body.home #main .institutional-home :is(.ih-example-list,.ih-process) summary {
+  list-style:none;display:flex;justify-content:space-between;align-items:center;gap:.65rem
+}
+body.home #main .institutional-home :is(.ih-example-list,.ih-process) summary::-webkit-details-marker {display:none}
+body.home #main .institutional-home :is(.ih-example-list,.ih-process) summary::after {
+  content:"";display:block;flex:none;width:.47rem;height:.47rem;
+  border-right:2px solid currentColor;border-bottom:2px solid currentColor;
+  transform:rotate(45deg);color:var(--gold-ink);margin-right:.18rem
+}
+body.home #main .institutional-home :is(.ih-example-list,.ih-process) details[open]>summary::after,
+body.home #main .institutional-home .ih-process[open]>summary::after {transform:rotate(225deg)}
+body.home #main .institutional-home .ih-process summary::after {color:var(--gold)}
+@media (max-width:500px) {
+  body.home #main .institutional-home .ih-hero figure img {height:clamp(169px,47vw,215px);object-fit:cover}
+}
+body.home #main .institutional-home .ih-proof-links a:not(:first-child) {
+  color:var(--soft);font-weight:520
+}
+
+/* The same compact split in each section: proposition first, usable links second. */
+body.home #main .institutional-home .ih-example-list details {border-top:1px solid var(--line);border-bottom:0}
+body.home #main .institutional-home .ih-service .ih-inline-links {column-gap:.75rem}
+body.home #main .institutional-home .ih-proof-records article {border-top-color:#8294a9}
+@media (min-width:1000px) {
+  body.home #main .institutional-home :is(#pathways,.ih-proof>.ih-wrap,.ih-tools>.ih-wrap,.ih-scope>.ih-wrap) {
+    display:grid;
+    grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);
+    align-items:start;
+    gap:.85rem clamp(32px,5vw,76px);
+    padding-block:clamp(44px,5vw,68px);
+  }
+  body.home #main .institutional-home :is(#pathways,.ih-proof>.ih-wrap,.ih-tools>.ih-wrap) > .ih-section-head,
+  body.home #main .institutional-home .ih-scope .ih-close-lead {
+    grid-column:1;grid-row:1 / span 2;margin:0
+  }
+  body.home #main .institutional-home :is(.ih-service-list,.ih-proof-records,.ih-proof-links,.ih-tools-strip,.ih-tools-grid,.ih-process,.ih-boundary) {
+    grid-column:2
+  }
+  body.home #main .institutional-home .ih-service {gap:clamp(15px,2.25vw,30px);padding-block:14px}
+  body.home #main .institutional-home .ih-service-title {gap:.55rem}
+  body.home #main .institutional-home .ih-service-title p:not(.ih-eyebrow) {margin-top:.3rem}
+  body.home #main .institutional-home .ih-service-next .ih-inline-links {justify-content:flex-start}
+  body.home #main .institutional-home .ih-proof-records {gap:14px}
+  body.home #main .institutional-home .ih-proof-records article {
+    height:100%;
+    padding:14px;
+    border:1px solid #73839a;
+    border-radius:3px;
+    background:linear-gradient(136deg,#172c44,var(--navy) 78%);
+  }
+  body.home #main .institutional-home .ih-proof-links {margin-top:0}
+  body.home #main .institutional-home .ih-tools-grid {gap:15px;margin-top:0}
+  body.home #main .institutional-home .ih-tools-grid article {padding:.25rem 0 .55rem}
+  body.home #main .institutional-home .ih-close-lead {flex-direction:column;align-items:flex-start}
+  body.home #main .institutional-home :is(.ih-process,.ih-boundary) {margin-top:0}
+  body.home #main .institutional-home .ih-boundary {display:block}
+  body.home #main .institutional-home .ih-boundary h3 {margin-bottom:.3rem}
+}
+@media (max-width:640px) {
+  body.home #main .institutional-home .ih-service .ih-inline-links {column-gap:.7rem}
+  body.home #main .institutional-home .ih-service .ih-inline-links a {font-size:.93rem}
+}
+body.home #main .institutional-home .ih-tools {padding:0}
+@media (min-width:1000px) {
+  body.home #main .institutional-home .ih-scope .ih-close-lead {grid-row:auto}
+  body.home #main .institutional-home .ih-close-support {grid-column:2}
+  body.home #main .institutional-home .ih-close-support .ih-boundary {margin-top:.9rem}
+}
