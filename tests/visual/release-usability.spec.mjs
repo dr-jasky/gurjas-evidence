@@ -120,7 +120,7 @@ try {
       assert.equal(await form.locator('[name="_subject"]').inputValue(), `New ${label} enquiry — gurjas.org`);
       assert.equal(await form.locator('[name="type"]').inputValue(), value);
       if (token === "research-methods") {
-        assert.equal(await form.locator("#cf-type option:checked").textContent(), "Research design and methods support");
+        assert.equal(await form.locator("#cf-type option:checked").textContent(), "Research methods support");
       }
       assert.equal(await form.evaluate((node) => node.checkValidity()), false, "Required fields remain enforced");
     }
