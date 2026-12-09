@@ -39,8 +39,8 @@ body.home #main .institutional-home .ih-actions {display:flex;align-items:center
 body.home #main .institutional-home .ih-button,
 body.home #main .institutional-home .ih-text-link {display:inline-flex;align-items:center;justify-content:center;min-height:46px;font-weight:700}
 body.home #main .institutional-home .ih-button {padding:.55rem 1.05rem;text-decoration:none;border:1px solid transparent;border-radius:4px;line-height:1.3}
-body.home #main .institutional-home .ih-button-gold {background:#fff;color:var(--navy);border-color:#fff}
-body.home #main .institutional-home .ih-button-gold:hover {background:var(--navy);color:#fff;border-color:var(--gold)}
+body.home #main .institutional-home .ih-button-gold {background:#e7c17d linear-gradient(112deg,#d9b16f,#f0d59e 54%,#dfb875);color:var(--navy);border-color:#f0d59e}
+body.home #main .institutional-home .ih-button-gold:hover {background:#f2d8a4;color:var(--navy);border-color:#f8e5bb}
 body.home #main .institutional-home .ih-button-navy {background:var(--navy);color:white}
 body.home #main .institutional-home .ih-button-navy:hover {background:#213c5a}
 body.home #main .institutional-home .ih-section {padding-block:clamp(44px,7vw,92px)}
