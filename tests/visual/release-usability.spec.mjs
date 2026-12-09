@@ -99,6 +99,62 @@ try {
     }
   }
 
+  // Keep the readable category distinct from the existing form payload.
+  const offers = [
+    ["research-integrity", "research-integrity", "Institutional Research Integrity Diagnostic", "Research consulting"],
+    ["institutional-research-integrity-clinic", "research-integrity", "Institutional Research Integrity Diagnostic", "Research consulting"],
+    ["naac-evidence-readiness", "naac-evidence-readiness", "NAAC Evidence Readiness Diagnostic", "Institutional / NAAC–IQAC advisory"],
+    ["impact-evaluation", "impact-evaluation", "Impact Evaluation and Analytics", "Impact analytics"],
+    ["research-methods", "research-methods", "Advanced Research Methods", "Doctoral methodology support"],
+  ];
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const [slug, token, label, value] of offers) {
+      await visit(page, `services/${slug}/`);
+      await page.locator(`main a[href*="?service=${token}"]`).first().click();
+      await page.waitForURL(route(`contact/?service=${token}`));
+      await page.locator("#enquiry-context").waitFor({ state: "visible" });
+      assert.equal(await page.locator("#enquiry-service").innerText(), label);
+      const form = page.locator("#gcContactForm");
+      assert.equal(await form.locator('[name="service_interest"]').inputValue(), label);
+      assert.equal(await form.locator('[name="_subject"]').inputValue(), `New ${label} enquiry — gurjas.org`);
+      assert.equal(await form.locator('[name="type"]').inputValue(), value);
+      if (token === "research-methods") {
+        assert.equal(await form.locator("#cf-type option:checked").textContent(), "Research design and methods support");
+      }
+      assert.equal(await form.evaluate((node) => node.checkValidity()), false, "Required fields remain enforced");
+    }
+    for (const path of ["contact/", "contact/?service=not-a-service"]) {
+      await visit(page, path);
+      assert.equal(await page.locator("#enquiry-context").isVisible(), false);
+      assert.equal(await page.locator('[name="service_interest"]').inputValue(), "");
+      assert.equal(await page.locator("#cf-type").inputValue(), "");
+    }
+  }
+
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    await visit(page, "research/");
+    await page.locator('main a[href="/publications/"]').first().click();
+    await page.waitForURL(route("publications/"));
+    for (const doi of ["10.1016/j.techfore.2025.124369", "10.1016/j.techfore.2025.124463"]) {
+      assert.ok(await page.locator(`main a[href="https://doi.org/${doi}"]`).count(),
+        "The original publication and its correction have separate DOI links");
+    }
+    await page.getByRole("link", { name: /^Full profile/ }).click();
+    await page.waitForURL(route("people/jaskirat-singh/"));
+    assert.ok(await page.getByRole("heading", { name: "Dr. Jaskirat Singh", exact: true }).isVisible());
+    await page.getByRole("link", { name: "View publications", exact: true }).click();
+    await page.waitForURL(route("publications/"));
+
+    await visit(page, "library/");
+    await page.locator('main a[href="/knowledge/library/doi-record-verification/"]').click();
+    await page.waitForURL(route("knowledge/library/doi-record-verification/"));
+    await page.getByRole("link", { name: "Open the checker", exact: true }).click();
+    await page.waitForURL(route("tools/reference-integrity-checker/"));
+    assert.ok(await page.locator("main h1").isVisible());
+  }
+
   const checker = "tools/predatory-journal-checker/";
   for (const suffix of ["#q=Malformed%2", "#q=Journal%20Fixture"]) {
     const errors = [];
