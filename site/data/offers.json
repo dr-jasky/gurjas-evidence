@@ -222,6 +222,7 @@
         "No transfer of identifiable participant data through insecure channels"
       ],
       "proof": [
+        {"label": "Sample: Impact Evaluation Indicator Matrix", "path": "../../resources/#impact-evaluation-indicator-matrix"},
         {"label": "Methods and analytical capabilities", "path": "../../methods/"},
         {"label": "Research record", "path": "../../publications/"},
         {"label": "NGO and CSR scope", "path": "../#ngo-csr"},
