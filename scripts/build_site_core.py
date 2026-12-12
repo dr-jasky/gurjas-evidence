@@ -352,6 +352,12 @@ def render_offer_main(offer: dict[str, Any], root: str) -> str:
     )
     cta_href = f'{root}contact/?service={quote(offer["slug"])}'
     entry = offer["entryOffer"]
+    example = entry.get("example")
+    example_link = ""
+    if example:
+        example_path = html.escape(root + example["path"], quote=True)
+        example_label = html.escape(example["label"])
+        example_link = f'<a class="offer-entry-example" href="{example_path}">{example_label}</a>'
     return replace_tokens(
         read_template("offer-main.html"),
         {
@@ -369,6 +375,7 @@ def render_offer_main(offer: dict[str, Any], root: str) -> str:
             "METHOD_STEPS": method,
             "ENTRY_NAME": html.escape(entry["name"]),
             "ENTRY_SCOPE": html.escape(entry["scope"]),
+            "ENTRY_EXAMPLE": example_link,
             "ENTRY_TIMELINE": html.escape(entry["timeline"]),
             "ENTRY_INVESTMENT": html.escape(entry["investment"]),
             "PRICE_FACTORS_LIST": list_items(offer["priceFactors"]),
