@@ -992,6 +992,8 @@ body.offer{background:#041226}
 .offer-label,.offer-entry dt{font-family:var(--mono);font-size:.66rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-l)}
 .offer-entry h2{font-size:clamp(1.6rem,2.8vw,2.15rem);font-weight:500;color:#fff;margin:.7rem 0 1rem}
 .offer-entry p{font-family:var(--serif);font-size:1rem;line-height:1.7;color:var(--text-dark-secondary)}
+.offer-entry-example{display:inline-flex;align-items:center;min-height:44px;color:var(--gold-l);font-weight:600}
+.offer-entry-example:hover,.offer-entry-example:focus-visible{color:#fff}
 .offer-entry dl{display:grid;gap:1rem;margin-top:1.5rem}
 .offer-entry dl div{border-top:1px solid rgba(199,210,224,.18);padding-top:1rem}
 .offer-entry dd{font-size:.9rem;line-height:1.6;color:#eef2f7;margin-top:.35rem}

@@ -283,6 +283,7 @@
       ],
       "entryOffer": {
         "name": "Methods Design Review",
+        "example": {"label": "View a sample methods decision memo", "path": "resources/#methods-design-decision-memo"},
         "scope": "A fixed first review of the research question, conceptual model, proposed data, sampling, measurement and analysis plan, ending with a written decision memo.",
         "timeline": "Typically 1–3 weeks, depending on study stage and completeness of the materials.",
         "investment": "Research-design engagements are typically ₹15,000–₹1,00,000; analysis-only work is typically ₹20,000–₹1,50,000. Doctoral proposal-stage support is ₹8,000–₹25,000 and thesis-level review ₹25,000–₹90,000."
