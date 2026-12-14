@@ -378,3 +378,17 @@ html[data-gjs-system] {
   }
  }
 }
+
+@layer gjs-visual {
+ @media screen {
+  html[data-gjs-system][data-gurjas-theme=dark] main :is(.gch-resources > a,.pipeline > li) {
+   background:var(--g-page)!important;border-color:var(--g-rule)!important;
+  }
+  html[data-gjs-system][data-gurjas-theme=dark] main :is(
+   .case-signal-grid [role=listitem] > b,.gh-feature .spec-intro h2 > em,.gh-feature .record-id
+  ) { color:var(--g-gold)!important; }
+  html[data-gjs-system][data-gurjas-theme=dark] main .gh-feature :is(
+   .section-kicker,.record-head > span:not(.record-id),.trail-kicker,.trail-footer
+  ) { color:var(--g-muted)!important; }
+ }
+}
