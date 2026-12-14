@@ -293,3 +293,19 @@ html[data-gjs-system] {
 }
 }
 }
+
+/* Quiet labels still need readable contrast on the dark surfaces. */
+@layer gjs-visual {
+ @media screen {
+  html[data-gjs-system][data-gurjas-theme=dark] body {
+   --gold-ink:var(--g-gold);--gold-deep:var(--g-gold);
+  }
+  html[data-gjs-system][data-gurjas-theme=dark] main :is(
+   .num,.tag,.offer-label,.offer-num,.brief-register>span:first-child,
+   .tool-evidence-loop__meta>span,.tool-evidence-loop__card>em,.gj-eyebrow,.gj-metric-val
+  ){color:var(--g-gold)!important}
+  html[data-gjs-system][data-gurjas-theme=dark] main :is(
+   .hub-link-list a>span,.reach-line>div>span,.gj-metric-lbl
+  ){color:var(--g-muted)!important}
+ }
+}

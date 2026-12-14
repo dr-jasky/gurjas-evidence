@@ -49,6 +49,7 @@ def apply_lens(output):
         s = compose_lens_main(rel, page.read_text(encoding="utf-8"))
         attrs = "".join(f' {k}="{escape(v, quote=True)}"' for k,v in rec["body"].items())
         s = BODY.sub(lambda _: f"<body{attrs}>", s, count=1)
+        s = re.sub(r"<html\b[^>]*>", lambda m: m[0][:-1]+' data-gjs-system="1">', s, count=1, flags=re.I)
         s = s.replace("</head>", "\n".join(rec["head"])+"\n</head>",1)
         if "<script src=\"/assets/lens-edition/theme-boot.js" not in s:
             s = s.replace("</title>", '</title>\n<script src="/assets/lens-edition/theme-boot.js?v=1"></script>', 1)
