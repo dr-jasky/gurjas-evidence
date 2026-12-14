@@ -193,7 +193,14 @@ try {
   assert.equal(staticPage.url(), route("tools/"));
   await staticPage.getByRole("link", { name: "Find a tool", exact: true }).click();
   assert.equal(staticPage.url(), route("tools/#tool-list-title"));
+  await staticPage.getByRole("link", { name: "Browse the full task map", exact: true }).click();
+  assert.equal(staticPage.url(), route("tools/#research-tool-map-access"));
+  const mapAccess = staticPage.locator("#research-tool-map-access");
+  assert.ok(await mapAccess.isVisible(), "The tool-map disclosure is reachable without JavaScript");
   const toolMap = staticPage.locator("#research-tool-map");
+  assert.equal(await toolMap.isVisible(), false, "The map stays compact by default");
+  await mapAccess.click();
+  assert.ok(await toolMap.isVisible(), "The map opens using its native disclosure");
   for (const summary of await toolMap.locator("summary").all()) await summary.click();
   const toolLinks = toolMap.locator(".gwt-branch li a");
   assert.equal(await toolLinks.count(), 18, "All eighteen tool-map links are present without JavaScript");
