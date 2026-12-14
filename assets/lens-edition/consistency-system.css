@@ -309,3 +309,11 @@ html[data-gjs-system] {
   ){color:var(--g-muted)!important}
  }
 }
+
+@layer gjs-visual {
+ @media screen {
+  html[data-gjs-system]:not([data-gurjas-theme=dark]) body.field-notes #evidence .brief-register>span {
+   color:var(--g-muted)!important;
+  }
+ }
+}
