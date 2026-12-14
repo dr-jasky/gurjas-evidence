@@ -197,6 +197,21 @@ try {
   assert.equal(staticPage.url(), route("tools/#research-tool-map-access"));
   const mapAccess = staticPage.locator("#research-tool-map-access");
   assert.ok(await mapAccess.isVisible(), "The tool-map disclosure is reachable without JavaScript");
+  // A tap in the description must hit the one real link, not a separate button.
+  const toolRows = staticPage.locator(".tool-group .card[data-mode]");
+  assert.equal(await toolRows.count(), 21);
+  const allRowsTappable = await toolRows.evaluateAll((rows) => rows.every((row) => {
+    const link = row.querySelector("h3 > a");
+    const description = row.querySelector("p");
+    if (!link || !description || row.querySelectorAll("a, button, [tabindex]").length !== 1) return false;
+    const top = scrollY + description.getBoundingClientRect().top - 180;
+    scrollTo({ top, behavior: "instant" });
+    const rect = description.getBoundingClientRect();
+    const arrow = getComputedStyle(row, "::after").content;
+    return (arrow === "none" || arrow === "normal")
+      && document.elementFromPoint(rect.left + rect.width / 2, rect.top + 12) === link;
+  }));
+  assert.ok(allRowsTappable, "All 21 rows open via their description, with no floating arrow or extra tab stop");
   const toolMap = staticPage.locator("#research-tool-map");
   assert.equal(await toolMap.isVisible(), false, "The map stays compact by default");
   await mapAccess.click();

@@ -65,7 +65,7 @@ def apply_lens(output):
         if rec["extra"]:
             s = s.replace("</body>",rec["extra"]+"\n</body>",1)
         if rel == "tools/index.html":
-            s = s.replace("tools-operating-system.css?v=111","tools-operating-system.css?v=112")
+            s = s.replace("tools-operating-system.css?v=111","tools-operating-system.css?v=114")
         s = s.replace(">Founder-Led Experience</a>",">Earlier Research Experience</a>")
         if PRIVATE.search(s):
             raise ValueError(f"{rel}: private review markup in public artifact")

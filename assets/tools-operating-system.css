@@ -221,30 +221,11 @@ body:has(.tool-nav) .tool-group.alt .card{
 body:has(.tool-nav) .tool-group.alt .card h3,
 body:has(.tool-nav) .tool-group.alt .card h3 a{color:var(--navy,#06264e)}
 body:has(.tool-nav) .tool-group.alt .card p{color:var(--text-ink-secondary,#394252)}
-body:has(.tool-nav) .tool-group .card::after{
-  content:"↗";
-  position:absolute;
-  right:1.15rem;
-  bottom:1rem;
-  width:2rem;
-  height:2rem;
-  display:grid;
-  place-items:center;
-  border:1px solid var(--line,#e6e1d3);
-  border-radius:50%;
-  color:var(--navy);
-  background:var(--paper,#fbfaf7);
-  font-size:.88rem;
-}
 body:has(.tool-nav) .tool-group .card:hover{
   transform:translateY(-3px);
   border-color:var(--border-light-strong,#c8bfa9);
   border-top-color:var(--gold-d,#86651f);
   box-shadow:0 16px 36px rgba(4,26,55,.09);
-}
-body:has(.tool-nav) .tool-group .card:hover::after{
-  border-color:var(--gold-d,#86651f);
-  color:var(--gold-d,#86651f);
 }
 body:has(.tool-nav) .tool-group .card .num{
   display:inline-flex;
@@ -265,7 +246,7 @@ body:has(.tool-nav) .tool-group .card h3{
   font-size:clamp(1.18rem,1.65vw,1.38rem);
   line-height:1.22;
 }
-body:has(.tool-nav) .tool-group .card p{padding-right:2.2rem;font-size:.92rem;margin-top:auto}
+body:has(.tool-nav) .tool-group .card p{font-size:.92rem;margin-top:auto}
 
 body:has(.tool-nav) .tool-group .note{
   margin:2.25rem 0 0;
@@ -306,3 +287,48 @@ body:has(.tool-nav) .tool-group .note{
 
 /* Keep the direct tool-search landing below the sticky masthead. */
 #tool-search{scroll-margin-block-start:6rem}
+
+/* The title is the visible, keyboard-focusable tool link. */
+body:has(.tool-nav) .tool-group .card h3 > a{
+  display:inline-flex;
+  align-items:center;
+  min-block-size:44px;
+  transition:none;
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:.22em;
+  border-radius:4px;
+}
+@layer gjs-visual {
+html[data-gjs-system] body[data-gj-page=tools] main .tool-group .grid .card h3 > a:is(:hover,:focus-visible,:active){
+  background:#08192e!important;
+  color:#fff!important;
+  box-shadow:0 0 0 3px #08192e;
+}
+html[data-gjs-system][data-gurjas-theme=dark] body[data-gj-page=tools] main .tool-group .grid .card h3 > a:is(:hover,:focus-visible,:active){
+  background:#f3cb80!important;
+  color:#08192e!important;
+  box-shadow:0 0 0 3px #f3cb80;
+}
+}
+
+body[data-gj-page=tools] .tool-group .card[data-mode] h3,
+body[data-gj-page=tools] .tool-group .card[data-mode] h3 > a{
+  position:static;
+}
+body[data-gj-page=tools] .tool-group .card[data-mode] h3 > a::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:2;
+}
+@layer gjs-visual {
+  body[data-gj-page=tools] .tool-group .card[data-mode]:focus-within{
+    border-block-start-color:var(--g-focus)!important;
+  }
+  @media (hover:hover) and (pointer:fine) {
+    body[data-gj-page=tools] .tool-group .card[data-mode]:hover{
+      border-block-start-color:var(--g-focus)!important;
+    }
+  }
+}
