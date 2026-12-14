@@ -23,8 +23,8 @@ nav{display:flex;gap:clamp(1.4rem,3vw,3.1rem);align-items:center;font-size:1rem;
 nav a,.actions a,figcaption a,article a,.ledger{display:inline-flex;align-items:center;min-height:44px}
 nav a{text-decoration:none}
 nav a:hover{text-decoration:underline}
-header nav a:last-child{padding:0 1.5em;border:1px solid var(--ink);border-radius:5px}
-header nav a:last-child:hover{background:var(--ink);color:white;text-decoration:none}
+header nav a.nav-cta{padding:0 1.5em;border:1px solid var(--ink);border-radius:5px}
+header nav a.nav-cta:hover{background:var(--ink);color:white;text-decoration:none}
 #menu{display:flex;gap:.65rem;align-items:center;min-height:44px;font-weight:550}
 #menu span{width:1.32rem;border-block:1.5px solid;height:.53rem}
 #menu[aria-expanded=true] span{height:0;border-bottom:0}
@@ -118,7 +118,7 @@ h2,h3{letter-spacing:-.033em}
 header{background:#08192e;color:white;border-bottom:1px solid #516077}
 header .brand{color:white}
 header #menu{color:white}
-header nav a:last-child{background:#f3cb80;color:#08192e;border-color:#f3cb80}
+header nav a.nav-cta{background:#f3cb80;color:#08192e;border-color:#f3cb80}
 header :focus-visible{outline-color:#f3cb80}
 footer nav{flex-wrap:wrap}
 .ed-shelf{max-width:74rem;margin:2rem auto 4rem;padding:clamp(1.25rem,4vw,3rem);background:#08192e;color:white}
