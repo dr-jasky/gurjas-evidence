@@ -317,3 +317,20 @@ html[data-gjs-system] {
   }
  }
 }
+
+@layer gjs-visual {
+ @media screen {
+  html[data-gjs-system] body.profile-page main .profile-hero {
+   background:#08192e!important;color:#faf8f2!important;
+  }
+  html[data-gjs-system] body.profile-page main .profile-hero :is(h1,h2) {
+   color:#faf8f2!important;
+  }
+  html[data-gjs-system] body.profile-page main .profile-hero :is(p,li,.lede) {
+   color:#dbe5f1!important;
+  }
+  html[data-gjs-system] body.profile-page main .profile-hero a.btn-solid {
+   color:#142641!important;background:#efd092!important;
+  }
+ }
+}

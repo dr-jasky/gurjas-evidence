@@ -84,8 +84,8 @@ async function auditDynamicStates(page, axeSource, route, viewport) {
   const results = [];
 
   if (route === "/") {
-    const hero = page.locator(".ih-hero");
-    const secondary = hero.getByRole("link", { name: "Explore the free tools" });
+    const hero = page.locator("section[aria-labelledby=hero-heading]");
+    const secondary = hero.getByRole("link", { name: "Explore advisory services" });
     const [colour, decoration] = await secondary.evaluate((link) => {
       const style = getComputedStyle(link);
       return [style.color, style.textDecorationLine];
@@ -98,12 +98,14 @@ async function auditDynamicStates(page, axeSource, route, viewport) {
     const background = luminance([23, 51, 79]);
     assert.ok((foreground + .05) / (background + .05) >= 4.5, "Home secondary link needs readable contrast on the lightest navy");
     assert.match(decoration, /underline/, "Home secondary link must not rely on colour alone");
-    assert.equal(await hero.getByRole("link").count(), 2);
-    assert.equal(await secondary.getAttribute("href"), "tools/");
+    assert.equal(await hero.locator(".actions").getByRole("link").count(), 2);
+    assert.equal(await hero.getByRole("link", { name: "Read the data" }).getAttribute("href"), "https://doi.org/10.5281/zenodo.20932393");
+    assert.equal(await secondary.getAttribute("href"), "/services/");
+    assert.equal(await page.getByRole("link", { name: "Free tools", exact: true }).getAttribute("href"), "/tools/#tool-search");
 
-    await page.locator(".ih-example-list summary").first().click();
+    await page.locator("#sample-deliverable > summary").click();
     results.push(await runAxe(page, axeSource, route, viewport, "sample-deliverable-open"));
-    await page.locator(".ih-example-list summary").first().click();
+    await page.locator("#sample-deliverable > summary").click();
     await page.evaluate(() => window.scrollTo(0, 0));
 
     const guide = page.locator("[data-site-guide]");

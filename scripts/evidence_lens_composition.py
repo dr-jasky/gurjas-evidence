@@ -35,6 +35,12 @@ def compose_lens_main(route, s):
     for lo, hi, text in reversed(rec["edits"]):
         lines[lo:hi] = text
     content = "".join(lines)
+    if route == "tools/index.html":
+        content = content.replace('<span class="eyebrow">Research Tools</span>',
+                                  '<span class="eyebrow">Transparent research tools</span>', 1)
+        content = content.replace('href="#tool-filter-q">Find a tool',
+                                  'href="#tool-list-title">Find a tool', 1)
+
     if PRIVATE.search(content):
         raise ValueError(f"{route}: private review markup cannot enter production")
     return s[:found.start()] + content + s[found.end():]

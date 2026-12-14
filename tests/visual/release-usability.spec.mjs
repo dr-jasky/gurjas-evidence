@@ -69,6 +69,10 @@ try {
     await page.setViewportSize({ width, height: 844 });
     for (const [example, title, slug] of templates) {
       await visit(page, "");
+      const more = page.locator("#public-scope-details > summary");
+      assert.equal(await more.evaluate((node) => node.parentElement.open), false, "The optional homepage detail stays compact by default");
+      await more.focus();
+      await page.keyboard.press("Enter");
       const disclosure = page.locator(".ih-example-list details").filter({ has: page.getByText(example, { exact: true }) });
       const summary = disclosure.locator("summary");
       const link = disclosure.getByRole("link", { name: title, exact: true });
