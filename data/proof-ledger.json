@@ -80,7 +80,7 @@
     },
     {
       "id": "founder-confidential-enquiry-patterns",
-      "claim": "The founder reports recurring confidential enquiries involving failed outsourced thesis work, uncertain data provenance and journal-identity or indexing claims made through publication intermediaries.",
+      "claim": "Dr. Jaskirat Singh describes recurring confidential enquiries involving failed outsourced thesis work, uncertain data provenance and journal-identity or indexing claims made through publication intermediaries.",
       "value": {
         "patternTypes": [
           "research-recovery",
@@ -93,10 +93,10 @@
         "experience.confidentialPatternEvidenceClass"
       ],
       "status": "owner-supplied-snapshot",
-      "sourceLabel": "Founder-led experience record \u2014 founder-attested pattern",
+      "sourceLabel": "Earlier research experience \u2014 reported by Dr. Jaskirat Singh",
       "sourceUrl": "/experience/",
       "verifiedAt": "2026-11-14",
-      "verificationMethod": "Published as a bounded owner-supplied recurring-pattern account from Dr. Jaskirat Singh, with identities withheld and no formal prevalence estimate.",
+      "verificationMethod": "Based on Dr. Jaskirat Singh’s account of confidential enquiries. Identities are withheld and the accounts are not independently verified.",
       "limitations": "The reports were not collected as a research dataset or incident register. Payment amounts, intermediary roles and institutional handling were reported by enquirers and are not presented as independently audited findings. No named person or institution is implicated."
     },
     {

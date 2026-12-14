@@ -303,3 +303,6 @@ body:has(.tool-nav) .tool-group .note{
 @media(prefers-reduced-motion:reduce){
   body:has(.tool-nav) .tool-group .card{transform:none!important}
 }
+
+/* Keep the direct tool-search landing below the sticky masthead. */
+#tool-search{scroll-margin-block-start:6rem}

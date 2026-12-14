@@ -1,0 +1,32 @@
+/* An echo of the home-page contours. Only the decorative layer moves. */
+.gj-atmosphere.gj-inner-opening{position:relative;isolation:isolate;overflow:visible}
+.gj-inner-opening .gj-inner-light{
+ position:absolute;z-index:-1;inset:0;display:block;overflow:hidden;overflow:clip;pointer-events:none;user-select:none;
+ mask-image:linear-gradient(90deg,transparent 0%,#000 25%,#000 95%,transparent 100%)
+}
+.gj-inner-light::before{
+ content:"";position:absolute;inset:-18%;
+ background-repeat:no-repeat;
+ background-image:radial-gradient(ellipse at 69% 45%,#5e9bc175,transparent 48%),url("/assets/home-proof-contours.svg");
+ background-size:cover,min(86%,59rem) auto;background-position:center,right 36% center;
+ opacity:.4;
+}
+.gj-inner-opening--heading .gj-inner-light{mask-image:linear-gradient(90deg,transparent 10%,#000 40%,#000 90%,transparent)}
+.gj-inner-opening--heading .gj-inner-light::before{
+ background-image:radial-gradient(ellipse at 72% 48%,#4978a354,transparent 43%);background-size:cover;opacity:.48
+}
+[data-gurjas-theme=dark] .gj-inner-opening--heading .gj-inner-light::before{opacity:.76}
+.gj-inner-opening[data-ambient-entered] .gj-inner-light::before{animation:gj-inner-light-pass 4.4s cubic-bezier(.21,.5,.22,1) both}
+@keyframes gj-inner-light-pass{
+ from{transform:translate3d(2%,1.8%,0) scale(1.045);opacity:.08}
+ 45%{opacity:.57}
+ to{transform:translate3d(0,0,0) scale(1)}
+}
+@media(max-width:48rem){
+ .gj-inner-opening .gj-inner-light{mask-image:linear-gradient(90deg,transparent,black 30%,black)}
+ .gj-inner-light::before{background-size:cover,auto 118%;background-position:center,69% 50%;opacity:.28}
+}
+@media(prefers-reduced-motion:reduce),(forced-colors:active),(scripting:none){
+ .gj-inner-opening[data-ambient-entered] .gj-inner-light::before{animation:none!important}
+}
+@media print{.gj-inner-opening .gj-inner-light{display:none}}

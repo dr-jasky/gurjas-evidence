@@ -46,7 +46,7 @@ for (const resource of taxonomy.resources) {
 }
 
 assert.equal((html.match(/class="library-card" href="library\//g) || []).length, 12, 'exactly twelve substantive reference cards must render');
-assert.equal((html.match(/<article class="library-card">/g) || []).length, 4, 'exactly four planned pillar cards must remain non-links');
+assert.equal((html.match(/<article\b[^>]*class="library-card"[^>]*>/g) || []).length, 4, 'exactly four planned pillar cards must remain non-links');
 assert.ok(html.includes('Published') && html.includes('Reviewed') && html.includes('Updated'), 'date governance must be visible');
 assert.ok(html.includes('CollectionPage'), 'Research Library must expose conservative collection-page semantics');
 assert.ok(!html.includes('Search the Research Library'), 'search must not launch before demand warrants it');

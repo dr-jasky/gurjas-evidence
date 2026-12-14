@@ -1,0 +1,4 @@
+.naac-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem}
+.naac-hero-actions .btn,.naac-specimen-next .btn{min-height:2.75rem}
+#specimen-title{scroll-margin-top:6rem}
+[data-gjs-system] .ed-specimen .naac-specimen-next{margin:1rem 0 0}
