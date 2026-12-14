@@ -347,3 +347,14 @@ html[data-gjs-system] {
   }
  }
 }
+
+/* Keep the open menu inside short landscape viewports as well as portrait phones. */
+@media screen and (max-width:960px) {
+ html[data-gjs-system] body > .site-head .site-nav.open {
+  box-sizing:border-box;
+  max-height:calc(100vh - 84px);
+  max-height:calc(100dvh - 84px);
+  overflow-y:auto;
+  overscroll-behavior-y:contain;
+ }
+}
