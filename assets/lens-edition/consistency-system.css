@@ -334,3 +334,16 @@ html[data-gjs-system] {
   }
  }
 }
+
+/* Decision-tool guidance and results stay on their original high-contrast navy surfaces. */
+@layer gjs-visual {
+ @media screen {
+  [data-gjs-system] body.tool-page main :is(.decision-tool__governance,.decision-tool__result-head) {
+   --gs:#041a37;--gt:#fff;--gm:#d8e1ec;--ga:var(--g-gold);--gf:var(--g-gold);
+   background-color:var(--gs)!important;color:var(--gt)!important;
+  }
+  [data-gjs-system] body.tool-page main :is(.decision-tool__governance,.decision-tool__result-head) .eyebrow {
+   color:var(--ga)!important;
+  }
+ }
+}
