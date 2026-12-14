@@ -69,6 +69,10 @@ try {
     await page.setViewportSize({ width, height: 844 });
     for (const [example, title, slug] of templates) {
       await visit(page, "");
+      const more = page.locator("#public-scope-details > summary");
+      assert.equal(await more.evaluate((node) => node.parentElement.open), false, "The optional homepage detail stays compact by default");
+      await more.focus();
+      await page.keyboard.press("Enter");
       const disclosure = page.locator(".ih-example-list details").filter({ has: page.getByText(example, { exact: true }) });
       const summary = disclosure.locator("summary");
       const link = disclosure.getByRole("link", { name: title, exact: true });
@@ -189,7 +193,14 @@ try {
   assert.equal(staticPage.url(), route("tools/"));
   await staticPage.getByRole("link", { name: "Find a tool", exact: true }).click();
   assert.equal(staticPage.url(), route("tools/#tool-list-title"));
+  await staticPage.getByRole("link", { name: "Browse the full task map", exact: true }).click();
+  assert.equal(staticPage.url(), route("tools/#research-tool-map-access"));
+  const mapAccess = staticPage.locator("#research-tool-map-access");
+  assert.ok(await mapAccess.isVisible(), "The tool-map disclosure is reachable without JavaScript");
   const toolMap = staticPage.locator("#research-tool-map");
+  assert.equal(await toolMap.isVisible(), false, "The map stays compact by default");
+  await mapAccess.click();
+  assert.ok(await toolMap.isVisible(), "The map opens using its native disclosure");
   for (const summary of await toolMap.locator("summary").all()) await summary.click();
   const toolLinks = toolMap.locator(".gwt-branch li a");
   assert.equal(await toolLinks.count(), 18, "All eighteen tool-map links are present without JavaScript");

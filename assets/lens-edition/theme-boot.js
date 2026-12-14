@@ -1,0 +1,1 @@
+(()=>{let p;try{p=localStorage.getItem('gurjas-color-mode')}catch{};document.documentElement.dataset.gurjasTheme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})();

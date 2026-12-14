@@ -34,11 +34,15 @@ assert.deepEqual(
 
 assert.ok(html.includes('<main id="main" class="home-main">'), 'generated homepage must expose the unified home-main landmark');
 
-const hero = html.match(/<section class="ih-hero"[\s\S]*?<\/section>/)?.[0] || '';
-assert.ok(hero.includes('Policy meets <em>proof.</em>'), 'hero must preserve the policy-meets-proof proposition');
-assert.ok(hero.includes('href="#intake"') && hero.includes('href="tools/"'), 'hero must expose its two principal actions');
-assert.equal((hero.match(/<a /g) || []).length, 2, 'no competing profile links or tool forms in the hero');
+const hero = html.match(/<section[^>]+aria-labelledby="hero-heading"[\s\S]*?<\/section>/)?.[0] || '';
+assert.match(hero, /Policy<br>\s*meets <em>proof<span>\.<\/span><\/em>/, 'hero must retain Policy meets proof');
+const actions = hero.match(/<div class="actions">([\s\S]*?)<\/div>/)?.[1] || '';
+assert.match(actions, /href="\/contact\/"/, 'the first action leads to the live form');
+assert.match(actions, /href="\/services\/"/, 'the other action leads to institutional services');
+assert.equal((actions.match(/<a /g) || []).length, 2, 'no competing hero actions');
+assert.ok(hero.includes('https://doi.org/10.5281/zenodo.20932393'), 'underlying research links to the verified deposit');
 assert.ok(!/<form|researchid\.co|scholar\.google/.test(hero));
+assert.ok(html.includes('id="evidence-at-a-glance"') && html.includes('href="/tools/#tool-search"'), 'the compact toolbar links directly to governed tool search');
 
 const toolkit = html.match(/<section[^>]+id="toolkit"[\s\S]*?<\/section>/)?.[0] || '';
 const featured = ['predatory-journal-checker', 'naac-readiness-scorecard', 'reference-integrity-checker'];

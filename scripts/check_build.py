@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 from advisory_composition import compose_document, composed_paths
+from evidence_lens_composition import compose_lens_main, design_routes
 from home_navigation_utility import restore_compact_site_guide
 from product_front_door import compose_product_front_door
 from tool_evidence_loop import compose_tool_evidence_loop, tool_evidence_paths
@@ -26,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def registered_paths() -> tuple[str, ...]:
     return tuple(
-        sorted(set(composed_paths()) | set(tool_evidence_paths()) | set(tool_standard_paths()))
+        sorted(set(composed_paths()) | set(tool_evidence_paths()) | set(tool_standard_paths()) | {p.relative_to(ROOT).as_posix() for p in check_build_core.source_pages() if p.relative_to(ROOT).as_posix() in design_routes()})
     )
 
 
@@ -51,6 +52,7 @@ def check_registered_build() -> list[str]:
             if relative_path == "index.html":
                 composed = compose_product_front_door(composed)
                 composed = restore_compact_site_guide(composed)
+            composed = compose_lens_main(relative_path, composed)
             source.write_text(composed, encoding="utf-8")
         return check_build_core.check()
     finally:

@@ -1,0 +1,12 @@
+/* Enhance the study illustration without moving the page or changing its data. */
+.visual.lens-responsive{perspective:720px;isolation:isolate;overflow:clip}
+.visual.lens-responsive img{transform:rotateX(var(--lens-x,0deg)) rotateY(var(--lens-y,0deg)) scale(var(--lens-scale,1));transform-origin:50% 54%;transition:transform .35s cubic-bezier(.18,.65,.3,1)}
+.visual.lens-responsive[data-tracking] img{transition-duration:.12s}
+.visual.lens-responsive .lens-motion{position:absolute;inset:auto .24rem .28rem auto;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:0 .74rem;border:1px solid #b69a6d;border-radius:4px;background:#0b1b2ef2;color:#f3cb80;font-size:.78rem;font-weight:620}
+.lens-motion[hidden]{display:none!important}
+.visual.lens-responsive .lens-motion:hover,.visual.lens-responsive .lens-motion[aria-pressed=true]{background:#233b53}
+.visual.lens-responsive .lens-motion svg{width:16px;height:16px}
+@media(prefers-reduced-motion:reduce),(scripting:none){
+ .visual.lens-responsive img{transform:none!important;transition:none!important}
+ .visual.lens-responsive .lens-motion{display:none!important}
+}
