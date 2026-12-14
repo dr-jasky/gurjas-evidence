@@ -358,3 +358,23 @@ html[data-gjs-system] {
   overscroll-behavior-y:contain;
  }
 }
+
+/* Give inherited labels the foreground of their actual surface. */
+@layer gjs-visual {
+ @media screen {
+  [data-gjs-system] main .gch-hero h1 > span:not([aria-hidden]),
+  [data-gjs-system] main .case-journey :is(figcaption > span,li > b) {
+   color:var(--gold-ink)!important;
+  }
+  [data-gjs-system] main :is(.case-journey,.gw-method-flow) li > span {
+   color:var(--gm)!important;
+  }
+  [data-gjs-system] body.profile-page main .profile-hero { --ga:var(--g-gold); }
+  [data-gjs-system] main .trail-tabs button[aria-selected="true"] > span {
+   color:var(--g-gold)!important;
+  }
+  html[data-gjs-system][data-gurjas-theme=dark] main .trail-tabs button[aria-selected="false"] > span {
+   color:var(--g-gold)!important;
+  }
+ }
+}
