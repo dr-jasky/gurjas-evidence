@@ -329,7 +329,7 @@ html[data-gjs-system] {
   html[data-gjs-system] body.profile-page main .profile-hero :is(p,li,.lede) {
    color:#dbe5f1!important;
   }
-  html[data-gjs-system] body.profile-page main .profile-hero a.btn-solid {
+  html[data-gjs-system] body.profile-page main .profile-hero a:is(.btn-solid,.button.gold) {
    color:#142641!important;background:#efd092!important;
   }
  }
