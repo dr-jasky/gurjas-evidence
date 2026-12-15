@@ -14,6 +14,7 @@ from pathlib import Path
 from advisory_composition import compose_document, composed_paths
 from home_command_bridge import apply_home_command_bridge
 from evidence_lens_composition import apply_lens
+from service_card_polish import apply_service_polish
 from home_navigation_utility import restore_compact_site_guide
 from product_front_door import compose_product_front_door
 from tool_evidence_loop import compose_tool_evidence_loop, tool_evidence_paths
@@ -196,6 +197,7 @@ def main() -> None:
     publish_sitewide_navigation(output)
     publish_editorial_media(output)
     apply_lens(output)
+    apply_service_polish(output)
     publish_release_manifest(output)
 
 

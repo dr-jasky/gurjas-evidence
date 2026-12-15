@@ -1,0 +1,15 @@
+/* Prices and timings are supporting details, not a second headline. */
+@layer gjs-visual {
+  html[data-gjs-system] body[data-gj-page=services] main .priority-offer-grid .priority-offer-card > .num {
+    display:block;
+    margin-block-start:.6rem;
+    padding-block-start:.6rem;
+    border-block-start:1px solid var(--gr);
+    font:550 .875rem/1.45 var(--g-prose)!important;
+    color:var(--gm)!important;
+    font-variant-numeric:tabular-nums;
+    text-transform:none;
+    letter-spacing:normal!important;
+    overflow-wrap:normal;
+  }
+}
