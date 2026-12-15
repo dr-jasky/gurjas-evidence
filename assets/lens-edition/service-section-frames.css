@@ -83,10 +83,22 @@
   padding:.6rem 0;
   min-block-size:44px;
  }
- html[data-gjs-system] main .offer-sample {
-  border-inline-start:2px solid var(--gold-ink)!important;
-  padding:.55rem 0 .55rem 1rem;
-  margin:1rem 0 0;
+ /* A sample is part of the deliverables card, not a second callout. */
+ html[data-gjs-system] main .offer-delivery-grid .offer-sample {
+  border:0!important;
+  border-block-start:1px solid var(--gr)!important;
+  border-radius:0!important;
+  padding:1rem 0 0!important;
+  margin:1.125rem 0 0!important;
+ }
+ html[data-gjs-system] main .offer-sample > .offer-sample-label {
+  margin:0 0 .35rem!important;
+  font-size:.8125rem!important;
+  font-weight:650!important;
+  line-height:1.35!important;
+ }
+ html[data-gjs-system] main .offer-sample > p:not(.offer-sample-label) {
+  margin:0!important;
  }
  html[data-gjs-system] main .offer-sample > a {
   display:inline-flex;
@@ -94,6 +106,6 @@
   min-block-size:44px;
   font-weight:650;
   text-decoration:underline;
+  text-underline-offset:.18em;
  }
- html[data-gjs-system] main .offer-sample > p {margin:.15rem 0 0;}
 }

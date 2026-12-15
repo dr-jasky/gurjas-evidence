@@ -23,7 +23,7 @@ def apply_service_polish(root: Path) -> None:
     for page in ("", *DETAILS):
         target = root / "services" / page / "index.html"
         content = target.read_text(encoding="utf-8")
-        assets = ["service-section-frames.css?v=3"]
+        assets = ["service-section-frames.css?v=4"]
         if not page:
             assets.append("service-diagnostic-type.css?v=1")
         for asset in assets:
@@ -43,11 +43,11 @@ def apply_service_polish(root: Path) -> None:
         # The two service templates share this single deliverables list followed by client inputs.
         pattern = r'(aria-labelledby="deliverables-title"[^>]*>.*?<ul class="offer-list">.*?</ul>)'
         insert = (
-            '<aside class="offer-sample" aria-label="Illustrative deliverable">'
-            '<p><strong>Illustrative template, not client work</strong></p>'
+            '<div class="offer-sample">'
+            '<p class="offer-sample-label">Illustrative template, not client work</p>'
             f'<p>{escape(explanation)}</p>'
             f'<a href="/resources/#{slug}">{escape(title)}</a>'
-            '</aside>'
+            '</div>'
         )
         result, n = re.subn(pattern, lambda m: m.group(1)+insert, source, count=1, flags=re.S)
         assert n == 1, page
