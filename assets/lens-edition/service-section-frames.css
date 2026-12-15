@@ -1,0 +1,99 @@
+/* One rule for a brief note; a full frame for something a visitor must compare. */
+@layer gjs-visual {
+  html[data-gjs-system] main .offer-section .offer-risk {
+    background:transparent!important;
+    border-radius:0;
+    border-inline-start:2px solid var(--gold-ink)!important;
+    padding:clamp(.8rem,2vw,1.15rem) clamp(.85rem,2.8vw,1.4rem);
+  }
+  html[data-gjs-system] main .offer-section .offer-risk .offer-label {
+    color:var(--gold-ink)!important;
+  }
+  html[data-gjs-system] main .offer-section .offer-risk p {
+    margin-block-end:0;
+  }
+  html[data-gjs-system] main .offer-section .offer-delivery-grid {
+    gap:clamp(.85rem,2.2vw,1.6rem)!important;
+    align-items:stretch;
+  }
+  html[data-gjs-system] main .offer-section .offer-delivery-grid > div {
+    min-inline-size:0;
+    background:var(--gs)!important;
+    border:1px solid var(--gr)!important;
+    border-radius:var(--g-radius);
+    padding:clamp(1.15rem,2.7vw,1.65rem)!important;
+  }
+  html[data-gjs-system] main .offer-section .offer-delivery-grid > div:first-child {
+    border-inline-start:1px solid var(--gr)!important;
+  }
+  html[data-gjs-system] main .offer-section .offer-delivery-grid > div > .eyebrow {
+    margin:0 0 .55rem!important;
+    text-wrap:balance;
+  }
+  html[data-gjs-system] main .offer-section .offer-delivery-grid > div > .eyebrow::before {
+    display:none!important;
+  }
+  html[data-gjs-system] main .offer-section .offer-delivery-grid > div > h2 {
+    font-size:clamp(1.42rem,2.15vw,1.8rem)!important;
+    line-height:1.16!important;
+    margin:0 0 .85rem!important;
+  }
+  html[data-gjs-system] main .offer-section .offer-delivery-grid .offer-list {
+    margin:0;
+    gap:.55rem;
+  }
+  html[data-gjs-system] main .offer-section .offer-delivery-grid .offer-list li {
+    padding-inline-start:1rem;
+  }
+
+}
+
+/* Shared service-card geometry; illustrations and long-form prose stay unboxed. */
+@layer gjs-visual {
+ html[data-gjs-system] main :is(
+   .offer-section .offer-panel,.offer-section .offer-outcome,.offer-section .offer-method > li,
+   .offer-section .offer-faq > details,.gjs-first-step .offer-entry,.priority-offer-grid .priority-offer-card
+ ) {
+  box-sizing:border-box;
+  min-inline-size:0;
+  background:var(--gs)!important;
+  border:1px solid var(--gr)!important;
+  border-radius:var(--g-radius)!important;
+  padding:clamp(1.15rem,2.7vw,1.65rem)!important;
+  box-shadow:none!important;
+ }
+ html[data-gjs-system] main .gjs-first-step .offer-entry::before {display:none!important;}
+ html[data-gjs-system] main :is(.gjs-first-step .offer-entry,.offer-section .offer-delivery-grid > div)>h2 {
+  font-size:clamp(1.42rem,2.15vw,1.8rem)!important;
+  line-height:1.16!important;
+  margin-block:.15rem .85rem!important;
+ }
+ html[data-gjs-system] main .offer-section :is(.offer-fit-grid,.offer-card-grid,.offer-method,.offer-faq,.offer-delivery-grid) {
+  gap:clamp(.85rem,2.2vw,1.6rem)!important;
+  align-items:stretch!important;
+ }
+ html[data-gjs-system] main .offer-section :is(.offer-fit-grid,.offer-delivery-grid)>* {align-self:stretch;}
+ html[data-gjs-system] main .offer-section :is(.offer-panel,.offer-method > li)>h3 {
+  margin-block:0 .65rem;
+ }
+ html[data-gjs-system] main .offer-section :is(.offer-panel,.offer-outcome,.offer-method > li)>:last-child {
+  margin-block-end:0;
+ }
+ html[data-gjs-system] main .offer-section .offer-faq > details > summary {
+  padding:.6rem 0;
+  min-block-size:44px;
+ }
+ html[data-gjs-system] main .offer-sample {
+  border-inline-start:2px solid var(--gold-ink)!important;
+  padding:.55rem 0 .55rem 1rem;
+  margin:1rem 0 0;
+ }
+ html[data-gjs-system] main .offer-sample > a {
+  display:inline-flex;
+  align-items:center;
+  min-block-size:44px;
+  font-weight:650;
+  text-decoration:underline;
+ }
+ html[data-gjs-system] main .offer-sample > p {margin:.15rem 0 0;}
+}
