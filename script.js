@@ -383,20 +383,20 @@
 
   var CONSENT_KEY = "gurjas.analyticsConsent.v1";
   var GA_ID = "G-P95TY2K8F3";
-  var CLARITY_ID = "xl7zo5h687";
   var analyticsLoaded = false;
+  var deniedForDocument = false;
+  var reloading = false;
 
   function consentChoice() {
+    if (deniedForDocument) return "denied";
     try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; }
   }
 
-  function saveChoice(value) {
-    try { localStorage.setItem(CONSENT_KEY, value); } catch (e) {}
-  }
-
   function loadAnalytics() {
+    if (location.origin !== "https://gurjas.org" && location.origin !== "https://www.gurjas.org") return;
     if (analyticsLoaded || consentChoice() !== "granted") return;
     analyticsLoaded = true;
+    window["ga-disable-" + GA_ID] = false;
 
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -407,42 +407,88 @@
     google.async = true;
     google.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_ID);
     document.head.appendChild(google);
-
-    (function (c, l, a, r, i, t, y) {
-      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
-      t = l.createElement(r); t.async = true; t.src = "https://www.clarity.ms/tag/" + i;
-      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-    })(window, document, "clarity", "script", CLARITY_ID);
   }
 
-  function removeConsentPanel() {
+  function stopAnalytics(allowReload) {
+    window["ga-disable-" + GA_ID] = true;
+    if (!analyticsLoaded || reloading || allowReload === false) return;
+    reloading = true;
+    location.reload();
+  }
+
+  function syncWithdrawal() {
+    if (analyticsLoaded && consentChoice() !== "granted") {
+      deniedForDocument = true;
+      stopAnalytics();
+    }
+  }
+
+  window.addEventListener("storage", function (event) {
+    if (event.key === CONSENT_KEY || event.key === null) syncWithdrawal();
+  });
+  // A Back/Forward Cache restore can revive a document with a previously loaded tag.
+  window.addEventListener("pageshow", syncWithdrawal);
+
+  var consentOpener = null;
+
+  function removeConsentPanel(restoreFocus) {
     var existing = document.getElementById("gurjas-consent");
-    if (existing) existing.remove();
+    if (!existing) return;
+    var focusWasInside = existing.contains(document.activeElement);
+    existing.remove();
+    if (restoreFocus && focusWasInside) {
+      var target = consentOpener && consentOpener.isConnected ? consentOpener : document.querySelector("main");
+      if (target) {
+        if (target.tagName === "MAIN" && !target.hasAttribute("tabindex")) target.tabIndex = -1;
+        target.focus();
+      }
+    }
+    consentOpener = null;
   }
 
-  function showConsentPanel(force) {
+  function showConsentPanel(force, opener) {
     if (!force && consentChoice()) return;
-    removeConsentPanel();
-
+    var main = document.querySelector("main");
+    if (!main) return;
+    removeConsentPanel(false);
+    consentOpener = opener || (force ? document.activeElement : null);
     var panel = document.createElement("section");
     panel.id = "gurjas-consent";
     panel.setAttribute("role", "region");
     panel.setAttribute("aria-labelledby", "gurjas-consent-title");
     panel.setAttribute("aria-describedby", "gurjas-consent-desc");
-    panel.style.cssText = "position:fixed;z-index:10000;left:clamp(12px,3vw,32px);right:clamp(12px,3vw,32px);bottom:clamp(12px,3vw,28px);max-width:760px;margin:auto;background:#fffdf8;color:#172033;border:1px solid #c8b16a;border-radius:8px;box-shadow:0 18px 60px rgba(4,18,38,.25);padding:18px 20px;font:14px/1.55 Archivo,system-ui,sans-serif";
-    panel.innerHTML = '<h2 id="gurjas-consent-title" style="font:600 18px/1.25 Fraunces,Georgia,serif;margin:0 0 6px;color:#06264e">Your analytics choice</h2>'
-      + '<p id="gurjas-consent-desc" style="margin:0 0 14px">The site works without analytics. Google Analytics 4 and Microsoft Clarity load only if you accept. Tool lookups are disclosed beside each tool and are separate from this choice. <a href="/privacy/">Privacy details</a>.</p>'
-      + '<div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" data-consent="granted" style="border:1px solid #06264e;background:#06264e;color:#fff;border-radius:4px;padding:9px 14px;font-weight:600;cursor:pointer">Accept analytics</button>'
-      + '<button type="button" data-consent="denied" style="border:1px solid #687285;background:#fff;color:#172033;border-radius:4px;padding:9px 14px;font-weight:600;cursor:pointer">Decline</button></div>';
-    document.body.appendChild(panel);
-
+    panel.style.cssText = "box-sizing:border-box;width:min(92%,70rem);margin:12px auto;background:#fff;color:#172033;border:1px solid #8996a6;border-radius:6px;padding:12px 16px;font:14px/1.5 Archivo,system-ui,sans-serif";
+    var buttonStyle = "min-height:44px;border:1px solid #28516f;background:#fff;color:#102b42;border-radius:4px;padding:8px 14px;font:inherit;font-weight:650;cursor:pointer";
+    panel.innerHTML = '<h2 id="gurjas-consent-title" style="font:650 16px/1.25 Archivo,system-ui,sans-serif;margin:0 0 6px;color:#06264e">Analytics preferences</h2>'
+      + '<p id="gurjas-consent-desc" style="margin:0 0 8px;color:#172033">The site works without analytics. You can allow Google Analytics 4 or decline. If you withdraw after analytics has loaded, this page reloads. <a style="color:#124167;text-decoration:underline" href="/privacy/">Privacy details</a>.</p>'
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-consent="denied" style="' + buttonStyle + '">Decline</button>'
+      + '<button type="button" data-consent="granted" style="' + buttonStyle + '">Accept analytics</button></div>';
+    if (force && consentOpener && consentOpener.closest("footer")) {
+      var footer = consentOpener.closest("footer");
+      footer.parentNode.insertBefore(panel, footer);
+    } else {
+      main.parentNode.insertBefore(panel, main);
+    }
     panel.addEventListener("click", function (event) {
       var button = event.target.closest("[data-consent]");
       if (!button) return;
       var value = button.getAttribute("data-consent");
-      saveChoice(value);
-      removeConsentPanel();
+      deniedForDocument = value === "denied";
+      if (deniedForDocument) window["ga-disable-" + GA_ID] = true;
+      var saved = false;
+      try {
+        localStorage.setItem(CONSENT_KEY, value);
+        saved = localStorage.getItem(CONSENT_KEY) === value;
+      } catch (e) {}
+      removeConsentPanel(true);
       if (value === "granted") loadAnalytics();
+      else stopAnalytics(saved);
+    });
+    panel.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        removeConsentPanel(true);
+      }
     });
     var first = panel.querySelector("button");
     if (force && first) first.focus();
@@ -465,7 +511,7 @@
     button.id = "gurjas-cookie-preferences";
     if (button.getAttribute("data-preferences-ready") === "true") return;
     button.setAttribute("data-preferences-ready", "true");
-    button.addEventListener("click", function () { showConsentPanel(true); });
+    button.addEventListener("click", function () { showConsentPanel(true, button); });
   }
 
   window.GurjasPrivacy = {
@@ -821,6 +867,7 @@
   "use strict";
 
   function trackEvent(name, params) {
+    if (!window.GurjasPrivacy || window.GurjasPrivacy.getAnalyticsChoice() !== "granted") return;
     if (typeof window.gtag !== "function") return;
     window.gtag("event", name, params || {});
   }
